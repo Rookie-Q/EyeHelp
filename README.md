@@ -1,3 +1,3 @@
 # EyeHelp
-青少年智能视力防控系统是基于Kotlin语言、使用Android Studio开发的Android原生开发项目。<br>
-项目暂未部署进Github中，此处仅提供演示视频：[Releases](https://github.com/Rookie-Q/EyeHelp/releases/tag/demo)
+青少年智能视力防控系统，采用 **Kotlin** 语言，基于 Android Studio 进行 Android 原生开发。
+项目暂未上传至 GitHub，演示视频可查看：[Releases](https://github.com/Rookie-Q/EyeHelp/releases/tag/demo)
