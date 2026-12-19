@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".activities.main.homepage.basicFunction.visionStandard.VisionStandard2Activity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <com.qjh.eyehelp.view.TitleBackView
+            android:id="@+id/tbv_visionStandard2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <com.qjh.eyehelp.view.TableTitleView
+            android:id="@+id/ttv_visionStandard2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp" />
+
+        <com.qjh.eyehelp.view.TableView
+            android:id="@+id/table_meanOfOcularAxisDevelopment"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginStart="5dp"
+            android:layout_marginEnd="5dp"
+            android:layout_marginBottom="10dp" />
+    </LinearLayout>
+</ScrollView>

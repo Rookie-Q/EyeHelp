@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><!-- RecyclerView 分割线 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:centerColor="@color/colorPrimaryGreen"
+        android:endColor="@color/colorPrimaryGreen"
+        android:startColor="@color/colorPrimaryGreen"
+        android:type="linear" />
+    <size android:height="1dp" />
+</shape>

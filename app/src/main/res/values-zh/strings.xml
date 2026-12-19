@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name_translatable">青少年智能视力防控系统</string>
+
+    <!-- ***AlertDialog -->
+    <string name="title_permissionFailed">权限申请失败</string>
+    <string name="msg_allowPermission">为了向您提供更好的服务，请允许本App内存存储读取权限后重新打开本应用。</string>
+    <string name="msg_register">您的账号未注册，是否注册？</string>
+    <string name="txt_ok">确定</string>
+    <string name="txt_cancel">取消</string>
+    <string name="msg_login">您的账户已存在，去登录？</string>
+
+    <!-- MyWelcomeActivity.kt -->
+    <string name="title_basicPage_eyehelpManagement">护眼管理</string>
+    <string name="description_basicPage_eyehelpManagement">对您的视力信息进行管理、分析与统计</string>
+    <string name="title_basicPage_visionPreventionAndControl">视力防控</string>
+    <string name="description_basicPage_visionPreventionAndControl">为您提供智能的护近视防控方案</string>
+
+    <!-- MyApplication.kt -->
+    <string name="errorMsg_phoneNumber_notFound_1">需要存储的手机号不在数据库中</string>
+    <string name="errorMsg_phoneNumber_notFound_2">数据库中无此手机号</string>
+    <string name="txt_change">修改</string>
+    <string name="txt_changeFailed">修改失败</string>
+    <string name="txt_changeSuccessfully">修改成功！</string>
+
+
+    <!-- LoginUtils.kt -->
+    <string name="btnTips_back">再按一次退出应用程序</string>
+    <string name="errorMsg_openHomepageError">打开主页失败，请保证用户已登录</string>
+
+    <!-- view_title.xml -->
+    <string name="txt_title">标题</string>
+
+    <!-- activity_login_captcha.xml -->
+    <!-- cd_* = contentDescription_* -->
+    <string name="cd_headerImg">图片：EyeHelp logo</string>
+    <string name="cd_phoneNumber">图片：手机号码</string>
+    <string name="cd_captcha">图片：验证码</string>
+    <string name="txt_register">注册</string>
+    <string name="txt_passwordLogin">密码登录</string>
+    <string name="txt_phoneNumber">手机号码</string>
+    <string name="txt_captcha">验证码</string>
+    <string name="txt_send">发送</string>
+    <string name="txt_login">登录</string>
+
+    <!-- CaptchaLoginActivity.kt -->
+    <string name="enterTips_captcha_empty">请输入验证码</string>
+
+    <!-- SyntaxCheckUtils.kt -->
+    <string name="enterTips_phoneNumber_empty">请输入手机号</string>
+    <string name="enterTips_phoneNumber_11">请输入11位手机号</string>
+    <string name="enterTips_phoneNumber_incorrect">请输入正确的手机号</string>
+
+    <!-- activity_login_password.xml -->
+    <string name="txt_captchaLogin">验证码登录</string>
+    <string name="txt_password">密码</string>
+    <string name="cd_password">图片：密码</string>
+    <string name="txt_forgotPassword">忘记密码</string>
+
+    <!-- PasswordLoginActivity.kt -->
+    <string name="enterTips_password_empty">请输入密码</string>
+    <string name="enterTips_password_6">密码最少为6位</string>
+    <string name="errorMsg_pwdNotFoundInDB">该手机号的数据库密码不存在</string>
+    <string name="enterTips_password_incorrect">密码错误，请重试</string>
+
+    <!-- CaptchaSenderUtils.kt -->
+    <string name="tips_loginSuccessfully">登录成功</string>
+    <string name="txt_sent">发送成功</string>
+    <string name="txt_captchaNotSent">请先获取验证码</string>
+    <string name="txt_captchaError">验证码错误，请重试</string>
+    <string name="txt_captchaSendFailed">验证码发送失败，请稍后重试</string>
+    <string name="txt_registerSuccessfully">注册成功，正在返回登录界面</string>
+    <string name="txt_registerFailed">注册失败</string>
+    <string name="txt_userNotFound">无此用户，请先注册</string>
+    <string name="txt_samePassword">新密码不能与旧密码相同</string>
+    <string name="txt_passwordChangedSuccessfully">密码更改成功，正在返回登录界面</string>
+
+    <!-- activity_register.xml -->
+    <string name="txt_gotoLogin">已有账号，去登录</string>
+    <string name="txt_confirmPassword">确认密码</string>
+    <string name="cd_confirmPassword">图片：确认密码</string>
+
+    <!-- GetbackPasswordActivity.kt -->
+    <string name="enterTips_confirmPassword_empty">请再次输入密码</string>
+    <string name="enterTips_passwordInconsistency">两次输入的密码不一致</string>
+    <string name="txt_getbackPassword">找回密码</string>
+    <string name="enterTips_newPassword_empty">请输入新密码</string>
+
+    <!-- activity_getback_password.xml -->
+    <string name="txt_newPassword">新密码</string>
+    <string name="cd_newPassword">图片：新密码</string>
+    <string name="txt_confirmNewPassword">确认新密码</string>
+    <string name="cd_confirmNewPassword">图片：确认新密码</string>
+    <string name="txt_submit">提交</string>
+
+    <!-- CountDownTimerUtils.kt -->
+    <string name="txt_second">秒</string>
+    <string name="txt_resend">重新发送</string>
+
+    <!-- MySQLiteOpenHelper.kt -->
+    <string name="msgType_systemNotification">系统通知</string>
+    <string name="msgTitle_welcome">欢迎使用</string>
+    <string name="msgContent_welcome">欢迎使用EyeHelp！感谢您注册本App，我们将竭力为您提供满意的服务。</string>
+    <string name="msgTitle_clockInReminder">打卡提醒</string>
+    <string name="msgContent_kneadingAndPattingTherapy">您的打卡任务【揉拍疗法】还未打卡，请尽快完成。</string>
+    <string name="msgContent_acupointTherapy">您的打卡任务【点穴疗法】还未打卡，请尽快完成。</string>
+
+    <!-- activity_base_home.xml -->
+    <string name="txt_homepage">首页</string>
+    <string name="txt_visionRecords">视光档案</string>
+    <string name="txt_appointment">预约问诊</string>
+    <string name="txt_personal">个人中心</string>
+
+    <!-- MessageCenterActivity.kt -->
+    <string name="title_messageCenter">消息中心</string>
+
+    <!-- activity_message_center.xml -->
+    <string name="txt_noMessage">暂无消息</string>
+    
+    <!-- item_message.xml -->
+    <string name="cd_messageImg">图片：消息</string>
+
+    <!-- fragment_homepage -->
+    <string name="cd_visionCenter">图片：视光中心</string>
+    <string name="txt_visionCenter_newline">视光中心</string>
+    <string name="cd_medicinePrescription">图片：中药配伍</string>
+    <string name="txt_medicinePrescription_newline">中药配伍</string>
+    <string name="cd_visionStandard">图片：视力标准</string>
+    <string name="txt_visionStandard_newline">视力标准</string>
+    <string name="cd_eyeHelpClockIn">图片：护眼打卡</string>
+    <string name="txt_eyeHelpClockIn_newline">护眼打卡</string>
+    <string name="txt_more">更多</string>
+    <string name="cd_dataCollection">图片：数据采集</string>
+    <string name="txt_dataCollection">数据采集</string>
+    <string name="abstract_dataCollection">采集视力数据</string>
+    <string name="cd_healthSelfAssessment">图片：健康自评</string>
+    <string name="txt_healthSelfAssessment_newline">健康自评</string>
+    <string name="abstract_healthSelfAssessment">用眼习惯评价</string>
+    <string name="cd_dataMonitoring">图片：数据监控</string>
+    <string name="txt_dataMonitoring">数据监控</string>
+    <string name="abstract_dataMonitoring">分析预测数据</string>
+    <string name="cd_onlineBooking">图片：在线预约</string>
+    <string name="txt_onlineBooking">在线预约</string>
+    <string name="abstract_onlineBooking">专家预约治疗</string>
+
+    <!-- HomepageFragment.kt -->
+    <string name="txt_selfHelpFunction">自助功能</string>
+    <string name="txt_eyeHelpArticle">护眼资讯</string>
+
+    <!-- item_article.xml -->
+    <string name="cd_articleImg">图片：文章</string>
+
+    <!-- fragment_personal.xml -->
+    <string name="txt_username">用户名</string>
+    <string name="txt_edit">编辑</string>
+
+    <!-- PersonalFragment.kt -->
+    <string name="txt_personalInfo">个人信息</string>
+    <string name="txt_systemSetting">系统设置</string>
+    <string name="txt_feedback">意见反馈</string>
+
+    <!-- item_personal.xml -->
+    <string name="cd_itemImg">图片：子项图标</string>
+    <string name="txt_itemTxt">子项文本</string>
+    <string name="cd_openSubPage">图片：打开子页面</string>
+
+    <!-- EditUserInfoActivity.kt -->
+    <!-- <string name="txt_avatar">头像</string> -->
+    <string name="txt_name">姓名</string>
+    <string name="txt_age">年龄</string>
+    <string name="txt_sex">性别</string>
+    <string name="txt_address">地址</string>
+
+    <!-- item_user_info.xml -->
+    <string name="txt_itemTitle">子项标题</string>
+    <string name="txt_itemValue">子项值</string>
+
+    <!-- view_alert_dialog.xml -->
+    <string name="txt_colon">：</string>
+
+    <!-- activity_system_setting.xml -->
+    <string name="txt_versionUpdate">版本更新</string>
+    <string name="value_versionUpdate">当前版本：</string>
+    <string name="txt_logout">退出登录</string>
+    <string name="value_logout">当前账号：</string>
+
+    <!-- SystemSettingActivity.kt -->
+    <string name="txt_versionUpToDate">当前版本已是最新版</string>
+    <string name="msg_logout">确认退出登录？</string>
+
+    <!-- activity_feedback.xml -->
+    <string name="description_feedback">
+        \t\t感谢您选择EyeHelp，我们将努力为您提供专业和优质的服务。请您将对我们的意见或建议写下来告诉我们，感谢您的支持！</string>
+    <string name="txt_feedbackType">您希望反馈：</string>
+    <string name="txt_suggestions">意见及建议</string>
+    <string name="txt_complaint">投诉</string>
+    <string name="txt_yourFeedback">您的反馈：</string>
+    <string name="txt_inputYourFeedback">请输入您的意见</string>>
+
+    <!-- FeedbackActivity.kt -->
+    <string name="txt_feedbackSubmit_result">提交结果</string>
+    <string name="txt_feedbackSubmit_successfully">提交成功！感谢您的反馈</string>
+    <string name="txt_feedbackSubmit_failed">提交失败，请稍后再试</string>
+
+    <!-- activity_data_collection.xml -->
+    <string name="txt_offlineDataCollection">线下数据采集</string>
+
+    <!-- activity_appointment.xml -->
+    <string name="txt_submitTime">提交时间</string>
+    <string name="txt_submitState">受理中</string>
+    <string name="cd_warning">图片：提示</string>
+    <string name="txt_tips">温馨提示</string>
+    <string name="txt_tips_1">1、如有特殊情况需调整时间，将电话与您沟通。</string>
+    <string name="txt_tips_2">2、请保持电话畅通，2次未接听，该预约将被取消。</string>
+    <string name="txt_note_colon">备注：</string>
+
+
+    <!-- AppointmentActivity.kt -->
+    <string name="title_consultationAppointment">问诊预约</string>
+    <string name="txt_appointmentInfo">预约信息</string>
+    <string name="txt_location">所在地区</string>
+    <string name="txt_store_hospital">预约门店</string>
+    <string name="txt_physician">预约医师</string>
+    <string name="txt_type">预约类型</string>
+    <string name="txt_contactNumber">联系电话</string>
+    <string name="txt_familyMember">家庭成员</string>
+    <string name="txt_date">预约日期</string>
+    <string name="txt_time">预约时间</string>
+    <string name="txt_select">请选择</string>
+    <string name="txt_selectPlease">请选择</string>
+    <string name="txt_submitSuccessfully">提交成功！</string>
+
+    <!-- AppointmentInfoAdapter.kt -->
+    <string name="txt_dateWrong_late">预约的日期应超过当前日期</string>
+    <string name="txt_dateWrong_48">预约的日期需比当前日期晚48小时</string>
+    <string name="txt_timeWrong_late">预约的时间应超过当前时间</string>
+    <string name="txt_timeWrong_work">工作时间为8:00&#8211;22:00，请重新选择</string>
+
+    <!-- fragment_appointment.xml -->
+    <string name="txt_appointmentType_check">检查预约</string>
+    <string name="txt_appointmentType_train">训练预约</string>
+    <string name="txt_newAppointment">在线预约</string>
+
+    <!-- AppointmentFragment.kt -->
+    <string name="tab_title_all">全部</string>
+    <string name="tab_title_processing">受理中</string>
+    <string name="tab_title_confirmed">已确认</string>
+    <string name="tab_title_cancelled">已取消</string>
+
+    <!-- view_appointment.xml -->
+    <string name="txt_store_hospital_colon">预约门店：</string>
+    <string name="txt_physician_colon">预约医师：</string>
+    <string name="txt_time_colon">预约时间：</string>
+    <string name="txt_checkDetails">查看</string>
+
+    <!-- activity_health_self_assessment.xml -->
+    <string name="txt_questionnaireDescription">
+        用眼习惯测评等级：
+        \n\t\t\t\t优：得分>=75分；\t\t\t  良：50&#060;=得分&#060;75分
+        \n\t\t\t\t中：25&#060;=得分&#060;50分；差：0&#060;=得分&#060;25分</string>
+
+    <!-- HealthSelfAssessmentActivity.kt -->
+    <string name="txt_healthSelfAssessment">健康自评</string>
+    <string name="txt_eyeHabitAssessment">用眼习惯测评（计分）</string>
+    <string name="msg_evaluationCompleted">你已完成测评！\n总分为 </string>
+    <string name="txt_points">分</string>
+    <string name="txt_retest">重新测评</string>
+    <string name="txt_close">关闭</string>
+
+    <!-- item_question.xml -->
+    <string name="txt_question">问题描述</string>
+    <string name="txt_yes">是</string>
+    <string name="txt_no">否</string>
+
+    <!-- activity_data_monitoring.xml -->
+    <string name="txt_myopiaPrediction">近视预测</string>
+
+    <!-- DataMonitoringActivity.kt -->
+    <string name="title_dataMonitoring">数据监控</string>
+
+    <!-- activity_myopia_prediction.xml -->
+    <string name="txt_forecast">预测</string>
+
+    <!-- MyopiaPredictionActivity.kt -->
+    <string name="txt_relevantInfo">相关信息（请先完成健康评测）</string>
+    <string name="txt_initialMyopiaAge">初始近视年龄</string>
+    <string name="txt_initialMyopiaDegree">初始近视度数</string>
+    <string name="txt_myopicInterventionMeasure">近视干预手段</string>
+    <string name="txt_eyeBehaviorHabits">用眼行为习惯</string>
+
+    <!-- activity_myopia_prediction_result.xml -->
+    <string name="cd_prediction_result_header">图片：提示图片</string>
+    <string name="txt_explanation_age">当前年龄:</string>
+    <string name="txt_explanation_degree">当前度数:</string>
+    <string name="txt_explanation_1">如果没有及时进行有效近视防控</string>
+    <string name="txt_explanation_2">明年的近视度数可能增长为</string>
+    <string name="txt_degree">度</string>
+    <string name="txt_explanation_3">17岁时的近视度数可能为</string>
+    <string name="txt_explanation_note">\t\t\t备注：近视预测结果为大数据模拟结果，如有疑问，请咨询相关眼科医师。</string>
+
+    <!-- MyopiaPredictionResultActivity.kt -->
+    <string name="txt_explanation">预测数据解读</string>
+
+    <!-- activity_clock_in.xml -->
+    <string name="txt_addClockInTask">添加打卡任务</string>
+
+    <!-- ClockInActivity.kt -->
+    <string name="txt_eyeHelpClockIn">护眼打卡</string>
+    <string name="txt_myClockInTask">我的打卡任务</string>
+    <string name="clockInTask_state_notClockedIn">未打卡</string>
+    <string name="clockInTask_state_clockedIn">已打卡</string>
+
+    <!-- item_clock_in_task.xml -->
+    <string name="txt_clockInTaskName">任务名称</string>
+    <string name="txt_clockInTaskState">打卡状态</string>
+    <string name="txt_clockInTaskAbstract">任务简要</string>
+
+    <!-- activity_add_clock_in_task.xml -->
+    <string name="txt_recommendedClockInTask">推荐打卡任务</string>
+    <string name="txt_otherClockInTask">其他打卡任务</string>
+    <string name="txt_noClockInTask">暂无打卡任务</string>
+    <string name="txt_add">添加</string>
+
+    <!-- AddClockInTaskActivity.kt -->
+    <string name="txt_add_successfully">添加成功！</string>
+
+    <!-- activity_clock_in_task_details.xml -->
+    <string name="cd_clockInTaskImg">图片：打卡任务图片</string>
+
+    <string name="txt_clockInTask1_1">基本手法：</string>
+    <string name="txt_clockInTask1_2">仰卧位：</string>
+    <string name="txt_clockInTask1_3">俯卧位：</string>
+    <string name="txt_clockInTask1_4">正坐位：</string>
+    <string name="txt_clockInTask1_5">注意事项：</string>
+    <string name="txt_clockIn">打卡</string>
+
+    <!-- ClockInTaskDetailsActivity.kt -->
+    <string name="txt_clockIn_successfully">打卡成功！</string>
+    <string name="txt_add_empty">请选择一个任务</string>
+
+    <!-- activity_medicine_prescription.xml -->
+    <string name="txt_recommendedPrescription">推荐配伍</string>
+    <string name="txt_otherPrescription">其他配伍</string>
+
+    <!-- MedicinePrescriptionActivity.kt -->
+    <string name="title_medicinePrescription">中药配伍</string>
+
+    <!-- item_prescription.xml -->
+    <string name="prescription_name">配伍名称：</string>
+    <string name="prescription_function">功能主治：</string>
+
+    <!-- activity_medicine_prescription_details.xml -->
+    <string name="txt_prescription_function">主治功能</string>
+    <string name="txt_prescription_component">组成成分</string>
+    <string name="txt_prescription_usage">用法用量</string>
+
+
+
+    <!-- activity_vision_standard.xml -->
+    <string name="txt_visionDevelopmentStandard">学龄前婴幼儿视力发育标准</string>
+    <string name="txt_ocularAxisDevelopmentStandard">儿童眼轴发育标准均值表</string>
+
+    <!-- VisionStandardActivity.kt -->
+    <string name="txt_visionStandard">视力标准</string>
+
+    <!-- activity_vision_standard1.xml -->
+    <string name="txt_visionStandard_1">0&#8211;6周岁视力发育标准</string>
+    <string name="txt_visionStandard_2">生理屈光度发育标准</string>
+
+    <!-- activity_vision_standard2.xml -->
+    <string name="txt_visionStandard_3">儿童眼轴发育均值表</string>
+
+    <!-- 上面已检查 -->
+
+
+
+
+
+
+
+
+
+
+
+    <!-- activity_vision_center.xml -->
+    <string name="txt_basicVisionInfo">基本视力信息</string>
+    <string name="txt_modify">修改</string>
+    <string name="txt_visualAcuity">裸眼视力(D)</string>
+    <string name="txt_visualAcuity_colon">裸眼视力(D)：</string>
+    <string name="txt_leftEye">左眼：</string>
+    <string name="txt_empty">无</string>
+    <string name="txt_rightEye">右眼：</string>
+    <string name="txt_correctedVision">矫正视力(D)</string>
+    <string name="txt_correctedVision_colon">矫正视力(D)：</string>
+    <string name="txt_axialLength">眼轴长度(mm)</string>
+    <string name="txt_axialLength_colon">眼轴长度(mm)：</string>
+    <string name="txt_intraocularPressure">眼压(mmHg)</string>
+    <string name="txt_intraocularPressure_colon">眼压(mmHg)：</string>
+    <string name="txt_visualTrendChart">视力趋势图</string>
+    <string name="txt_showAllData">提示：左右滑动查看全部数据</string>
+
+
+
+    <!-- activity_appointment_details.xml -->
+    <string name="txt_delete">删除</string>
+    <string name="txt_note">备注</string>
+
+    <!-- fragment_vision_records.xml -->
+    <string name="txt_visionHealthRecords">视力健康档案</string>
+    <string name="txt_refractiveInterventionRecords">眼屈光干预档案</string>
+    <string name="txt_eyeHealthDevelopmentRecords">眼健康发育档案</string>
+
+    <!-- VisionCenterActivity.kt -->
+    <string name="title_visionCenter">视光中心</string>
+    <string name="txt_axisXLabel_month">(月)</string>
+
+    <!-- WriteVisionDataActivity.kt -->
+    <string name="txt_writeVisionData">填写视力数据</string>
+
+    <!-- DataCollectionActivity.kt -->
+    <string name="title_dataCollection">数据采集</string>
+
+    <!-- activity title -->
+    <string name="title_myAppointment">我的预约</string>
+    <string name="title_appointmentDetails">预约详情</string>
+
+    <!-- navigationBar -->
+    <string name="txt_information">信息</string>
+</resources>

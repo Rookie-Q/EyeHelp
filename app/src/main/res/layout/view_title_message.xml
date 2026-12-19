@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/titleView_height"
+    android:background="@drawable/title_view_background"
+    tools:context=".view.TitleMessageView">
+
+    <TextView
+        android:id="@+id/tv_titleMessageView_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:text="@string/txt_title"
+        android:textColor="@android:color/white"
+        android:textSize="@dimen/titleView_textSize" />
+
+    <android.widget.Button
+        android:id="@+id/btn_titleMessageView_message"
+        style="?android:attr/borderlessButtonStyle"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_alignEnd="@id/tv_titleMessageView_title"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/btn_message" />
+</RelativeLayout>

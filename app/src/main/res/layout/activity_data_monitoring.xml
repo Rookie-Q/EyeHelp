@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".activities.main.homepage.selfHelpFunction.dataMonitoring.DataMonitoringActivity">
+
+    <com.qjh.eyehelp.view.TitleBackView
+        android:id="@+id/tbv_dataMonitoring"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <com.csdn.roundview.RoundRelativeLayout
+        android:id="@+id/btn_myopiaPrediction"
+        android:layout_width="320dp"
+        android:layout_height="120dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="40dp"
+        android:background="@color/colorGreen"
+        app:rRadius="8dp"
+        app:rStrokeWidth="2dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:drawableStart="@drawable/bg_myopia_prediction"
+            android:drawablePadding="10dp"
+            android:ellipsize="end"
+            android:singleLine="true"
+            android:text="@string/txt_myopiaPrediction"
+            android:textColor="@android:color/white"
+            android:textSize="22sp" />
+    </com.csdn.roundview.RoundRelativeLayout>
+</LinearLayout>

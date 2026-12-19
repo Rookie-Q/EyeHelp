@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    tools:context=".view.AlertDialogView">
+
+    <TextView
+        android:id="@+id/tv_alertDialog_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="30dp"
+        android:text="@string/txt_title"
+        android:textSize="18sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="2dp"
+        android:text="@string/txt_colon"
+        android:textSize="18sp" />
+
+    <EditText
+        android:id="@+id/edtTxt_alertDialog_input"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="5dp"
+        android:importantForAutofill="no"
+        android:inputType="text"
+        android:lines="1"
+        android:textSize="18sp"
+        android:theme="@style/MyEditTextStyle"
+        tools:ignore="LabelFor" />
+</LinearLayout>

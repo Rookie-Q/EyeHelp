@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activities.main.homepage.basicFunction.clockIn.AddClockInTaskActivity">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.qjh.eyehelp.view.TitleBackView
+            android:id="@+id/tbv_addClockInTask"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <com.qjh.eyehelp.view.CardTitleView
+            android:id="@+id/ctv_addClockInTask"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tbv_addClockInTask" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_recommendedClockInTask"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/ctv_addClockInTask"
+            android:layout_centerHorizontal="true"
+            android:layout_marginStart="5dp"
+            android:layout_marginEnd="5dp" />
+
+        <android.widget.Button
+            android:id="@+id/btn_addClockInTask_add"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_below="@id/rv_recommendedClockInTask"
+            android:layout_alignParentBottom="true"
+            android:layout_centerHorizontal="true"
+            android:layout_margin="10dp"
+            android:background="@drawable/btn_background_green"
+            android:text="@string/txt_add"
+            android:textColor="@android:color/white" />
+
+        <TextView
+            android:id="@+id/tv_noClockInTask"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/ctv_addClockInTask"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="20dp"
+            android:text="@string/txt_noClockInTask"
+            android:textSize="22sp"
+            android:visibility="gone" />
+    </RelativeLayout>
+</ScrollView>

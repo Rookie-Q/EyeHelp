@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#008577</color>
+    <color name="colorPrimaryDark">#00574B</color>
+
+    <!-- custom colors -->
+    <color name="colorPrimaryGreen">#1CBCB4</color>
+    <color name="colorDarkRed">#D12D2E</color>
+    <color name="colorDarkerBlue">#1874D0</color>
+    <color name="colorDarkGray">#747474</color>
+    <color name="colorLightGray">#F2F2F2</color>
+    <color name="colorGray">#F8F9FA</color>
+    <color name="colorBlue">#5290FF</color>
+    <color name="colorDeepBlue">#309CBD</color>
+    <color name="colorDarkBlue">#288ACC</color>
+    <color name="colorGreen">#7CBD30</color>
+    <color name="colorLightPurple">#B39AE3</color>
+    <color name="colorLightBlue">#74B8E5</color>
+    <color name="colorLightYellow">#FFF7EA</color>
+    <color name="colorLightGreen">#AFCE64</color>
+    <color name="colorVeryLightBlue">#EAF7FF</color>
+    <color name="colorVeryLightGray">#F5F5F3</color>
+    <color name="colorPureBlue">#3B9BDB</color>
+    <!-- 上面已检查 -->
+
+
+
+
+    <color name="cl_light_orange">#FFCD41</color>
+    <color name="cl_orange">#FFA000</color>
+    <color name="cl_very_light_blue">#60C3E0</color>
+    <color name="ic_launcher_background">#00C4B1</color>
+
+
+
+
+    <color name="cl_light_pink">#FBA6B7</color>
+    <color name="cl_blue_green">#06CCC7</color>
+    <color name="cl_dark_green">#64B532</color>
+    <color name="cl_pink">#EA4C89</color>
+    <color name="cl_editText_background">#FAFAFA</color>
+    <color name="cl_white_smoke">#F5F5F5</color>
+    <color name="btn_background_grey">#E0E2E8</color>
+    <color name="cl_forecast_line_1">#F04937</color>
+    <color name="cl_forecast_line_2">#458DFB</color>
+</resources>

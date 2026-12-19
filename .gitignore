@@ -1,0 +1,27 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/app/build
+/app/release
+/captures
+.externalNativeBuild
+.cxx
+
+# 崩溃与运行日志
+hs_err_pid*.log
+replay_pid*.log
+*.hprof
+
+# 含第三方密钥与签名口令的本地配置（模板见 secrets.properties.example）
+/secrets.properties
+
+# 含真实手机号的数据库脚本，仅保留在本地
+/EyeHelp DataBase Sql.txt

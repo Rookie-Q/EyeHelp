@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">EyeHelp</string>
+    <string name="app_name_translatable">EyeHelp</string>
+    <string name="app_database_name" translatable="false">EyeHelp.db</string>
+    <string name="app_datafile_name" translatable="false">data</string>
+
+    <!-- ***AlertDialog -->
+    <string name="title_permissionFailed">Permission application failed.</string>
+    <string name="msg_allowPermission">For better service, please allow the permissions required by the application.</string>
+    <string name="msg_register">Your account is unregistered, would you like to register?</string>
+    <string name="txt_ok">OK</string>
+    <string name="txt_cancel">Cancel</string>
+    <string name="msg_login">Your account is registered, go to login?</string>
+
+    <!-- MyWelcomeActivity.kt -->
+    <string name="title_basicPage_eyehelpManagement">Eyehelp management</string>
+    <string name="description_basicPage_eyehelpManagement">Manage, analyze and count your vision information</string>
+    <string name="title_basicPage_visionPreventionAndControl">Vision prevention and control</string>
+    <string name="description_basicPage_visionPreventionAndControl">Provide you with intelligent myopia prevention and control scheme</string>
+
+    <!-- MyApplication.kt -->
+    <string name="errorMsg_phoneNumber_notFound_1">Wrong phoneNumber to be stored.</string>
+    <string name="errorMsg_phoneNumber_notFound_2">PhoneNumber not found in database.</string>
+    <string name="txt_change">Change</string>
+    <string name="txt_changeFailed">Change failed</string>
+    <string name="txt_changeSuccessfully">Change successfully!</string>
+
+
+    <!-- LoginUtils.kt -->
+    <string name="btnTips_back">Press again to exit the application</string>
+    <string name="errorMsg_openHomepageError">Failed to open the homepage. Please ensure that the user has logged in.</string>
+
+    <!-- view_title.xml -->
+    <string name="txt_title">Title</string>
+
+    <!-- activity_login_captcha.xml -->
+    <!-- cd_* = contentDescription_* -->
+    <string name="cd_headerImg">Image: EyeHelp logo</string>
+    <string name="cd_phoneNumber">Image: Phone number</string>
+    <string name="cd_captcha">Image: Captcha</string>
+    <string name="txt_register">Register</string>
+    <string name="txt_passwordLogin">Password login</string>
+    <string name="txt_phoneNumber">Phone number</string>
+    <string name="txt_captcha">Captcha</string>
+    <string name="txt_send">Send</string>
+    <string name="txt_login">Login</string>
+
+    <!-- CaptchaLoginActivity.kt -->
+    <string name="enterTips_captcha_empty">Please enter the captcha</string>
+
+    <!-- SyntaxCheckUtils -->
+    <string name="enterTips_phoneNumber_empty">Please enter your phoneNumber</string>
+    <string name="enterTips_phoneNumber_11">Please enter an 11 digit phoneNumber</string>
+    <string name="enterTips_phoneNumber_incorrect">Please enter the correct phoneNumber</string>
+
+    <!-- activity_login_password.xml -->
+    <string name="txt_captchaLogin">Captcha login</string>
+    <string name="txt_password">Password</string>
+    <string name="cd_password">Image: Password</string>
+    <string name="txt_forgotPassword">Forgot password</string>
+
+    <!-- PasswordLoginActivity.kt -->
+    <string name="enterTips_password_empty">Please enter the password</string>
+    <string name="enterTips_password_6">Password minimum 6 letters</string>
+    <string name="errorMsg_pwdNotFoundInDB">Password not found in DB.</string>
+    <string name="enterTips_password_incorrect">Password error, please try again</string>
+
+    <!-- CaptchaSenderUtils.kt -->
+    <string name="tips_loginSuccessfully">Login successfully</string>
+    <string name="txt_sent">Successfully sent</string>
+    <string name="txt_captchaNotSent">Please obtain the captcha first</string>
+    <string name="txt_captchaError">Captcha error, please try again</string>
+    <string name="txt_captchaSendFailed">Failed to send the captcha. Please try again later</string>
+    <string name="txt_registerSuccessfully">Successfully registered, returning to login interface</string>
+    <string name="txt_registerFailed">Register failed</string>
+    <string name="txt_userNotFound">No such user, please register first</string>
+    <string name="txt_samePassword">The old and new passwords cannot be the same</string>
+    <string name="txt_passwordChangedSuccessfully">Password changed successfully, returning to login interface</string>
+
+    <!-- activity_register.xml -->
+    <string name="txt_gotoLogin">Goto login</string>
+    <string name="txt_confirmPassword">Confirm password</string>
+    <string name="cd_confirmPassword">Image: Confirm password</string>
+
+    <!-- GetbackPasswordActivity.kt -->
+    <string name="enterTips_confirmPassword_empty">Please enter your password again</string>
+    <string name="enterTips_passwordInconsistency">The passwords are inconsistent</string>
+    <string name="txt_getbackPassword">Getback password</string>
+    <string name="enterTips_newPassword_empty">Please enter the new password</string>
+
+    <!-- activity_getback_password.xml -->
+    <string name="txt_newPassword">New password</string>
+    <string name="cd_newPassword">Image: New password</string>
+    <string name="txt_confirmNewPassword">Confirm new password</string>
+    <string name="cd_confirmNewPassword">Image: Confirm new password</string>
+    <string name="txt_submit">Submit</string>
+
+    <!-- CountDownTimerUtils.kt -->
+    <string name="txt_second">S</string>
+    <string name="txt_resend">Resend</string>
+
+    <!-- MySQLiteOpenHelper.kt -->
+    <string name="msgState_read" translatable="false">read</string>
+    <string name="msgState_unread" translatable="false">unread</string>
+    <string name="msgType_systemNotification">SystemNotification</string>
+    <string name="msgTitle_welcome">Welcome</string>
+    <string name="msgContent_welcome">
+        Welcome to Eyehelp! Thank you for registering this app.
+        We will try our best to provide you with satisfactory services.
+    </string>
+    <string name="msgSendTime_welcome" translatable="false">2022&#8211;03&#8211;21 08:28</string>
+    <string name="msgTitle_clockInReminder">ClockIn Reminder</string>
+    <string name="msgContent_kneadingAndPattingTherapy">
+        Your clockIn task [kneading and patting therapy] has not been clocked out yet.
+        Please complete it as soon as possible.
+    </string>
+    <string name="msgSendTime_kneadingAndPattingTherapy" translatable="false">2022&#8211;03&#8211;21 10:25</string>
+    <string name="msgContent_acupointTherapy">
+        Your clockIn task [acupoint therapy] has not been clocked out,
+        please complete it as soon as possible.
+    </string>
+    <string name="msgSendTime_acupointTherapy" translatable="false">2022&#8211;03&#8211;21 14:55</string>
+
+    <!-- activity_base_home.xml -->
+    <string name="txt_homepage">Homepage</string>
+    <string name="txt_visionRecords">VisionRecords</string>
+    <string name="txt_appointment">Appointment</string>
+    <string name="txt_personal">Personal</string>
+
+    <!-- MessageCenterActivity.kt -->
+    <string name="title_messageCenter">Message Center</string>
+
+    <!-- activity_message_center.xml -->
+    <string name="txt_noMessage">No message</string>
+
+    <!-- item_message.xml -->
+    <string name="cd_messageImg">Image: Message</string>
+
+    <!-- fragment_homepage -->
+    <string name="cd_visionCenter">Image: Vision center</string>
+    <string name="txt_visionCenter_newline">Vision\nCenter</string>
+    <string name="cd_medicinePrescription">Image: Medicine prescription</string>
+    <string name="txt_medicinePrescription_newline">Medicine\nPrescription</string>
+    <string name="cd_visionStandard">Image: Vision standard</string>
+    <string name="txt_visionStandard_newline">Vision\nStandard</string>
+    <string name="cd_eyeHelpClockIn">Image: EyeHelp clockIn</string>
+    <string name="txt_eyeHelpClockIn_newline">EyeHelp\nClockIn</string>
+    <string name="txt_more">More</string>
+    <string name="cd_dataCollection">Image: Data collection</string>
+    <string name="txt_dataCollection">DataCollection</string>
+    <string name="abstract_dataCollection">vision data collect</string>
+    <string name="cd_healthSelfAssessment">Image: Health self-assessment</string>
+    <string name="txt_healthSelfAssessment_newline">Health\nSelf-assessment</string>
+    <string name="abstract_healthSelfAssessment">eye behavior</string>
+    <string name="cd_dataMonitoring">Image: Data monitoring</string>
+    <string name="txt_dataMonitoring">DataMonitoring</string>
+    <string name="abstract_dataMonitoring">analyze and forecast</string>
+    <string name="cd_onlineBooking">Image: Online booking</string>
+    <string name="txt_onlineBooking">OnlineBooking</string>
+    <string name="abstract_onlineBooking">appointment for treatment</string>
+
+    <!-- HomepageFragment.kt -->
+    <string name="txt_selfHelpFunction">Self-help Function</string>
+    <string name="txt_eyeHelpArticle">EyeHelp Articles</string>
+    <string name="txt_articleTitle_1" translatable="false">防蓝光眼镜真的能护眼吗？</string>
+    <string name="txt_articleAbstract_1" translatable="false">防蓝光眼镜对于蓝光引起的视疲劳有一定的缓冲作用，但不能在防控近视方面取得明显效果。</string>
+    <string name="txt_articleTitle_2" translatable="false">假期学生护眼六步法</string>
+    <string name="txt_articleAbstract_2" translatable="false">每年暑假，特别是寒假，是儿童青少年近视的高发季，孩子经常与电子产品为伴，这对近视防控提出了更高要求。</string>
+    <string name="txt_articleTitle_3" translatable="false">近视眼中医治疗六法</string>
+    <string name="txt_articleAbstract_3" translatable="false">近视眼中医名“能近怯远症”，采用升阳泄阴，补阴壮阳、益心定志等法，取得较好效果。</string>
+    <string name="txt_articleTitle_4" translatable="false">超长寒假，孩子们如何护眼？</string>
+    <string name="txt_articleAbstract_4" translatable="false">户外活动时间减少，在家近距离用眼事件增多，保护孩子们的视力显得更加困难。</string>
+    <string name="txt_articleTitle_5" translatable="false">高度近视者的五个护眼方法</string>
+    <string name="txt_articleAbstract_5" translatable="false">高度近视者由于眼轴相对较长且眼球壁极薄，因此在日常生活中更应做好护眼措施。</string>
+    <string name="txt_articleTitle_6" translatable="false">巧用穴位，护眼养眼</string>
+    <string name="txt_articleAbstract_6" translatable="false">通过按摩眼部穴位来调整眼部的血液循环，改善眼部疲劳，以达到护眼效果。</string>
+    <string name="txt_articleTitle_7" translatable="false">叶黄素和叶黄酯的护眼功能</string>
+    <string name="txt_articleAbstract_7" translatable="false">叶黄素与叶黄酯作为黄斑点色素的重要组成部分，可吸收强损伤的蓝色光纤，对眼部有一定的保护作用。</string>
+    <string name="txt_articleTitle_8" translatable="false">赏雪景莫忘保暖护眼</string>
+    <string name="txt_articleAbstract_8" translatable="false">冬日赏雪乃一大乐事，需提醒您的是，欣赏雪景时且莫忽视冰雪天气对人体健康和安全的影响。</string>
+    <string name="txt_articleTitle_9" translatable="false">食之有道，护眼亮眸</string>
+    <string name="txt_articleAbstract_9" translatable="false">临床研究证明，眼角膜的光洁度、明亮度以及视力状况，都与眼镜相关结构的营养状态密切相关。</string>
+    <string name="txt_articleTitle_10" translatable="false">且说护眼用品</string>
+    <string name="txt_articleAbstract_10" translatable="false">传统的护眼方法时从医学角度出发，而随着科技的进步，一些新型护眼用品逐渐受到青睐。</string>
+
+    <!-- item_article.xml -->
+    <string name="cd_articleImg">Image: Article</string>
+
+    <!-- activity_article_1.xml -->
+    <string name="article1_author" translatable="false">\t作者：刘小晓</string>
+    <string name="article1_time" translatable="false">\t发布时间：2022&#8211;03&#8211;21 18:20:13</string>
+    <string name="article1_keywords" translatable="false">\t关键词：蓝光；眼镜；护眼</string>
+    <string name="article1_context_p1" translatable="false">
+        \t\t\t\t近年来，防蓝光概念异常火爆，显示屏眼镜、手机膜、护肤品……无不打着防蓝光的口号。
+        人们购买眼镜的时候都会被推荐防蓝光眼镜，有的甚至还会说这种眼镜能预防和缓解近视。蓝光到底有什么危害，防蓝光眼镜真的能防近视？
+    </string>
+    <string name="article1_subtitle_1" translatable="false">蓝光不能一防了之</string>
+    <string name="article1_context_p2to4" translatable="false">
+        \t\t\t\t根据大多数国家的标准，将波长范围在400~500纳米之间的可见光称为蓝光，大多数人会认为蓝光全是有害的，它广泛存在于自然界中、电子屏幕和太阳光，甚至许多LED灯具的光也有蓝光。\n
+        \t\t\t\t实际上，在整个波段的蓝光中又可以细分为两部分，一部分确实对眼睛视网膜会造成光学损害，加速视网膜黄斑区细胞的氧化衰老。通常这部分蓝光的波长大约在415~450纳米，它对眼睛的损伤是逐渐积累而形成的。专家认为蓝光危害与视网膜接收到蓝光的剂量有关，只有在长时间、高强度的照射下，蓝光才有可能造成视网膜的伤害。\n
+        \t\t\t\t在蓝光中还有一部分对人体有益，那就是波长在480~500纳米的蓝光，它可以调整生物节律，对于睡眠、情绪、记忆都有帮助。如果把这个波长的蓝光过滤掉了，会影响人体褪黑素的分泌，影响人的昼夜规律，造成失眠、情绪不稳定等。
+    </string>
+    <string name="article1_subtitle_2" translatable="false">防蓝光不等于防近视</string>
+    <string name="article1_context_p5to6" translatable="false">
+        \t\t\t\t防蓝光眼镜是一种能够预防蓝光刺激眼睛的眼镜，通过在镜片表面镀膜将有害蓝光进行反射，或者在镜片基材中加入防蓝光因子，将有害蓝光吸收，实.现对有害蓝光的阻隔，保护人眼免受蓝光长期辐射可能带来的损伤。\n
+        \t\t\t\t虽然防蓝光眼镜对于蓝光弓|起的视疲劳有一定的缓解作用，但这并不能证明防蓝光眼镜在防控近视方面能够起到明显效果。理论上，眼球结构中与近视度数有关的参数主要是角膜曲率和眼轴长度，而蓝光影响的主要是视网膜，因此防蓝光眼镜并不能预防近视。
+    </string>
+    <string name="article1_subtitle_3" translatable="false">\t有效护眼的好习惯</string>
+    <string name="article1_subtitle_3_1" translatable="false">遵循“20&#8211;20&#8211;20”法则，缓解视疲劳</string>
+    <string name="article1_context_p7" translatable="false">
+        \t\t\t\t在工作、学习时，遵循“20-20-20”法则，即使用电脑时每隔20分钟要抬头远眺6米（20英尺）外的任何物体至少20秒钟以上，放松睫状肌，缓解视疲劳。
+    </string>
+    <string name="article1_subtitle_3_2" translatable="false">\t避免在黑暗中使用电子产品</string>
+    <string name="article1_context_p8" translatable="false">
+        \t\t\t\t在昏暗或者完全黑暗的情况下看电子产品，由于没有背景光，光线反差大，容易引起眼疲劳、眼睛干涩等问题，造成视力下降，会对眼睛造成不可逆的损伤。
+    </string>
+    <string name="article1_subtitle_3_3" translatable="false">\t保证均衡的饮食</string>
+    <string name="article1_context_p9" translatable="false">
+        \t\t\t\t在日常生活中要保证均衡的饮食，吃不同种类的水果和蔬菜，多补充叶黄素和鱼油，例如菠菜、木瓜、南瓜等，里面的欧米伽3可以保护黄斑部感光细胞，是眼睛的防晒剂。
+    </string>
+
+    <!-- activity_article_4.xml -->
+    <string name="article4_author" translatable="false">\t作者：《民生周刊》——罗燕</string>
+    <string name="article4_time" translatable="false">\t发布时间：2022&#8211;03&#8211;21 18:20:13</string>
+    <string name="article4_keywords" translatable="false">\t关键词：护眼；眼镜；户外活动</string>
+    <string name="article4_context_p1to3" translatable="false">
+        \t\t\t\t“给孩子配副眼镜吧”\n
+        \t\t\t\t拿到验光结果后，杨丽听到了这样的建议。作为一名“海淀妈“，她对孩子以后可能近视有心理准备，但没想到近视会来得这么早。
+        杨丽的孩子才上小学二年级，这学期总说黑板上的字有些看不清楚，趁着放假，她带孩子做了视力检查，发现孩子已经近视200度。
+        杨丽后悔没及早保护孩子的眼睛，孩子有时会拿大人的手机看几集动画片，还要上一些在线课程，那时她总是抱着一丝侥幸心理。\n
+        \t\t\t\t今年的寒假长达40多天，而且疫情防控要求依然严格，孩子户外活动时间减少，在家近距离用眼时间增加，保护孩子的视力显得更难。
+        近日，教育部发布《2021年寒假中小学生和幼儿护眼要诀》，引导中小学生和幼儿在寒假期间合理安排学习、生活，科学健康护眼。
+    </string>
+    <string name="article4_subtitle_1" translatable="false">10个学生9个近视</string>
+    <string name="article4_context_p4to6" translatable="false">
+        \t\t“一年换了两副眼镜。”提到孩子的近视，湖南的王志有些无奈。他的儿子上初二，去年上半年在家上了几个月的网课，学校复课后去检查视力，就发现眼镜度数需要上调50度，于是换了一副眼镜。到了年底，再带孩子去检查视力时，发现原来的眼镜又不合适了，还要再上调50度，只好再次换眼镜。\n
+        \t\t“6儿子班上40多个人，只有10多个人不戴眼镜。”王志说，他记得自己上学的时候，班上戴眼镜的是少数。\n
+        \t\t教育部去年8月份公布了对9个省区市小学、初中、高中学生在疫情期间视力变化情况的调研结果。半年多来，被调查学生视力不良发生率从59.2%.上升到70.6%，其中小学生视力不良率为61.6%、初中生视力不良率为80.3%、高中生视力不良率为89.3%。也就是说，到高中毕业的时候，10个学生里9个近视了。
+    </string>
+    <string name="article4_subtitle_2" translatable="false">养成良好的行为习惯</string>
+    <string name="article4_context_p7to9" translatable="false">
+        \t\t\t\t“保持正确读写姿势，一尺拳加一寸”“每天坚持做两次眼保健操”“充足睡眠，规律作息”……《2021年寒假中小学生和幼儿护眼要诀》强调了这些生活习惯。\n
+        \t\t\t\t事实上，“一尺一拳一寸”是近视防控中经常被提及的要诀，指的是阅读书写时桌椅高度要合适，做到书本离眼睛一尺、胸口离桌一拳、握笔手指离笔尖一寸。\n
+        \t\t\t\t“近视是可以预防的，也是可以规避的，而且防大于治。”范春雷强调。他认为，近视跟学习强度和学习习惯有很大关系。现在的孩子把太多精力放在学习上，相应地就减少了体育运动时间，减少了眼肌放松的机会。
+    </string>
+    <string name="article4_subtitle_3" translatable="false">电子产品使用要节制</string>
+    <string name="article4_context_p10to11" translatable="false">
+        \t\t\t\t手机、电脑、电视……电子产品大量使用是近年来青少年近视率上升的重要原因。疫情期间的网课已经让很多孩子视力下降。寒假期间如何控制孩子的视屏时间成为很多家庭的难题。\n
+        \t\t\t\t国家卫健委在《儿童青少年新冠肺炎疫情期间近视预防指引》对中小学生电子产品使用时间做出规定:线上学习时间，小学生每天不超过2.5小时，每次不超过20分钟。中学生每天不超过4小时，每次不超过30分钟。其他用途的视屏时间每天累计不超过1小时。
+    </string>
+
+    <!-- fragment_personal.xml -->
+    <string name="txt_username">Username</string>
+    <string name="txt_edit">Edit</string>
+
+    <!-- PersonalFragment.kt -->
+    <string name="txt_personalInfo">Personal info</string>
+    <string name="txt_systemSetting">System settings</string>
+    <string name="txt_feedback">Feedback</string>
+
+    <!-- item_personal.xml -->
+    <string name="cd_itemImg">Image: Item image</string>
+    <string name="txt_itemTxt">ItemText</string>
+    <string name="cd_openSubPage">Image: OpenSubPage</string>
+
+    <!-- EditUserInfoActivity.kt -->
+    <!-- <string name="txt_avatar">Avatar</string> -->
+    <string name="txt_name">Name</string>
+    <string name="txt_age">Age</string>
+    <string name="txt_sex">Sex</string>
+    <string name="txt_address">Address</string>
+
+    <!-- item_user_info.xml -->
+    <string name="txt_itemTitle">ItemTitle</string>
+    <string name="txt_itemValue">ItemValue</string>
+
+    <!-- view_alert_dialog.xml -->
+    <string name="txt_colon">:</string>
+
+    <!-- activity_system_setting.xml -->
+    <string name="txt_versionUpdate">Version update</string>
+    <string name="value_versionUpdate">Version:</string>
+    <string name="txt_logout">Logout</string>
+    <string name="value_logout">Now account: </string>
+
+    <!-- SystemSettingActivity.kt -->
+    <string name="txt_versionUpToDate">Version is up to date.</string>
+    <string name="msg_logout">Confirm logout?</string>
+
+    <!-- activity_feedback.xml -->
+    <string name="description_feedback">
+        \t\tThank you for choosing EyeHelp.We will strive to provide you with professional and high-quality services.
+        Please write down your comments or suggestions to us. Thank you for your support!</string>
+    <string name="txt_required" translatable="false">*</string>
+    <string name="txt_feedbackType">You want to feedback of:</string>
+    <string name="txt_suggestions">Suggestions</string>
+    <string name="txt_complaint">Complaint</string>
+    <string name="txt_yourFeedback">Your feedback:</string>
+    <string name="txt_inputYourFeedback">Please enter your feedback.</string>
+
+    <!-- FeedbackActivity.kt -->
+    <string name="txt_feedbackSubmit_result">Submit result</string>
+    <string name="txt_feedbackSubmit_successfully">Submit successfully! Thank you for your feedback</string>
+    <string name="txt_feedbackSubmit_failed">Submission failed. Please try again later</string>
+
+    <!-- activity_data_collection.xml -->
+    <string name="txt_offlineDataCollection">Offline Data Collection</string>
+
+    <!-- activity_appointment.xml -->
+    <string name="txt_submitTime">SubmitTime</string>
+    <string name="txt_submitState">BeingAccepted</string>
+    <string name="cd_warning">Image: information</string>
+    <string name="txt_tips">Tips</string>
+    <string name="txt_tips_1">1. If the time needs to be adjusted under special circumstances, we will call you.</string>
+    <string name="txt_tips_2">2. Please keep the phone unblocked. If you don\'t answer twice, the appointment will be cancelled.</string>
+    <string name="txt_note_colon">Note:</string>
+
+    <!-- AppointmentActivity.kt -->
+    <string name="title_consultationAppointment">Consultation appointment</string>
+    <string name="txt_appointmentInfo">Appointment Info</string>
+    <string name="txt_location">Location</string>
+    <string name="txt_store_hospital">Store|Hospital</string>
+    <string name="txt_physician">Physician</string>
+    <string name="txt_type">Type</string>
+    <string name="txt_contactNumber">ContactNumber</string>
+    <string name="txt_familyMember">FamilyMember</string>
+    <string name="txt_date">Date</string>
+    <string name="txt_time">Time</string>
+    <string name="txt_select">Select</string>
+    <string name="txt_selectPlease">Please select</string>
+    <string name="txt_submitSuccessfully">Submit successfully!</string>
+
+    <!-- AppointmentInfoAdapter.kt -->
+    <string name="txt_dateWrong_late">The date should exceed the current date</string>
+    <string name="txt_dateWrong_48">The date needs to be 48 hours later than the current date</string>
+    <string name="txt_timeWrong_late">The time should exceed the current time</string>
+    <string name="txt_timeWrong_work">Working hours are 8:00&#8211;22:00, please reselect</string>
+
+    <!-- fragment_appointment.xml -->
+    <string name="txt_appointmentType_check">examination</string>
+    <string name="txt_appointmentType_train">train</string>
+    <string name="txt_newAppointment">NewAppointment</string>
+
+    <!-- AppointmentFragment.kt -->
+    <string name="tab_title_all">all</string>
+    <string name="tab_title_processing">processing</string>
+    <string name="tab_title_confirmed">confirmed</string>
+    <string name="tab_title_cancelled">cancelled</string>
+
+    <!-- view_appointment.xml -->
+    <string name="txt_store_hospital_colon">Store|Hospital:</string>
+    <string name="txt_physician_colon">Physician:</string>
+    <string name="txt_time_colon">Time:</string>
+    <string name="txt_checkDetails">Details</string>
+
+    <!-- activity_health_self_assessment.xml -->
+    <string name="txt_questionnaireDescription">
+        Eye habit evaluation grade:
+        \n\t\t\t\tExcellent: score>=75;\t\t\t\tGood: 50&#060;=score&#060;75
+        \n\t\t\t\tMedium: 25&#060;=score&#060;50; Poor: 0&#060;=score&#060;25</string>
+
+    <!-- HealthSelfAssessmentActivity.kt -->
+    <string name="txt_healthSelfAssessment">Health Self-assessment</string>
+    <string name="txt_eyeHabitAssessment">Eye habit assessment(scoring)</string>
+    <string name="msg_evaluationCompleted">Submit successfully!\nYour score is </string>
+    <string name="txt_points">points</string>
+    <string name="txt_retest">Retest</string>
+    <string name="txt_close">Close</string>
+
+    <!-- item_question.xml -->
+    <string name="txt_question">Question</string>
+    <string name="txt_yes">Yes</string>
+    <string name="txt_no">No</string>
+
+    <!-- activity_data_monitoring.xml -->
+    <string name="txt_myopiaPrediction">Myopia Prediction</string>
+
+    <!-- DataMonitoringActivity.kt -->
+    <string name="title_dataMonitoring">Data Monitoring</string>
+
+    <!-- activity_myopia_prediction.xml -->
+    <string name="txt_forecast">Forecast</string>
+
+    <!-- MyopiaPredictionActivity.kt -->
+    <string name="txt_relevantInfo">Relevant info (HealthAssessment required)</string>
+    <string name="txt_initialMyopiaAge">InitialMyopiaAge</string>
+    <string name="txt_initialMyopiaDegree">InitialMyopiaDegree</string>
+    <string name="txt_myopicInterventionMeasure">MyopicInterventionMeasure</string>
+    <string name="txt_eyeBehaviorHabits">EyeBehaviorHabits</string>
+
+    <!-- activity_myopia_prediction_result.xml-->
+    <string name="cd_prediction_result_header">Image: TipsImg</string>
+    <string name="txt_explanation_age">Age:</string>
+    <string name="txt_explanation_degree">Myopia:</string>
+    <string name="txt_explanation_1">\t\tIf there is no effective myopia prevention\nand control in time.</string>
+    <string name="txt_explanation_2">The degree of myopia may increase to</string>
+    <string name="txt_degree">D</string>
+    <string name="txt_explanation_3">The degree of myopia at the age of 17 may be</string>
+    <string name="txt_explanation_note">\t\t\t\tNote: the prediction results of myopia are big data simulation results.
+        If you have any questions, please consult relevant ophthalmologists.</string>
+
+    <!-- MyopiaPredictionResultActivity.kt -->
+    <string name="txt_explanation">Explanation</string>
+
+    <!-- activity_clock_in.xml -->
+    <string name="txt_addClockInTask">Add ClockIn Task</string>
+
+    <!-- ClockInActivity.kt -->
+    <string name="txt_eyeHelpClockIn">EyeHelp ClockIn</string>
+    <string name="txt_myClockInTask">My ClockIn Task</string>
+    <string name="clockInTask_name1" translatable="false">揉拍疗法</string>
+    <string name="clockInTask_abstract1" translatable="false">仰卧位:开天门、推坎宫、揉太阳。用食、中、无名三指同时点、揉攒竹、鱼腰、丝竹空和印堂……</string>
+    <string name="clockInTask_name2" translatable="false">点穴疗法</string>
+    <string name="clockInTask_abstract2" translatable="false">基本手法：患者靠墙坐，用压放法，手指不离皮肤，每5s点压放松各1次，用力至酸胀微痛，压放……</string>
+    <string name="clockInTask_name3" translatable="false">眼球跟踪运动</string>
+    <string name="clockInTask_abstract3" translatable="false">提高眼部肌肉的运动能力，增强张力，促进眼睛周围学业循环速度，达到缓解眼睛疲劳的目的。</string>
+    <string name="clockInTask_name4" translatable="false">眼球旋转运动</string>
+    <string name="clockInTask_abstract4" translatable="false">提高眼部肌肉的运动能力，增强张力，促进眼睛周围学业循环速度，达到缓解眼睛疲劳的目的。</string>
+    <string name="clockInTask_name5" translatable="false">眺望远方</string>
+    <string name="clockInTask_abstract5" translatable="false">选择合适的地方，凝视远方，\n坚持3&#8211;5分钟。</string>
+    <string name="clockInTask_state_notClockedIn">NotClockedIn</string>
+    <string name="clockInTask_state_clockedIn">ClockedIn</string>
+
+    <!-- item_clock_in_task.xml -->
+    <string name="txt_clockInTaskName">ClockInTaskName</string>
+    <string name="txt_clockInTaskState">ClockInTaskState</string>
+    <string name="txt_clockInTaskAbstract">ClockInTaskAbstract</string>
+
+    <!-- activity_add_clock_in_task.xml -->
+    <string name="txt_recommendedClockInTask">RecommendedClockInTask</string>
+    <string name="txt_otherClockInTask">Other ClockIn Task</string>
+    <string name="txt_noClockInTask">No more clockIn task</string>
+    <string name="txt_add">Add</string>
+
+    <!-- AddClockInTaskActivity.kt -->
+    <string name="txt_add_successfully">Added successfully!</string>
+    <string name="txt_add_empty">Please select a task</string>
+
+    <!-- activity_clock_in_task_details.xml -->
+    <string name="cd_clockInTaskImg">Image: ClockInTaskImg</string>
+    <string name="txt_clockInTask1_1">Basic Technique:</string>
+    <string name="txt_clockInTask1_2">Supine Position:</string>
+    <string name="txt_clockInTask1_3">Prone Position:</string>
+    <string name="txt_clockInTask1_4">Sitting Position:</string>
+    <string name="txt_clockInTask1_5">Note:</string>
+    <string name="taskContent1_1" translatable="false">
+        \t\t\t\t开天门、推坎宫、揉太阳。用食、中、无名三指同时点、揉攒竹、鱼腰、丝竹空和印堂。攒竹1-3分钟；
+        中指揉睛明、四白1-3分钟；拇、食指捏提鼻梁；拇指揉压额部三条线5-8遍；
+        拇、食、中三指揉压阳白、承光、太阳及鱼腰、目窗3-5分钟；拇、食二指拨揉太阳、四白及攒竹、丝竹空3 -5分钟；
+        拇指点压头部三条线；侧掌叩击头部；拇指拨压曲池、颈点、足三里、三阴交。
+    </string>
+    <string name="taskContent1_2" translatable="false">\t\t\t\t空拳㨰、揉脊柱两侧数遍，食、中二指揉压心俞、隔俞、肝俞、脾俞、胃俞、肾俞、侧掌攘打脊柱两侧。</string>
+    <string name="taskContent1_3" translatable="false">\t\t\t\t拇指分推C1一T7，两侧数遍：项两侧，双手掌鸣天鼓，多指拿肩井结束。</string>
+    <string name="taskContent1_4" translatable="false">\t\t\t\t以上手法每天1次，每次30min左右。多指揉拿颈10次为1个。</string>
+    <string name="txt_clockIn">ClockIn</string>
+
+    <!-- ClockInTaskDetailsActivity.kt -->
+    <string name="txt_clockIn_successfully">ClockIn successfully!</string>
+
+    <!-- activity_medicine_prescription.xml -->
+    <string name="txt_recommendedPrescription">RecommendedPrescription</string>
+    <string name="txt_otherPrescription">Other Prescription</string>
+
+    <!-- MedicinePrescriptionActivity.kt -->
+    <string name="title_medicinePrescription">Medicine Prescription</string>
+    <string name="prescription_name_1" translatable="false">加味定志丸</string>
+    <string name="prescription_function_1" translatable="false">
+        过虑多思，因乱真而伤神志，能近怯远症，且兼见心悸气短，神疲体倦，舌苔淡白，脉细弱者。</string>
+    <string name="prescription_component_1" translatable="false">
+        ①远志200g；②葛蒲200g；③党参100g；\n④获神100g；⑤黄茂200g；⑥朱砂15g。</string>
+    <string name="prescription_usage_1" translatable="false">
+        \t\t\t\t研为细末炼蜜为丸如黄豆大，朱砂为衣，早晚各服10克，开水送下。</string>
+    <string name="prescription_function_1_t" translatable="false">
+        \t\t\t\t过虑多思，因乱真而伤神志，能近怯远症，且兼见心悸气短，神疲体倦，舌苔淡白，脉细弱者。
+    </string>
+    <string name="prescription_name_2" translatable="false">加减益气聪明汤</string>
+    <string name="prescription_function_2" translatable="false">
+        能近怯远症，且兼见耳鸣失聪，头晕目眩，少气懒言，疲倦无力，口苦吸干，脉虚无力。</string>
+    <string name="prescription_name_3" translatable="false">益气增视丸</string>
+    <string name="prescription_function_3" translatable="false">
+        促进细胞免疫功能，抗炎、抗氧化、抗衰老作用，活血，对中枢神经系统有抗炎活性。</string>
+    <string name="prescription_name_4" translatable="false">补阴壮阳汤</string>
+    <string name="prescription_function_4" translatable="false">
+        能近怯远症，且兼见精神不振，腰膝酸冷，舌苔淡白，脉沉细无力。</string>
+    <string name="prescription_name_5" translatable="false">加味补心汤</string>
+    <string name="prescription_function_5" translatable="false">
+        久视伤血，能近怯远症，且兼心悸健忘，失眠多梦；口咽干燥，舌红少津，脉细数者。</string>
+    <string name="prescription_name_6" translatable="false">加减舒肝明目汤</string>
+    <string name="prescription_function_6" translatable="false">
+        肝气郁结，经络涩滞，则目之光华不能发越于远。能近怯远症，且兼见眉骨酸疼，头痛眼胀，干涩昏花，脉沉弦，或沉而无力者。</string>
+    <string name="prescription_name_7" translatable="false">加味补肾丸</string>
+    <string name="prescription_function_7" translatable="false">
+        能近怯远症。眼目昏暗，时见黑花渐成内障者。</string>
+
+    <!-- item_prescription.xml -->
+    <string name="prescription_name">Prescription Name:</string>
+    <string name="prescription_function">Function:</string>
+
+    <!-- activity_medicine_prescription_details.xml -->
+    <string name="txt_prescription_function">Function</string>
+    <string name="txt_prescription_component">Component</string>
+    <string name="txt_prescription_usage">Usage</string>
+
+
+    <!-- activity_vision_standard.xml -->
+    <string name="txt_visionDevelopmentStandard">Visual Development Standard\nOf Preschool Infants</string>
+    <string name="txt_ocularAxisDevelopmentStandard">Standard Mean Of Children\'s\nOcular Axis Development</string>
+
+    <!-- VisionStandardActivity.kt -->
+    <string name="txt_visionStandard">Vision Standard</string>
+
+    <!-- activity_vision_standard1.xml -->
+    <string name="txt_visionStandard_1">0&#8211;6 Age Visual Development Standard</string>
+    <string name="txt_visionStandard_2">Physiological Diopter Development Standard</string>
+
+    <!-- activity_vision_standard2.xml -->
+    <string name="txt_visionStandard_3">Mean of children\'s Ocular Axis Development</string>
+
+    <!-- view_table_title.xml -->
+    <string name="num_1" translatable="false">1</string>
+    <!-- 上面已检查 -->
+
+
+    <!-- activity_vision_center.xml -->
+    <string name="txt_basicVisionInfo">Basic vision info</string>
+    <string name="txt_modify">modify</string>
+    <string name="txt_visualAcuity">VisualAcuity(D)</string>
+    <string name="txt_visualAcuity_colon">VisualAcuity(D):</string>
+    <string name="txt_leftEye">Left:&#160;</string>
+    <string name="txt_empty">empty</string>
+    <string name="txt_rightEye">Right:&#160;</string>
+    <string name="txt_correctedVision">CorrectedVision(D)</string>
+    <string name="txt_correctedVision_colon">CorrectedVision(D):</string>
+    <string name="txt_axialLength">AxialLength(mm)</string>
+    <string name="txt_axialLength_colon">AxialLength(mm):</string>
+    <string name="txt_intraocularPressure">IntraocularPressure(mmHg)</string>
+    <string name="txt_intraocularPressure_colon">IntraocularPressure(mmHg):</string>
+    <string name="txt_visualTrendChart">VisualTrendChart</string>
+    <string name="txt_showAllData">Tip: Swipe left or right to view all data</string>
+
+    <!-- fragment_vision_records.xml -->
+    <string name="txt_visionHealthRecords">Vision health records</string>
+    <string name="txt_refractiveInterventionRecords">Refractive intervention records</string>
+    <string name="txt_eyeHealthDevelopmentRecords">Eye health development records</string>
+
+
+    <!-- activity_appointment_details.xml -->
+    <string name="txt_delete">Delete</string>
+    <string name="txt_note">Note</string>
+
+
+    <!-- VisionCenterActivity.kt -->
+    <string name="title_visionCenter">视光中心</string>
+    <string name="txt_axisXLabel_month">(month)</string>
+
+    <!-- WriteVisionDataActivity.kt -->
+    <string name="txt_writeVisionData">Write vision data</string>
+
+
+    <!-- DataCollectionActivity.kt -->
+    <string name="title_dataCollection">Data Collection</string>
+
+
+    <!-- activity label and title -->
+
+    <string name="title_myAppointment">My Appointment</string>
+    <string name="title_appointmentDetails">Appointment Details</string>
+
+    <!-- navigationBar -->
+    <string name="txt_information">information</string>
+    <string name="title_activity_image_upload">ImageUploadActivity</string>
+</resources>

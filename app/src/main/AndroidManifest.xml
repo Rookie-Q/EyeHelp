@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.qjh.eyehelp">
+    <!-- To access Google+ APIs: -->
+    <!-- ***Banner: if you want to load images from the internet -->
+    <uses-permission android:name="android.permission.INTERNET" /> <!-- ***Banner: if you want to load images from a file OR from the internet -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+    <application
+        android:name=".application.MyApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="false"
+        android:theme="@style/NoActionBarStyle"
+        tools:replace="android:allowBackup, android:supportsRtl, android:theme">
+        <activity android:name=".activities.BaseActivity" />
+        <activity android:name=".activities.LauncherActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".activities.MyWelcomeActivity"
+            android:theme="@style/WelcomeScreenTheme" />
+        <activity android:name=".activities.login.CaptchaLoginActivity" />
+        <activity android:name=".activities.login.PasswordLoginActivity" />
+        <activity android:name=".activities.login.RegisterActivity" />
+        <activity android:name=".activities.login.GetbackPasswordActivity" />
+        <activity android:name=".activities.main.BaseHomeActivity" />
+        <activity android:name=".activities.main.messageCenter.MessageCenterActivity" />
+        <activity android:name=".activities.main.homepage.article.ArticleActivity" />
+        <activity android:name=".activities.main.homepage.article.ArticleDetailsActivity" />
+        <activity android:name=".activities.main.personal.EditUserInfoActivity" />
+        <activity android:name=".activities.main.personal.FeedbackActivity" />
+        <activity android:name=".activities.main.personal.SystemSettingActivity" />
+        <activity android:name=".activities.main.homepage.selfHelpFunction.HealthSelfAssessmentActivity" /> <!-- 上面已检查 -->
+        <activity android:name=".activities.main.homepage.selfHelpFunction.dataMonitoring.MyopiaPredictionResultActivity" />
+        <activity android:name=".activities.main.visionRecords.EyeHealthDevelopmentRecordsActivity" />
+        <activity android:name=".activities.main.visionRecords.RefractiveInterventionRecordsActivity" />
+        <activity android:name=".activities.main.visionRecords.VisionHealthRecordsActivity" />
+        <activity android:name=".activities.main.appointment.AppointmentDetailsActivity" />
+        <activity android:name=".activities.main.homepage.selfHelpFunction.dataCollection.WriteVisionDataActivity" />
+        <activity android:name=".activities.main.homepage.selfHelpFunction.dataCollection.DataCollectionActivity" />
+        <activity android:name=".activities.main.homepage.basicFunction.clockIn.AddClockInTaskActivity" />
+        <activity android:name=".activities.main.homepage.basicFunction.clockIn.ClockInTaskDetailsActivity" />
+        <activity android:name=".activities.main.homepage.basicFunction.clockIn.ClockInActivity" />
+        <activity android:name=".activities.main.homepage.basicFunction.medicinePrescription.MedicinePrescriptionDetailsActivity" />
+        <activity android:name=".activities.main.homepage.basicFunction.medicinePrescription.MedicinePrescriptionActivity" />
+        <activity android:name=".activities.main.homepage.basicFunction.visionCenter.VisionCenterActivity" />
+        <activity android:name=".activities.main.appointment.AppointmentActivity" />
+        <activity android:name=".activities.main.homepage.selfHelpFunction.dataMonitoring.MyopiaPredictionActivity" />
+        <activity android:name=".activities.main.homepage.selfHelpFunction.dataMonitoring.DataMonitoringActivity" />
+        <activity android:name=".activities.main.homepage.basicFunction.visionStandard.VisionStandard2Activity" />
+        <activity android:name=".activities.main.homepage.basicFunction.visionStandard.VisionStandard1Activity" />
+        <activity android:name=".activities.main.homepage.basicFunction.visionStandard.VisionStandardActivity" />
+
+        <activity
+            android:name=".activities.ImageUploadActivity"
+            android:screenOrientation="portrait" />
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.qjh.eyehelp.activities.cameraalbumtest.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>
