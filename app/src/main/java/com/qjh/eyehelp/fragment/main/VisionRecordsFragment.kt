@@ -11,7 +11,7 @@ import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.main.visionRecords.EyeHealthDevelopmentRecordsActivity
 import com.qjh.eyehelp.activities.main.visionRecords.RefractiveInterventionRecordsActivity
 import com.qjh.eyehelp.activities.main.visionRecords.VisionHealthRecordsActivity
-import kotlinx.android.synthetic.main.fragment_vision_records.*
+import com.qjh.eyehelp.databinding.FragmentVisionRecordsBinding
 
 /**
  * 视光档案Fragment
@@ -21,11 +21,15 @@ import kotlinx.android.synthetic.main.fragment_vision_records.*
  */
 class VisionRecordsFragment : Fragment() {
 
+    private var _binding: FragmentVisionRecordsBinding? = null
+    private val binding get() = _binding!!
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        return inflater.inflate(R.layout.fragment_vision_records, container, false)
+    ): View {
+        _binding = FragmentVisionRecordsBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -33,18 +37,18 @@ class VisionRecordsFragment : Fragment() {
 
         // region titleView
         // 设置Title为“视光档案”
-        titleView.setTitle(getString(R.string.txt_visionRecords))
+        binding.titleView.setTitle(getString(R.string.txt_visionRecords))
         // endregion
 
         // region panel_visionHealthRecords
-        panel_visionHealthRecords.setOnClickListener {
+        binding.panelVisionHealthRecords.setOnClickListener {
             val intent = Intent(requireActivity(), VisionHealthRecordsActivity::class.java)
             requireActivity().startActivity(intent)
         }
         // endregion
 
         // region panel_refractiveInterventionRecords
-        panel_refractiveInterventionRecords.setOnClickListener {
+        binding.panelRefractiveInterventionRecords.setOnClickListener {
             val intent =
                 Intent(requireActivity(), RefractiveInterventionRecordsActivity::class.java)
             requireActivity().startActivity(intent)
@@ -52,10 +56,15 @@ class VisionRecordsFragment : Fragment() {
         // endregion
 
         // region panel_eyeHealthDevelopmentRecords
-        panel_eyeHealthDevelopmentRecords.setOnClickListener {
+        binding.panelEyeHealthDevelopmentRecords.setOnClickListener {
             val intent = Intent(requireActivity(), EyeHealthDevelopmentRecordsActivity::class.java)
             requireActivity().startActivity(intent)
         }
         // endregion
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

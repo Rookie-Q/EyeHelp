@@ -3,12 +3,9 @@
     <string name="app_name_translatable">青少年智能视力防控系统</string>
 
     <!-- ***AlertDialog -->
-    <string name="title_permissionFailed">权限申请失败</string>
-    <string name="msg_allowPermission">为了向您提供更好的服务，请允许本App内存存储读取权限后重新打开本应用。</string>
     <string name="msg_register">您的账号未注册，是否注册？</string>
     <string name="txt_ok">确定</string>
     <string name="txt_cancel">取消</string>
-    <string name="msg_login">您的账户已存在，去登录？</string>
 
     <!-- MyWelcomeActivity.kt -->
     <string name="title_basicPage_eyehelpManagement">护眼管理</string>
@@ -37,11 +34,20 @@
     <string name="cd_phoneNumber">图片：手机号码</string>
     <string name="cd_captcha">图片：验证码</string>
     <string name="txt_register">注册</string>
-    <string name="txt_passwordLogin">密码登录</string>
     <string name="txt_phoneNumber">手机号码</string>
     <string name="txt_captcha">验证码</string>
     <string name="txt_send">发送</string>
     <string name="txt_login">登录</string>
+
+    <!-- Compose 登录页 -->
+    <string name="login_welcome_title">欢迎回来</string>
+    <string name="login_welcome_subtitle">登录后继续守护你的视力健康</string>
+    <string name="login_form_title">手机号登录</string>
+    <string name="login_form_subtitle">未注册的手机号验证后将引导完成注册</string>
+    <string name="login_phone_placeholder">请输入 11 位手机号</string>
+    <string name="login_code_placeholder">请输入 6 位验证码</string>
+    <string name="login_no_account">还没有账号？</string>
+    <string name="login_countdown_seconds">%1$d 秒后重发</string>
 
     <!-- CaptchaLoginActivity.kt -->
     <string name="enterTips_captcha_empty">请输入验证码</string>
@@ -51,59 +57,46 @@
     <string name="enterTips_phoneNumber_11">请输入11位手机号</string>
     <string name="enterTips_phoneNumber_incorrect">请输入正确的手机号</string>
 
-    <!-- activity_login_password.xml -->
-    <string name="txt_captchaLogin">验证码登录</string>
-    <string name="txt_password">密码</string>
-    <string name="cd_password">图片：密码</string>
-    <string name="txt_forgotPassword">忘记密码</string>
-
-    <!-- PasswordLoginActivity.kt -->
-    <string name="enterTips_password_empty">请输入密码</string>
-    <string name="enterTips_password_6">密码最少为6位</string>
-    <string name="errorMsg_pwdNotFoundInDB">该手机号的数据库密码不存在</string>
-    <string name="enterTips_password_incorrect">密码错误，请重试</string>
-
     <!-- CaptchaSenderUtils.kt -->
     <string name="tips_loginSuccessfully">登录成功</string>
     <string name="txt_sent">发送成功</string>
-    <string name="txt_captchaNotSent">请先获取验证码</string>
     <string name="txt_captchaError">验证码错误，请重试</string>
     <string name="txt_captchaSendFailed">验证码发送失败，请稍后重试</string>
-    <string name="txt_registerSuccessfully">注册成功，正在返回登录界面</string>
+    <string name="msg_debugCode">开发环境验证码：%1$s</string>
+    <string name="enterTips_name_empty">请输入姓名</string>
+    <string name="enterTips_age_invalid">请输入 1-120 之间的年龄</string>
+    <string name="txt_registerSuccessfully_login">注册成功，欢迎使用！</string>
+    <string name="txt_cancelAppointment">取消预约</string>
+    <string name="msg_cancelAppointment">确认取消该预约？</string>
+    <string name="txt_cancelSuccessfully">预约已取消</string>
+    <string name="txt_visionRecordsEmpty">暂无视力记录</string>
+    <string name="txt_visionRecordSaved">视力数据已保存</string>
+    <string name="enterTips_visualAcuity_empty">请填写左右眼裸眼视力</string>
+    <string name="txt_recordAcuity">裸眼视力：%1$s</string>
+    <string name="txt_recordCorrected">矫正视力：%1$s</string>
+    <string name="txt_recordAxial">眼轴：%1$s</string>
+    <string name="txt_recordIop">眼压：%1$s</string>
+    <string name="txt_standardsReference">标准参考</string>
+    <string name="txt_clockInTask_targetMinutes">目标时长：%1$d 分钟</string>
+    <string name="txt_acuityTrend">裸眼视力</string>
+    <string name="txt_axialTrend">眼轴长度</string>
+    <string name="txt_dataMonitoringEmpty">暂无视力数据可供分析</string>
+    <string name="txt_chartLeftEye">● 左眼</string>
+    <string name="txt_chartRightEye">● 右眼</string>
+    <string name="msg_assessmentLevel">，等级：%1$s</string>
     <string name="txt_registerFailed">注册失败</string>
-    <string name="txt_userNotFound">无此用户，请先注册</string>
-    <string name="txt_samePassword">新密码不能与旧密码相同</string>
-    <string name="txt_passwordChangedSuccessfully">密码更改成功，正在返回登录界面</string>
 
     <!-- activity_register.xml -->
     <string name="txt_gotoLogin">已有账号，去登录</string>
     <string name="txt_confirmPassword">确认密码</string>
     <string name="cd_confirmPassword">图片：确认密码</string>
 
-    <!-- GetbackPasswordActivity.kt -->
-    <string name="enterTips_confirmPassword_empty">请再次输入密码</string>
-    <string name="enterTips_passwordInconsistency">两次输入的密码不一致</string>
-    <string name="txt_getbackPassword">找回密码</string>
-    <string name="enterTips_newPassword_empty">请输入新密码</string>
-
-    <!-- activity_getback_password.xml -->
-    <string name="txt_newPassword">新密码</string>
-    <string name="cd_newPassword">图片：新密码</string>
-    <string name="txt_confirmNewPassword">确认新密码</string>
-    <string name="cd_confirmNewPassword">图片：确认新密码</string>
-    <string name="txt_submit">提交</string>
-
     <!-- CountDownTimerUtils.kt -->
     <string name="txt_second">秒</string>
     <string name="txt_resend">重新发送</string>
 
-    <!-- MySQLiteOpenHelper.kt -->
-    <string name="msgType_systemNotification">系统通知</string>
-    <string name="msgTitle_welcome">欢迎使用</string>
-    <string name="msgContent_welcome">欢迎使用EyeHelp！感谢您注册本App，我们将竭力为您提供满意的服务。</string>
-    <string name="msgTitle_clockInReminder">打卡提醒</string>
-    <string name="msgContent_kneadingAndPattingTherapy">您的打卡任务【揉拍疗法】还未打卡，请尽快完成。</string>
-    <string name="msgContent_acupointTherapy">您的打卡任务【点穴疗法】还未打卡，请尽快完成。</string>
+    <!-- 通用按钮 -->
+    <string name="txt_submit">提交</string>
 
     <!-- activity_base_home.xml -->
     <string name="txt_homepage">首页</string>
@@ -169,6 +162,9 @@
     <string name="txt_name">姓名</string>
     <string name="txt_age">年龄</string>
     <string name="txt_sex">性别</string>
+    <string name="txt_male">男</string>
+    <string name="txt_female">女</string>
+    <string name="txt_unknown">未设置</string>
     <string name="txt_address">地址</string>
 
     <!-- item_user_info.xml -->
@@ -201,6 +197,12 @@
     <string name="txt_feedbackSubmit_result">提交结果</string>
     <string name="txt_feedbackSubmit_successfully">提交成功！感谢您的反馈</string>
     <string name="txt_feedbackSubmit_failed">提交失败，请稍后再试</string>
+    <string name="txt_myFeedback">我的反馈记录</string>
+    <string name="txt_feedbackEmpty">暂无反馈记录</string>
+    <string name="txt_feedbackStatusOpen">待处理</string>
+    <string name="txt_feedbackStatusReplied">已回复</string>
+    <string name="txt_feedbackReplyPrefix">管理员回复：%1$s</string>
+    <string name="txt_feedbackTooShort">反馈内容至少 5 个字</string>
 
     <!-- activity_data_collection.xml -->
     <string name="txt_offlineDataCollection">线下数据采集</string>
@@ -291,11 +293,12 @@
     <!-- activity_myopia_prediction_result.xml -->
     <string name="cd_prediction_result_header">图片：提示图片</string>
     <string name="txt_explanation_age">当前年龄:</string>
+    <string name="txt_ageSuffix">周岁</string>
     <string name="txt_explanation_degree">当前度数:</string>
     <string name="txt_explanation_1">如果没有及时进行有效近视防控</string>
     <string name="txt_explanation_2">明年的近视度数可能增长为</string>
     <string name="txt_degree">度</string>
-    <string name="txt_explanation_3">17岁时的近视度数可能为</string>
+    <string name="txt_explanation_3">18岁时的近视度数可能为</string>
     <string name="txt_explanation_note">\t\t\t备注：近视预测结果为大数据模拟结果，如有疑问，请咨询相关眼科医师。</string>
 
     <!-- MyopiaPredictionResultActivity.kt -->

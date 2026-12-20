@@ -135,116 +135,52 @@
         </FrameLayout>
 
         <FrameLayout
-            android:id="@+id/ly_register_password"
+            android:id="@+id/ly_register_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@id/ly_register_captcha"
             android:layout_marginTop="8dp">
 
             <EditText
-                android:id="@+id/edtTxt_register_password"
+                android:id="@+id/edtTxt_register_name"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:hint="@string/txt_password"
-                android:inputType="textPassword"
-                android:maxLength="@integer/password_maxLength"
+                android:hint="@string/txt_name"
+                android:inputType="textPersonName"
+                android:maxLength="20"
                 android:maxLines="1"
-                android:paddingStart="48dp"
-                android:paddingEnd="48dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
                 android:theme="@style/MyEditTextStyle"
                 tools:ignore="Autofill" />
-
-            <ImageView
-                android:id="@+id/iv_register_password"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:layout_gravity="start|center_vertical"
-                android:layout_marginStart="4dp"
-                android:layout_marginBottom="2dp"
-                android:contentDescription="@string/cd_password"
-                android:src="@drawable/bg_password" />
-
-            <Button
-                android:id="@+id/btn_register_showPassword"
-                style="?android:attr/borderlessButtonStyle"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:layout_gravity="end|center_vertical"
-                android:layout_marginEnd="45dp"
-                android:layout_marginBottom="2dp"
-                android:background="@drawable/btn_password_hide"
-                android:visibility="invisible" />
-
-            <Button
-                android:id="@+id/btn_register_clearPassword"
-                style="?android:attr/borderlessButtonStyle"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:layout_gravity="end|center_vertical"
-                android:layout_marginEnd="4dp"
-                android:layout_marginBottom="2dp"
-                android:background="@drawable/btn_clear"
-                android:visibility="invisible" />
         </FrameLayout>
 
         <FrameLayout
-            android:id="@+id/ly_register_confirmPassword"
+            android:id="@+id/ly_register_age"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/ly_register_password"
+            android:layout_below="@id/ly_register_name"
             android:layout_marginTop="8dp">
 
             <EditText
-                android:id="@+id/edtTxt_register_confirmPassword"
+                android:id="@+id/edtTxt_register_age"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:hint="@string/txt_confirmPassword"
-                android:inputType="textPassword"
-                android:maxLength="@integer/password_maxLength"
+                android:hint="@string/txt_age"
+                android:inputType="number"
+                android:maxLength="3"
                 android:maxLines="1"
-                android:paddingStart="48dp"
-                android:paddingEnd="48dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
                 android:theme="@style/MyEditTextStyle"
                 tools:ignore="Autofill" />
-
-            <ImageView
-                android:id="@+id/iv_register_confirmPassword"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:layout_gravity="start|center_vertical"
-                android:layout_marginStart="4dp"
-                android:layout_marginBottom="2dp"
-                android:contentDescription="@string/cd_confirmPassword"
-                android:src="@drawable/bg_confirm_password" />
-
-            <Button
-                android:id="@+id/btn_register_showConfirmPassword"
-                style="?android:attr/borderlessButtonStyle"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:layout_gravity="end|center_vertical"
-                android:layout_marginEnd="45dp"
-                android:layout_marginBottom="2dp"
-                android:background="@drawable/btn_password_hide"
-                android:visibility="invisible" />
-
-            <Button
-                android:id="@+id/btn_register_clearConfirmPassword"
-                style="?android:attr/borderlessButtonStyle"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:layout_gravity="end|center_vertical"
-                android:layout_marginEnd="4dp"
-                android:layout_marginBottom="2dp"
-                android:background="@drawable/btn_clear"
-                android:visibility="invisible" />
         </FrameLayout>
 
         <android.widget.Button
             android:id="@+id/btn_register"
             android:layout_width="match_parent"
             android:layout_height="42dp"
-            android:layout_below="@id/ly_register_confirmPassword"
+            android:layout_below="@id/ly_register_age"
             android:layout_marginTop="30dp"
             android:background="@drawable/btn_background"
             android:text="@string/txt_register"

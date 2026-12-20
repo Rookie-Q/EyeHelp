@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
 import com.qjh.eyehelp.activities.main.homepage.basicFunction.medicinePrescription.MedicinePrescriptionDetailsActivity
-import com.qjh.eyehelp.application.MyApplication
 import com.qjh.eyehelp.bean.Prescription
 
 /**
@@ -19,8 +18,7 @@ import com.qjh.eyehelp.bean.Prescription
  */
 class PrescriptionAdapter(
     private val prescriptionList: List<Prescription>,
-    private val activity: BaseActivity,
-    private val type: String
+    private val activity: BaseActivity
 ) :
     RecyclerView.Adapter<PrescriptionAdapter.ViewHolder>() {
 
@@ -34,17 +32,16 @@ class PrescriptionAdapter(
             .inflate(R.layout.item_prescription, parent, false)
         val viewHolder = ViewHolder(view)
         viewHolder.itemView.setOnClickListener {
-            val position = viewHolder.adapterPosition
-            if (position == 0 && type == MyApplication.PRESCRIPTION_TYPE_RECOMMENDED) {
-                // 打开配方详情页面
-                val intent = Intent(activity, MedicinePrescriptionDetailsActivity::class.java)
-                intent.putExtra("prescription_id", prescriptionList[position].id)
-                intent.putExtra("prescription_name", prescriptionList[position].name)
-                intent.putExtra("prescription_function", prescriptionList[position].function)
-                intent.putExtra("prescription_component", prescriptionList[position].component)
-                intent.putExtra("prescription_usage", prescriptionList[position].usage)
-                activity.startActivity(intent)
-            }
+            val position = viewHolder.bindingAdapterPosition
+            val prescription = prescriptionList.getOrNull(position) ?: return@setOnClickListener
+            // 打开配方详情页面
+            val intent = Intent(activity, MedicinePrescriptionDetailsActivity::class.java)
+            intent.putExtra("prescription_id", prescription.id)
+            intent.putExtra("prescription_name", prescription.name)
+            intent.putExtra("prescription_function", prescription.function)
+            intent.putExtra("prescription_component", prescription.component)
+            intent.putExtra("prescription_usage", buildUsage(prescription))
+            activity.startActivity(intent)
         }
         return viewHolder
     }
@@ -56,4 +53,15 @@ class PrescriptionAdapter(
     }
 
     override fun getItemCount() = prescriptionList.size
+
+    /**
+     * 服务端的用量、适用人群与注意事项一并展示在“用法用量”区块。
+     */
+    private fun buildUsage(prescription: Prescription): String {
+        val details = mutableListOf(prescription.usage)
+        prescription.dosage.takeIf { it.isNotBlank() }?.let { details += it }
+        prescription.fitPeople.takeIf { it.isNotBlank() }?.let { details += "适用人群：$it" }
+        prescription.note.takeIf { it.isNotBlank() }?.let { details += "注意：$it" }
+        return details.filter { it.isNotBlank() }.joinToString("；")
+    }
 }

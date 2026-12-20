@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.TextView
+import androidx.activity.addCallback
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentTransaction
 import com.qjh.eyehelp.R
@@ -38,6 +39,9 @@ class BaseHomeActivity : BaseActivity(), View.OnClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_base_home)
+        onBackPressedDispatcher.addCallback(this) {
+            LoginUtils.onBackPressed(this@BaseHomeActivity) // 按两下Back键才退出
+        }
 
         // 初始化菜单项, 必须先保证所有变量被初始化
         mTabHome = findViewById(R.id.tv_baseHome_home)
@@ -140,8 +144,5 @@ class BaseHomeActivity : BaseActivity(), View.OnClickListener {
         transaction.commit() // 提交事务
     }
 
-    override fun onBackPressed() {
-        LoginUtils.onBackPressed(this) // 按两下Back键才退出
-    }
     // endregion
 }

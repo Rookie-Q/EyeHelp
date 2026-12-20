@@ -6,10 +6,7 @@ import android.view.View
 import android.widget.EditText
 import android.widget.TextView
 import com.qjh.eyehelp.R
-import com.qjh.eyehelp.application.MyApplication
-import com.qjh.eyehelp.db.MySQLiteOpenHelper
 import com.qjh.eyehelp.utils.ToastUtils
-import com.qjh.eyehelp.utils.login.SyntaxCheckUtils
 
 /**
  * 自定义AlertDialog，用于UserInfoAdapter.kt
@@ -19,12 +16,16 @@ import com.qjh.eyehelp.utils.login.SyntaxCheckUtils
  */
 object AlertDialogView {
 
+    /**
+     * 弹出单项编辑框，校验通过后通过 [onConfirm] 回传输入值。
+     */
     fun showDialog(
         context: Context,
         title: String,
         itemName: String,
         name: String,
-        value: String
+        value: String,
+        onConfirm: (String) -> Unit
     ) {
         val builder = AlertDialog.Builder(context) // 创建对话框构建器
         // 获取布局
@@ -34,40 +35,14 @@ object AlertDialogView {
         val edtTxtInput = view.findViewById(R.id.edtTxt_alertDialog_input) as EditText
         tvTitle.text = name
         edtTxtInput.setText(value)
-        val myApplication = context.applicationContext as MyApplication
         builder.apply {
             setTitle(title).setIcon(android.R.drawable.ic_dialog_info)
             setView(view)
             setPositiveButton(context.getString(R.string.txt_ok)) { _, _ ->
                 val result = edtTxtInput.text.toString().trim()
-                var isValid = true
                 if (result.isNotEmpty()) {
-                    if (itemName == "age") {
-                        // 年龄为1-120岁
-                        val age = result.toIntOrNull()
-                        if (age == null || age < 1 || age > 120) {
-                            isValid = false
-                        }
-                    } else if (itemName == "sex" && result !in setOf("男", "male", "女", "female")) {
-                        isValid = false
-                    } else if (itemName == "phoneNumber") {
-                        val dbHelper =
-                            MySQLiteOpenHelper(
-                                context,
-                                context.getString(R.string.app_database_name),
-                                context.resources.getInteger(R.integer.app_database_version)
-                            )
-                        val db = dbHelper.writableDatabase
-                        // 在确保result即phoneNumber不等于当前已登录用户的phoneNumber的情况下，
-                        // 检查修改后的phoneNumber是否已存在（即不能修改为另一用户的phoneNumber）
-                        if (!SyntaxCheckUtils.isPhoneNumber(context, result)
-                            || dbHelper.isUserExists(db, result)
-                        ) {
-                            isValid = false
-                        }
-                    }
-                    if (isValid) {
-                        myApplication.updateUserInfoItem(result)
+                    if (isValid(itemName, result)) {
+                        onConfirm(result)
                     } else {
                         showFailedMessage(context)
                     }
@@ -76,6 +51,13 @@ object AlertDialogView {
             setNegativeButton(context.getString(R.string.txt_cancel), null)
             show()
         }
+    }
+
+    private fun isValid(itemName: String, result: String): Boolean = when (itemName) {
+        // 年龄为1-120岁，与服务端校验保持一致
+        "age" -> result.toIntOrNull()?.let { it in 1..120 } ?: false
+        "sex" -> result in setOf("男", "male", "女", "female")
+        else -> true
     }
 
     private fun showFailedMessage(context: Context) {

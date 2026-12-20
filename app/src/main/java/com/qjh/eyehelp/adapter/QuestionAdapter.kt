@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
 import com.qjh.eyehelp.bean.Question
+import com.qjh.eyehelp.data.remote.HealthAnswerBody
 import com.qjh.eyehelp.utils.ToastUtils
 
 /**
@@ -47,14 +48,14 @@ class QuestionAdapter(
 
         viewHolder.mRadioGroup.setOnCheckedChangeListener(this)
         viewHolder.mRbItemYes.setOnClickListener {
-            val position = viewHolder.adapterPosition
+            val position = viewHolder.bindingAdapterPosition
             stateList[position] = true
             if (unCheckIndexes.contains(position)) {
                 unCheckIndexes.remove(position) // 选择了结果，则将该item从未选择列表中去除
             }
         }
         viewHolder.mRbItemNo.setOnClickListener {
-            val position = viewHolder.adapterPosition
+            val position = viewHolder.bindingAdapterPosition
             stateList[position] = false
             if (unCheckIndexes.contains(position)) {
                 unCheckIndexes.remove(position) // 选择了结果，则将该item从未选择列表中去除
@@ -105,9 +106,15 @@ class QuestionAdapter(
         return score
     }
 
+    /**
+     * 导出每题的选择结果，交给服务端计算得分与等级。
+     */
+    fun getAnswers(): List<HealthAnswerBody> =
+        stateList.mapIndexed { index, yes -> HealthAnswerBody(index, yes) }
+
     fun retest() {
         initState()
     }
 
-    override fun onCheckedChanged(p0: RadioGroup?, checkId: Int) {}
+    override fun onCheckedChanged(p0: RadioGroup, checkId: Int) {}
 }

@@ -8,12 +8,19 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import com.qjh.eyehelp.R
-import com.qjh.eyehelp.application.MyApplication
 import com.qjh.eyehelp.bean.Appointment
-import com.qjh.eyehelp.db.MySQLiteOpenHelper
+import com.qjh.eyehelp.data.remote.ApiException
+import com.qjh.eyehelp.data.remote.AppointmentDto
+import com.qjh.eyehelp.data.remote.AppointmentRepository
+import com.qjh.eyehelp.utils.ToastUtils
 import com.qjh.eyehelp.view.AppointmentView
+import kotlinx.coroutines.launch
 import java.lang.ref.WeakReference
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
 
 class TabFragment : Fragment() {
@@ -22,6 +29,12 @@ class TabFragment : Fragment() {
     private var appointmentType = APPOINTMENT_TYPE_CHECK // 默认打开“检查预约”
     private var mRootView: WeakReference<ScrollView>? = null
     private var isTypeChanged: Boolean = false
+    private var tabState: String = TAB_STATE_ALL
+    private var tabTitle: String = ""
+
+    private val appointmentRepository = AppointmentRepository()
+    private val timeFormatter =
+        DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss").withZone(ZoneId.systemDefault())
 
     companion object {
         const val APPOINTMENT_TYPE_CHECK = "检查预约"
@@ -31,8 +44,6 @@ class TabFragment : Fragment() {
         private const val TAB_STATE_PROCESSING = "processing"
         private const val TAB_STATE_CONFIRMED = "confirmed"
         private const val TAB_STATE_CANCELLED = "cancelled"
-        private lateinit var tabState: String
-        private lateinit var tabTitle: String
 
         fun newInstance(title: String): TabFragment {
             val args = Bundle()
@@ -75,39 +86,72 @@ class TabFragment : Fragment() {
                 (parent as ViewGroup).removeView(mRootView?.get())
             }
         }
-        loadAppointment() // 载入预约
         return mRootView?.get()
     }
 
-    private fun loadAppointment() {
-        // 获取当前用户的所有预约信息
-        val dbHelper = MySQLiteOpenHelper(
-            requireContext(),
-            getString(R.string.app_database_name),
-            resources.getInteger(R.integer.app_database_version)
-        )
-        val db = dbHelper.writableDatabase
-        val myApplication = requireActivity().applicationContext as MyApplication
-        appointments = dbHelper.getAppointment(db, myApplication.getLoginUser().phoneNumber)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        loadAppointment() // 载入预约
+    }
 
-        // 添加预约控件
-        if (appointments != null) {
-            val layoutParams = LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-            )
-            layoutParams.gravity = Gravity.CENTER_HORIZONTAL
-            for (appointment in appointments!!) {
-                if (appointment.type == appointmentType && (tabState == TAB_STATE_ALL || appointment.state == tabState)) {
-                    val appointmentView = AppointmentView(requireActivity())
-                    appointmentView.setAppointment(appointment)
-                    appointmentView.layoutParams = layoutParams
-                    val linearLayout = mRootView?.get()?.getChildAt(0) as LinearLayout?
-                    linearLayout!!.addView(appointmentView, -1)
-                }
+    /**
+     * 从服务端拉取当前用户预约，再按当前标签页过滤展示。
+     */
+    private fun loadAppointment() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            appointments = try {
+                appointmentRepository.list().map { it.toLocal() }.toCollection(ArrayList())
+            } catch (e: ApiException) {
+                ToastUtils.showShortCenter(requireContext(), e.message ?: "")
+                arrayListOf()
+            }
+            renderAppointments()
+        }
+    }
+
+    private fun renderAppointments() {
+        val linearLayout = mRootView?.get()?.getChildAt(0) as? LinearLayout ?: return
+        linearLayout.removeAllViews()
+        val list = appointments ?: return
+        val layoutParams = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+        layoutParams.gravity = Gravity.CENTER_HORIZONTAL
+        for (appointment in list) {
+            if (appointment.type == appointmentType &&
+                (tabState == TAB_STATE_ALL || appointment.state == tabState)
+            ) {
+                val appointmentView = AppointmentView(requireActivity())
+                appointmentView.setAppointment(appointment)
+                appointmentView.layoutParams = layoutParams
+                linearLayout.addView(appointmentView, -1)
             }
         }
     }
+
+    private fun AppointmentDto.toLocal(): Appointment =
+        Appointment(
+            location = location,
+            hospital = hospital,
+            physician = physician,
+            type = type,
+            contactNumber = contactNumber,
+            familyMember = familyMember,
+            note = note.orEmpty(),
+            time = formatTime(scheduledAt),
+            state = when (status) {
+                "PENDING" -> TAB_STATE_PROCESSING
+                "CONFIRMED" -> TAB_STATE_CONFIRMED
+                "CANCELLED" -> TAB_STATE_CANCELLED
+                else -> "completed"
+            },
+            submitTime = formatTime(createdAt),
+            remoteId = id,
+        )
+
+    private fun formatTime(raw: String): String =
+        runCatching { timeFormatter.format(Instant.parse(raw)) }.getOrDefault(raw)
 
     fun setAppointmentType(type: String) {
         if (type != APPOINTMENT_TYPE_CHECK && type != APPOINTMENT_TYPE_TRAIN)
@@ -123,7 +167,6 @@ class TabFragment : Fragment() {
     private fun refresh() {
         val linearLayout = mRootView?.get()?.getChildAt(0) as LinearLayout?
         if (linearLayout != null) {
-            linearLayout.removeAllViews()
             tabState = when (mTabIndex) {
                 1 -> TAB_STATE_PROCESSING
                 2 -> TAB_STATE_CONFIRMED

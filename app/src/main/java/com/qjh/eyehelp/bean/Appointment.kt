@@ -11,4 +11,5 @@ class Appointment(
     val note: String,
     val time: String,
     val state: String,
-    val submitTime: String)
+    val submitTime: String,
+    val remoteId: Long = 0L)   // 服务端预约 id，本地旧数据为 0

@@ -3,15 +3,19 @@ package com.qjh.eyehelp.activities.main.homepage.selfHelpFunction
 import android.app.AlertDialog
 import android.os.Bundle
 import android.widget.Button
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
 import com.qjh.eyehelp.adapter.QuestionAdapter
-import com.qjh.eyehelp.application.MyApplication
 import com.qjh.eyehelp.bean.Question
+import com.qjh.eyehelp.data.remote.ApiException
+import com.qjh.eyehelp.data.remote.HealthAssessmentRepository
+import com.qjh.eyehelp.utils.ToastUtils
 import com.qjh.eyehelp.view.CardTitleView
 import com.qjh.eyehelp.view.TitleBackView
+import kotlinx.coroutines.launch
 
 /**
  * 健康自评
@@ -26,6 +30,7 @@ class HealthSelfAssessmentActivity : BaseActivity() {
     private lateinit var mRvHealthSelfAssessment: RecyclerView
     private lateinit var mBtnSubmit: Button
     private val questions = ArrayList<Question>()
+    private val healthAssessmentRepository = HealthAssessmentRepository()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,41 +57,55 @@ class HealthSelfAssessmentActivity : BaseActivity() {
         mBtnSubmit.setOnClickListener {
             val score = adapter.getScore()
             if (score != -1) {
-                 val level = when {
-                    score >= 75 -> "优"
-                    score in 50..74 -> "良"
-                    score in 25..49 -> "中"
-                    score in 0..24 ->  "差"
-                    else -> ""
-                }
-                val myApplication = applicationContext as MyApplication
-                myApplication.setTestState(this, true, level)
-
-
-                AlertDialog.Builder(this).apply {
-                    setTitle(getString(R.string.txt_tips))
-                    setMessage(
-                        getString(R.string.msg_evaluationCompleted) +
-                                score + getString(R.string.txt_points)
-                    )
-                    setCancelable(false)
-                    setPositiveButton(getString(R.string.txt_retest)) { _, _ ->
-                        // 重新测评
-                        for (i in 0 until questions.size) {
-                            val holder =
-                                mRvHealthSelfAssessment.findViewHolderForAdapterPosition(i) as QuestionAdapter.ViewHolder?
-                            holder?.mRadioGroup?.clearCheck()
-                        }
-                        adapter.retest()
-                    }
-                    setNegativeButton(getString(R.string.txt_close)) { _, _ ->
-                        finish() // 退出当前页面
-                    }
-                    show()
-                }
+                submitAssessment(adapter)
             }
         }
         // endregion
+    }
+
+    /**
+     * 答案提交到服务端，由服务端计算得分与等级。
+     */
+    private fun submitAssessment(adapter: QuestionAdapter) {
+        mBtnSubmit.isEnabled = false
+        lifecycleScope.launch {
+            try {
+                val result = healthAssessmentRepository.submit(adapter.getAnswers())
+                mBtnSubmit.isEnabled = true
+                showResultDialog(adapter, result.score, result.level)
+            } catch (e: ApiException) {
+                mBtnSubmit.isEnabled = true
+                ToastUtils.showShortCenter(
+                    this@HealthSelfAssessmentActivity,
+                    e.message ?: getString(R.string.txt_feedbackSubmit_failed)
+                )
+            }
+        }
+    }
+
+    private fun showResultDialog(adapter: QuestionAdapter, score: Int, level: String) {
+        AlertDialog.Builder(this).apply {
+            setTitle(getString(R.string.txt_tips))
+            setMessage(
+                getString(R.string.msg_evaluationCompleted) +
+                        score + getString(R.string.txt_points) +
+                        getString(R.string.msg_assessmentLevel, level)
+            )
+            setCancelable(false)
+            setPositiveButton(getString(R.string.txt_retest)) { _, _ ->
+                // 重新测评
+                for (i in 0 until questions.size) {
+                    val holder =
+                        mRvHealthSelfAssessment.findViewHolderForAdapterPosition(i) as QuestionAdapter.ViewHolder?
+                    holder?.mRadioGroup?.clearCheck()
+                }
+                adapter.retest()
+            }
+            setNegativeButton(getString(R.string.txt_close)) { _, _ ->
+                finish() // 退出当前页面
+            }
+            show()
+        }
     }
 
     private fun initQuestions() {

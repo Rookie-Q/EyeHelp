@@ -1,2 +1,26 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.aliyun.com/repository/google' }
+        maven { url = 'https://maven.aliyun.com/repository/gradle-plugin' }
+        maven { url = 'https://maven.aliyun.com/repository/public' }
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        maven { url = 'https://mvn.mob.com/android' }
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_PROJECT)
+    repositories {
+        google()
+        mavenCentral()
+        // 旧版 UI 组件只发布在 JCenter，使用只读镜像获取
+        maven { url = 'https://maven.aliyun.com/repository/jcenter' }
+        maven { url = 'https://mvn.mob.com/android' }
+    }
+}
+
+rootProject.name = "EyeHelp"
 include ':app'
-rootProject.name='EyeHelp'
+include ':citypickerview'

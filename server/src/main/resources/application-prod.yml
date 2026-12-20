@@ -1,0 +1,22 @@
+# 生产档：敏感配置一律来自环境变量，缺失时直接启动失败，避免弱默认值上线
+server:
+  forward-headers-strategy: framework
+
+eyehelp:
+  security:
+    # 不提供默认值：未设置 EYEHELP_JWT_SECRET 时启动失败
+    jwt-secret: ${EYEHELP_JWT_SECRET}
+  sms:
+    # 生产环境绝不回显验证码
+    expose-code: false
+  bootstrap:
+    admin-username: ${EYEHELP_ADMIN_USERNAME:admin}
+    # 留空时首次启动生成随机密码并打印一次到日志
+    admin-password: ${EYEHELP_ADMIN_PASSWORD:}
+  storage:
+    avatar-dir: ${EYEHELP_AVATAR_DIR:/app/data/avatars}
+
+logging:
+  level:
+    root: INFO
+    com.qjh.eyehelp.server: INFO

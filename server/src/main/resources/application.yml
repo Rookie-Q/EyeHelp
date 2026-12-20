@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: eyehelp-server
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/eyehelp}
+    username: ${DB_USERNAME:eyehelp}
+    password: ${DB_PASSWORD:eyehelp}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  jackson:
+    default-property-inclusion: non_null
+    time-zone: UTC
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+
+server:
+  port: ${SERVER_PORT:8080}
+
+eyehelp:
+  security:
+    jwt-secret: ${EYEHELP_JWT_SECRET:eyehelp-local-dev-secret-please-change-32bytes}
+    access-token-ttl-minutes: ${EYEHELP_ACCESS_TOKEN_TTL_MINUTES:30}
+    registration-token-ttl-minutes: ${EYEHELP_REGISTRATION_TOKEN_TTL_MINUTES:10}
+    refresh-token-ttl-days: ${EYEHELP_REFRESH_TOKEN_TTL_DAYS:30}
+  sms:
+    code-ttl-seconds: ${EYEHELP_SMS_CODE_TTL_SECONDS:300}
+    resend-interval-seconds: ${EYEHELP_SMS_RESEND_INTERVAL_SECONDS:60}
+    max-attempts: ${EYEHELP_SMS_MAX_ATTEMPTS:5}
+    expose-code: false
+  bootstrap:
+    admin-username: ${EYEHELP_ADMIN_USERNAME:admin}
+    admin-password: ${EYEHELP_ADMIN_PASSWORD:}
+    admin-display-name: 系统管理员
+  storage:
+    avatar-dir: ${EYEHELP_AVATAR_DIR:./data/avatars}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.qjh.eyehelp.server: INFO

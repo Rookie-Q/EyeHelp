@@ -1,0 +1,4 @@
+# 本地开发档：演示数据 + 短信验证码直接回显，生产环境严禁启用
+eyehelp:
+  sms:
+    expose-code: true

@@ -30,19 +30,4 @@ object SyntaxCheckUtils {
         ToastUtils.showShortCenter(context, text)
         return false
     }
-
-    /**
-     * 验证密码格式是否正确
-     * @param password      密码
-     * @return [Boolean]    是否为正确密码（非空、长度不小于6）
-     */
-    fun isPassword(context: Context, password: String): Boolean {
-        val text = when {
-            password.isEmpty() -> context.getString(R.string.enterTips_password_empty)
-            password.length < 6 -> context.getString(R.string.enterTips_password_6)
-            else -> return true
-        }
-        ToastUtils.showShortCenter(context, text)
-        return false
-    }
 }

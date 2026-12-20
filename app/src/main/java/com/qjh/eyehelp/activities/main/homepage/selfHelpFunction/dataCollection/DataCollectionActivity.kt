@@ -6,28 +6,31 @@ import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
 import com.qjh.eyehelp.activities.main.appointment.AppointmentActivity
 import com.qjh.eyehelp.application.MyApplication
-import kotlinx.android.synthetic.main.activity_data_collection.*
+import com.qjh.eyehelp.databinding.ActivityDataCollectionBinding
 
 class DataCollectionActivity : BaseActivity() {
 
+    private lateinit var binding: ActivityDataCollectionBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_data_collection)
+        binding = ActivityDataCollectionBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         // region titleView
         // 设置Title为“数据采集”
-        titleView.setTitle(getString(R.string.title_dataCollection))
+        binding.titleView.setTitle(getString(R.string.title_dataCollection))
         // endregion
 
         // region panel_writeVisionData
-        panel_writeVisionData.setOnClickListener {
+        binding.panelWriteVisionData.setOnClickListener {
             val intent = Intent(this, WriteVisionDataActivity::class.java)
             startActivity(intent)
         }
         // endregion
 
         // region panel_offlineDataCollection
-        panel_offlineDataCollection.setOnClickListener {
+        binding.panelOfflineDataCollection.setOnClickListener {
             val intent = Intent(this, AppointmentActivity::class.java)
             intent.putExtra(MyApplication.APPOINTMENT_TYPE, MyApplication.APPOINTMENT_DATA_COLLECTION)
             startActivity(intent)

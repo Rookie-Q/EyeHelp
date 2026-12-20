@@ -6,7 +6,7 @@ package com.qjh.eyehelp.bean
  * @date    2022-01-01
  */
 data class Prescription (
-    val id: Int,
+    val id: Long,
     val name: String,
     val function: String,
     val component: String,

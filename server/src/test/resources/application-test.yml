@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/eyehelp_test}
+    username: ${DB_USERNAME:eyehelp}
+    password: ${DB_PASSWORD:eyehelp}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    clean-disabled: false
+
+eyehelp:
+  security:
+    jwt-secret: eyehelp-test-secret-key-at-least-32-bytes-long
+  sms:
+    expose-code: true
+  bootstrap:
+    admin-username: admin
+    admin-password: test-admin-password
+  storage:
+    avatar-dir: ./build/test-avatars

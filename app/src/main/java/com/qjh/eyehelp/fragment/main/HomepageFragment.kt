@@ -11,6 +11,7 @@ import android.widget.LinearLayout
 
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -37,8 +38,12 @@ import com.qjh.eyehelp.activities.main.homepage.selfHelpFunction.dataMonitoring.
 import com.qjh.eyehelp.activities.main.homepage.selfHelpFunction.HealthSelfAssessmentActivity
 import com.qjh.eyehelp.adapter.ArticleAdapter
 import com.qjh.eyehelp.bean.Article
+import com.qjh.eyehelp.data.remote.ApiException
+import com.qjh.eyehelp.data.remote.ContentRepository
+import com.qjh.eyehelp.utils.ArticleImages
 import com.qjh.eyehelp.view.CardTitleView
 import com.qjh.eyehelp.view.TitleMessageView
+import kotlinx.coroutines.launch
 
 /**
  * 主页Fragment
@@ -70,7 +75,7 @@ class HomepageFragment : Fragment(), OnBannerListener {
     private lateinit var imagePath: ArrayList<Int>      // 轮播图图片地址
     private lateinit var imageTitle: ArrayList<String>  // 轮播图图片标题
     private lateinit var adapter: ArticleAdapter
-    private val articleList = ArrayList<Article>()
+    private val contentRepository = ContentRepository()
     // endregion
 
     // region Functions
@@ -171,11 +176,11 @@ class HomepageFragment : Fragment(), OnBannerListener {
         )
         mRvArticle.addItemDecoration(divider)
 
-        initArticle() // 初始化文章数据
         val layoutManager = LinearLayoutManager(activity)
         mRvArticle.layoutManager = layoutManager
-        adapter = ArticleAdapter(activity, articleList)
+        adapter = ArticleAdapter(activity)
         mRvArticle.adapter = adapter
+        loadArticles() // 从服务端加载文章数据
         // endregion
     }
 
@@ -222,11 +227,8 @@ class HomepageFragment : Fragment(), OnBannerListener {
      */
     override fun OnBannerClick(position: Int) {
         if (context != null) {
-            // 此处因为只写了文章1的xml，故只能点击第一个图片，后续可补充
-            if (position == 0) {
-                adapter.setArticleId(1)
-                adapter.startArticleDetailsActivity()
-            }
+            // 轮播图前 3 张对应文章列表的前 3 篇
+            adapter.openArticle(position)
         }
     }
 
@@ -245,31 +247,19 @@ class HomepageFragment : Fragment(), OnBannerListener {
     // endregion
 
     /**
-     * 初始化列表中的文章数据
+     * 从服务端加载文章列表（与“护眼资讯”页共用 /content/articles）
      */
-    private fun initArticle() {
-        articleList.add(
-            // 因为Banner中已把前3个文章展示出来了，此处从第4个开始
-            Article(
-                getString(R.string.txt_articleTitle_4),
-                getString(R.string.txt_articleAbstract_4),
-                R.drawable.bg_article_4
-            )
-        )
-        articleList.add(
-            Article(
-                getString(R.string.txt_articleTitle_5),
-                getString(R.string.txt_articleAbstract_5),
-                R.drawable.bg_article_5
-            )
-        )
-        articleList.add(
-            Article(
-                getString(R.string.txt_articleTitle_6),
-                getString(R.string.txt_articleAbstract_6),
-                R.drawable.bg_article_6
-            )
-        )
+    private fun loadArticles() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val articles = contentRepository.articles().mapIndexed { index, dto ->
+                    Article(dto.title, dto.summary, ArticleImages.imageFor(index), dto.id)
+                }
+                adapter.submit(articles)
+            } catch (_: ApiException) {
+                // 首页文章加载失败不阻断其他模块
+            }
+        }
     }
     // endregion
 }

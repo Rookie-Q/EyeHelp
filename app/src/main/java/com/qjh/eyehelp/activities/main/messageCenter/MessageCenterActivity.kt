@@ -3,19 +3,27 @@ package com.qjh.eyehelp.activities.main.messageCenter
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
 import com.qjh.eyehelp.adapter.MessageAdapter
-import com.qjh.eyehelp.application.MyApplication
 import com.qjh.eyehelp.bean.Message
-import com.qjh.eyehelp.db.MySQLiteOpenHelper
+import com.qjh.eyehelp.data.remote.ApiException
+import com.qjh.eyehelp.data.remote.MessageDto
+import com.qjh.eyehelp.data.remote.MessageRepository
+import com.qjh.eyehelp.utils.ImageUtils
+import com.qjh.eyehelp.utils.ToastUtils
 import com.qjh.eyehelp.view.TitleBackView
+import kotlinx.coroutines.launch
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
 /**
- * 消息中心Activity
+ * 消息中心Activity（对接服务端 /messages 接口）
  * @author  qjh
  * @date    2022-01-01
  * @update  2022-01-01
@@ -26,7 +34,11 @@ class MessageCenterActivity : BaseActivity() {
     private lateinit var mTitleBackView: TitleBackView
     private lateinit var mRyMessage: RecyclerView
     private lateinit var mTvNoMsg: TextView
-    private var messageList: ArrayList<Message>? = null
+    private var messageList: MutableList<Message> = mutableListOf()
+
+    private val messageRepository = MessageRepository()
+    private val timeFormatter =
+        DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm").withZone(ZoneId.systemDefault())
     // endregion
 
     // region Functions
@@ -41,33 +53,73 @@ class MessageCenterActivity : BaseActivity() {
         // region mRyMessage, mTvNoMsg
         mRyMessage = findViewById(R.id.ry_messageCenter_msg)
         mTvNoMsg = findViewById(R.id.tv_noMessage)
-        initMessage() // 初始化消息数据
-        if (messageList != null) {
-            // 添加分割线
-            mRyMessage.addItemDecoration(
-                DividerItemDecoration(this, DividerItemDecoration.VERTICAL)
-            )
-            val layoutManager = LinearLayoutManager(this)
-            mRyMessage.layoutManager = layoutManager
-            val adapter = MessageAdapter(this, messageList!!)
-            mRyMessage.adapter = adapter
-        } else {
-            // 没有消息
-            mRyMessage.visibility = View.GONE // 隐藏消息列表
-            mTvNoMsg.visibility = View.VISIBLE // 显示“暂无消息”提示
-        }
+        mRyMessage.addItemDecoration(
+            DividerItemDecoration(this, DividerItemDecoration.VERTICAL)
+        )
+        mRyMessage.layoutManager = LinearLayoutManager(this)
+        loadMessages()
         // endregion
     }
 
-    private fun initMessage() {
-        val dbHelper = MySQLiteOpenHelper(
-            this,
-            getString(R.string.app_database_name),
-            resources.getInteger(R.integer.app_database_version)
-        )
-        val db = dbHelper.writableDatabase
-        val myApplication = applicationContext as MyApplication
-        messageList = dbHelper.getMessage(db, myApplication.getLoginUser().id)
+    private fun loadMessages() {
+        lifecycleScope.launch {
+            messageList = try {
+                val logo = ImageUtils.getImgByte(this@MessageCenterActivity, R.drawable.bg_eyehelp_logo)
+                messageRepository.listAll().mapIndexed { index, dto ->
+                    dto.toLocal(index + 1, logo)
+                }.toMutableList()
+            } catch (e: ApiException) {
+                ToastUtils.showShortCenter(
+                    this@MessageCenterActivity,
+                    e.message ?: getString(R.string.txt_noMessage)
+                )
+                mutableListOf()
+            }
+            renderMessages()
+        }
     }
+
+    private fun renderMessages() {
+        if (messageList.isEmpty()) {
+            // 没有消息
+            mRyMessage.visibility = View.GONE // 隐藏消息列表
+            mTvNoMsg.visibility = View.VISIBLE // 显示“暂无消息”提示
+            return
+        }
+        mTvNoMsg.visibility = View.GONE
+        mRyMessage.visibility = View.VISIBLE
+        mRyMessage.adapter = MessageAdapter(this, messageList) { message ->
+            markMessageRead(message)
+        }
+    }
+
+    /**
+     * 点击消息后同步服务端已读状态，失败不阻塞界面。
+     */
+    private fun markMessageRead(message: Message) {
+        if (message.remoteId <= 0L) {
+            return
+        }
+        lifecycleScope.launch {
+            runCatching { messageRepository.markRead(message.remoteId) }
+        }
+    }
+
+    private fun MessageDto.toLocal(index: Int, logo: ByteArray): Message =
+        Message(
+            id = index,
+            type = type,
+            title = title,
+            content = content,
+            state = getString(if (read) R.string.msgState_read else R.string.msgState_unread),
+            senderId = 1,
+            receiverId = 0,
+            image = logo,
+            sendTime = formatTime(createdAt),
+            remoteId = id,
+        )
+
+    private fun formatTime(raw: String): String =
+        runCatching { timeFormatter.format(Instant.parse(raw)) }.getOrDefault(raw)
     // endregion
 }

@@ -3,21 +3,25 @@ package com.qjh.eyehelp.activities.main.homepage.basicFunction.medicinePrescript
 import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
-import android.widget.ProgressBar
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
 import com.qjh.eyehelp.activities.main.homepage.selfHelpFunction.HealthSelfAssessmentActivity
 import com.qjh.eyehelp.adapter.PrescriptionAdapter
-import com.qjh.eyehelp.application.MyApplication
 import com.qjh.eyehelp.bean.Prescription
-import com.qjh.eyehelp.db.MySQLiteOpenHelper
+import com.qjh.eyehelp.data.remote.ApiException
+import com.qjh.eyehelp.data.remote.ContentRepository
+import com.qjh.eyehelp.data.remote.HealthAssessmentRepository
+import com.qjh.eyehelp.data.remote.PrescriptionDto
+import com.qjh.eyehelp.utils.ToastUtils
 import com.qjh.eyehelp.view.CardTitleView
 import com.qjh.eyehelp.view.TitleBackView
+import kotlinx.coroutines.launch
 
 /**
- * 中药配伍Activity
+ * 中药配伍Activity（对接服务端 /content/prescriptions）
  * @author  qjh
  * @date    2022-01-01
  * @update  2022-01-01
@@ -32,6 +36,8 @@ class MedicinePrescriptionActivity : BaseActivity() {
 
     private val recommendPrescriptionList = ArrayList<Prescription>()
     private val otherPrescriptionList = ArrayList<Prescription>()
+    private val contentRepository = ContentRepository()
+    private val healthAssessmentRepository = HealthAssessmentRepository()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,83 +55,101 @@ class MedicinePrescriptionActivity : BaseActivity() {
         mCtvOthers = findViewById(R.id.ctv_medicinePrescription_others)
         mCtvOthers.setTitle(getString(R.string.txt_otherPrescription))
 
-        val dbHelper = MySQLiteOpenHelper(
-            this, getString(R.string.app_database_name),
-            resources.getInteger(R.integer.app_database_version)
-        )
-        val db = dbHelper.writableDatabase
-        val allPrescriptionList = dbHelper.getAllPrescription(db)
-
-        // mRvRecommended
-        initRecommendPrescription(allPrescriptionList) // 初始化处方数据
-        val recommendedPrescriptionLayoutManager = LinearLayoutManager(this)
         mRvRecommended = findViewById(R.id.rv_recommendedPrescription)
-        mRvRecommended.layoutManager = recommendedPrescriptionLayoutManager
-        val recommendedPrescriptionAdapter =
-            PrescriptionAdapter(
-                recommendPrescriptionList,
-                this,
-                MyApplication.PRESCRIPTION_TYPE_RECOMMENDED
-            )
-        mRvRecommended.adapter = recommendedPrescriptionAdapter
-
-        // mRvOthers
-        initOtherPrescription(allPrescriptionList) // 初始化处方数据
-        val otherPrescriptionLayoutManager = LinearLayoutManager(this)
+        mRvRecommended.layoutManager = LinearLayoutManager(this)
         mRvOthers = findViewById(R.id.rv_otherPrescription)
-        mRvOthers.layoutManager = otherPrescriptionLayoutManager
-        val otherPrescriptionAdapter =
-            PrescriptionAdapter(otherPrescriptionList, this, MyApplication.PRESCRIPTION_TYPE_OTHERS)
-        mRvOthers.adapter = otherPrescriptionAdapter
+        mRvOthers.layoutManager = LinearLayoutManager(this)
 
-        val myApplication = applicationContext as MyApplication
-        if (myApplication.getTestState(this)) {
-            AlertDialog.Builder(this).apply {
-                setTitle(getString(R.string.txt_tips))
-                setMessage("您当前的视力影响因素等级为：${myApplication.getTestLevel(this@MedicinePrescriptionActivity)}，是否更改？")
-                setCancelable(false)
-                setPositiveButton(getString(R.string.txt_yes)) { _, _ ->
-                    val intent = Intent(
-                        this@MedicinePrescriptionActivity,
-                        HealthSelfAssessmentActivity::class.java
-                    )
-                    startActivity(intent)
-                    finish()
-                }
-                setNegativeButton(getString(R.string.txt_no)) { _, _ -> }
-                show()
+        loadPrescriptions()
+        checkSelfAssessment()
+    }    /**
+     * 服务端按 id 顺序返回配伍，前 5 条作为推荐，其余作为其他配伍。
+     */
+    private fun loadPrescriptions() {
+        lifecycleScope.launch {
+            try {
+                val prescriptions = contentRepository.prescriptions()
+                recommendPrescriptionList.clear()
+                recommendPrescriptionList.addAll(prescriptions.take(5).map { it.toLocal() })
+                otherPrescriptionList.clear()
+                otherPrescriptionList.addAll(prescriptions.drop(5).map { it.toLocal() })
+            } catch (e: ApiException) {
+                ToastUtils.showShortCenter(
+                    this@MedicinePrescriptionActivity,
+                    e.message ?: getString(R.string.title_medicinePrescription)
+                )
             }
-        } else {
-            AlertDialog.Builder(this).apply {
-                setTitle(getString(R.string.txt_tips))
-                setMessage("请先完成健康自评")
-                setCancelable(false)
-                setPositiveButton(getString(R.string.txt_ok)) { _, _ ->
-                    val intent = Intent(
-                        this@MedicinePrescriptionActivity,
-                        HealthSelfAssessmentActivity::class.java
-                    )
-                    startActivity(intent)
-                    finish() // 退出当前页面
-                }
-                setNegativeButton(getString(R.string.txt_close)) { _, _ ->
-                    finish() // 退出当前页面
-                }
-                show()
+            mRvRecommended.adapter = PrescriptionAdapter(recommendPrescriptionList, this@MedicinePrescriptionActivity)
+            mRvOthers.adapter = PrescriptionAdapter(otherPrescriptionList, this@MedicinePrescriptionActivity)
+        }
+    }
+
+    private fun PrescriptionDto.toLocal(): Prescription =
+        Prescription(
+            id = id,
+            name = name,
+            function = function,
+            component = component,
+            usage = usage,
+            dosage = dosage.orEmpty(),
+            fitPeople = fitPeople.orEmpty(),
+            note = note.orEmpty(),
+            createTime = "",
+        )
+
+    /**
+     * 自评等级以服务端最近一次结果为准。
+     */
+    private fun checkSelfAssessment() {
+        lifecycleScope.launch {
+            val status = try {
+                healthAssessmentRepository.latest()
+            } catch (_: ApiException) {
+                null
+            }
+            if (status?.assessed == true) {
+                showAssessedDialog(status.level.orEmpty())
+            } else {
+                showNotAssessedDialog()
             }
         }
     }
 
-    private fun initRecommendPrescription(allPrescriptionList: ArrayList<Prescription>) {
-        recommendPrescriptionList.add(allPrescriptionList[0])
-        recommendPrescriptionList.add(allPrescriptionList[1])
-        recommendPrescriptionList.add(allPrescriptionList[2])
-        recommendPrescriptionList.add(allPrescriptionList[3])
-        recommendPrescriptionList.add(allPrescriptionList[4])
+    private fun showAssessedDialog(level: String) {
+        AlertDialog.Builder(this).apply {
+            setTitle(getString(R.string.txt_tips))
+            setMessage("您当前的视力影响因素等级为：$level，是否更改？")
+            setCancelable(false)
+            setPositiveButton(getString(R.string.txt_yes)) { _, _ ->
+                val intent = Intent(
+                    this@MedicinePrescriptionActivity,
+                    HealthSelfAssessmentActivity::class.java
+                )
+                startActivity(intent)
+                finish()
+            }
+            setNegativeButton(getString(R.string.txt_no)) { _, _ -> }
+            show()
+        }
     }
 
-    private fun initOtherPrescription(allPrescriptionList: ArrayList<Prescription>) {
-        otherPrescriptionList.add(allPrescriptionList[5])
-        otherPrescriptionList.add(allPrescriptionList[6])
+    private fun showNotAssessedDialog() {
+        AlertDialog.Builder(this).apply {
+            setTitle(getString(R.string.txt_tips))
+            setMessage("请先完成健康自评")
+            setCancelable(false)
+            setPositiveButton(getString(R.string.txt_ok)) { _, _ ->
+                val intent = Intent(
+                    this@MedicinePrescriptionActivity,
+                    HealthSelfAssessmentActivity::class.java
+                )
+                startActivity(intent)
+                finish() // 退出当前页面
+            }
+            setNegativeButton(getString(R.string.txt_close)) { _, _ ->
+                finish() // 退出当前页面
+            }
+            show()
+        }
     }
 }

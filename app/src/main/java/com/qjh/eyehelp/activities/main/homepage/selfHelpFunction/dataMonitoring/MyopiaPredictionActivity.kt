@@ -1,12 +1,10 @@
 package com.qjh.eyehelp.activities.main.homepage.selfHelpFunction.dataMonitoring
 
-import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.View
 import android.widget.Button
 import android.widget.ProgressBar
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -14,8 +12,12 @@ import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
 import com.qjh.eyehelp.adapter.MyopiaPredictionConditionAdapter
 import com.qjh.eyehelp.bean.MyopiaPredictionCondition
+import com.qjh.eyehelp.data.remote.ApiException
+import com.qjh.eyehelp.data.remote.MyopiaPredictionRepository
+import com.qjh.eyehelp.utils.ToastUtils
 import com.qjh.eyehelp.view.CardTitleView
 import com.qjh.eyehelp.view.TitleBackView
+import kotlinx.coroutines.launch
 
 /**
  * 近视预测Activity
@@ -31,6 +33,7 @@ class MyopiaPredictionActivity : BaseActivity() {
     private lateinit var mBtnForecast: Button
     private lateinit var mProBar: ProgressBar
     private val myopiaPredictionConditionList = ArrayList<MyopiaPredictionCondition>()
+    private val myopiaPredictionRepository = MyopiaPredictionRepository()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -62,13 +65,33 @@ class MyopiaPredictionActivity : BaseActivity() {
         mBtnForecast = findViewById(R.id.btn_forecast)
         mProBar = findViewById(R.id.proBar_myopiaPrediction)
         mBtnForecast.setOnClickListener {
-            if (adapter.isAllItemsSelected()) {
-                mProBar.visibility = View.VISIBLE
-                Handler(Looper.getMainLooper()).postDelayed({
+            val selection = adapter.selection() ?: return@setOnClickListener
+            // 预测由服务端计算，图表曲线与结论文案均来自接口
+            mBtnForecast.isEnabled = false
+            mProBar.visibility = View.VISIBLE
+            lifecycleScope.launch {
+                try {
+                    val prediction = myopiaPredictionRepository.predict(
+                        selection.initialAge,
+                        selection.initialDegree,
+                        selection.intervention,
+                        selection.habitLevel,
+                    )
                     mProBar.visibility = View.GONE
-                    val intent = Intent(this, MyopiaPredictionResultActivity::class.java)
-                    startActivity(intent) // 预测
-                }, 1500)
+                    mBtnForecast.isEnabled = true
+                    startActivity(
+                        MyopiaPredictionResultActivity.createIntent(
+                            this@MyopiaPredictionActivity, prediction
+                        )
+                    )
+                } catch (e: ApiException) {
+                    mProBar.visibility = View.GONE
+                    mBtnForecast.isEnabled = true
+                    ToastUtils.showShortCenter(
+                        this@MyopiaPredictionActivity,
+                        e.message ?: getString(R.string.txt_feedbackSubmit_failed)
+                    )
+                }
             }
         }
     }

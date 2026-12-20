@@ -5,12 +5,16 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.lifecycle.lifecycleScope
+import com.qjh.eyehelp.BuildConfig
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
 import com.qjh.eyehelp.activities.login.CaptchaLoginActivity
-import com.qjh.eyehelp.application.MyApplication
+import com.qjh.eyehelp.data.remote.AuthRepository
+import com.qjh.eyehelp.data.remote.SessionStore
 import com.qjh.eyehelp.utils.ToastUtils
 import com.qjh.eyehelp.view.TitleBackView
+import kotlinx.coroutines.launch
 
 /**
  * 系统设置Activity
@@ -35,9 +39,8 @@ class SystemSettingActivity : BaseActivity() {
         mTbv.setTitle(getString(R.string.txt_systemSetting)) // 设置标题为“系统设置”
 
         // mLyVersionUpdate
-        var text = resources.getInteger(R.integer.app_database_version).toFloat().toString()
         mTvVersionUpdate = findViewById(R.id.tv_itemValue_versionUpdate)
-        mTvVersionUpdate.text = text // 显示当前系统版本
+        mTvVersionUpdate.text = BuildConfig.VERSION_NAME // 显示当前应用版本
         // 版本更新
         mLyVersionUpdate = findViewById(R.id.ly_versionUpdate)
         mLyVersionUpdate.setOnClickListener {
@@ -45,11 +48,8 @@ class SystemSettingActivity : BaseActivity() {
         }
 
         // mLyLogout
-        val myApplication = this.applicationContext as MyApplication
-        val loginUser = myApplication.getLoginUser()
-        text = loginUser.phoneNumber
         mTvLogout = findViewById(R.id.tv_itemValue_logout)
-        mTvLogout.text = text // 显示当前登录用户的手机号码
+        mTvLogout.text = SessionStore(this).userPhone().orEmpty() // 显示当前登录用户的手机号码
         mLyLogout = findViewById(R.id.ly_logout)
         // 退出登录
         mLyLogout.setOnClickListener {
@@ -58,12 +58,18 @@ class SystemSettingActivity : BaseActivity() {
                 setMessage(getString(R.string.msg_logout))
                 setCancelable(false)
                 setPositiveButton(getString(R.string.txt_ok)) { _, _ ->
-                    // 退出登录，重新打开登录界面
-                    myApplication.setLoginState(this@SystemSettingActivity, false) // 重置登录状态
-                    val intent =
-                        Intent(this@SystemSettingActivity, CaptchaLoginActivity::class.java)
-                    startActivity(intent)
-                    finish() // 结束当前已登录
+                    // 退出登录：撤销服务端刷新令牌并清理本地会话
+                    lifecycleScope.launch {
+                        runCatching { AuthRepository().logout() }
+                        val intent = Intent(
+                            this@SystemSettingActivity,
+                            CaptchaLoginActivity::class.java
+                        )
+                        intent.flags =
+                            Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                        startActivity(intent)
+                        finish() // 结束当前已登录页面
+                    }
                 }
                 setNegativeButton(getString(R.string.txt_cancel), null)
                 show()

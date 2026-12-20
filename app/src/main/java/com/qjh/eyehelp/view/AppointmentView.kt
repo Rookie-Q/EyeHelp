@@ -34,6 +34,7 @@ class AppointmentView(context: Context) : RelativeLayout(context) {
         mBtnDetails = view.findViewById(R.id.btn_appointment_details)
         mBtnDetails.setOnClickListener {
             val intent = Intent(context, AppointmentDetailsActivity::class.java)
+            intent.putExtra("appointmentId", mAppointment.remoteId)
             intent.putExtra("location", mAppointment.location)
             intent.putExtra("physician", mAppointment.physician)
             intent.putExtra("hospital", mAppointment.hospital)

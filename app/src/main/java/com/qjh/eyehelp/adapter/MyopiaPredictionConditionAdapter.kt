@@ -7,10 +7,19 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
-import com.qjh.eyehelp.application.MyApplication
 import com.qjh.eyehelp.bean.MyopiaPredictionCondition
 import com.qjh.eyehelp.utils.ToastUtils
 import com.wx.wheelview.widget.WheelViewDialog
+
+/**
+ * 用户选择的近视预测条件，用于提交服务端计算。
+ */
+data class MyopiaPredictionSelection(
+    val initialAge: Int,
+    val initialDegree: Int,
+    val intervention: String,
+    val habitLevel: String,
+)
 
 /**
  * MyopiaPredictionCondition类的适配器
@@ -29,108 +38,76 @@ class MyopiaPredictionConditionAdapter(
         val mTvItemValue: TextView = view.findViewById(R.id.tv_prediction_itemValue)
     }
 
-    private val unSelectedIndexList = ArrayList<Int>()
+    // 条件位置 -> 选项下标
+    private val selectedOptions = HashMap<Int, Int>()
 
-    init {
-        for (i in myopiaPredictionConditionList.indices) {
-            unSelectedIndexList.add(i) // 刚开始所有项都未被选择
-        }
-    }
+    private val ageLabels = (6..16).map { "${it}周岁" }
+    private val degreeLabels = listOf(
+        "50度以下", "50-95度", "100-145度", "150-195度", "200-245度",
+        "250-295度", "300-345度", "350-395度", "400-445度", "450-495度", "500度以上"
+    )
+    // 度数区间取中值，与 degreeLabels 一一对应
+    private val degreeValues = listOf(25, 75, 125, 175, 225, 275, 325, 375, 425, 475, 550)
+    private val interventionLabels = listOf(
+        "视功能训练", "角膜塑性镜训练", "眼轴防控训练", "综合防控训练"
+    )
+    private val interventionValues = listOf(
+        "VISION_TRAINING", "ORTHOKERATOLOGY", "AXIAL_CONTROL", "COMPREHENSIVE"
+    )
+    private val habitLabels = listOf(
+        "优(75分以上)", "良(50<=得分<=75)", "中(25<=得分<50)", "差(0<=得分<25)"
+    )
+    private val habitValues = listOf("EXCELLENT", "GOOD", "FAIR", "POOR")
 
     /**
-     * 检查是否还有选项未选择
-     * @return [Boolean] true = 所有选项已选择
+     * 收集全部条件的选择结果；存在未选择项时提示并返回 null。
      */
-    fun isAllItemsSelected() =
-        if (unSelectedIndexList.isNotEmpty()) {
+    fun selection(): MyopiaPredictionSelection? {
+        val missing = myopiaPredictionConditionList.indices.firstOrNull { !selectedOptions.containsKey(it) }
+        if (missing != null) {
             val text = "${activity.getString(R.string.txt_selectPlease)} " +
-                    myopiaPredictionConditionList[unSelectedIndexList[0]].itemText
+                    myopiaPredictionConditionList[missing].itemText
             ToastUtils.showShortBottom(activity, text)
-            false
-        } else {
-            val myApplication = activity.applicationContext as MyApplication
-            myApplication.setConditionValues(conditionValues)
-            true
+            return null
         }
-
-    private lateinit var key: String
-    private val conditionValues = HashMap<String, String>()
+        return MyopiaPredictionSelection(
+            initialAge = 6 + selectedOptions.getValue(0),
+            initialDegree = degreeValues[selectedOptions.getValue(1)],
+            intervention = interventionValues[selectedOptions.getValue(2)],
+            habitLevel = habitValues[selectedOptions.getValue(3)],
+        )
+    }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_myopia_prediction_condition, parent, false)
         val viewHolder = ViewHolder(view)
         viewHolder.itemView.setOnClickListener {
-            val position = viewHolder.adapterPosition
-            val data = ArrayList<String>()
+            val position = viewHolder.bindingAdapterPosition
+            if (position == RecyclerView.NO_POSITION) {
+                return@setOnClickListener
+            }
+            val labels = labelsOf(position)
             val wheelViewDialog = WheelViewDialog(activity)
             wheelViewDialog.setLoop(false)
             wheelViewDialog.setButtonText(activity.getString(R.string.txt_ok))
+            wheelViewDialog.setTitle(myopiaPredictionConditionList[position].itemText)
+            wheelViewDialog.setItems(labels)
             wheelViewDialog.setOnDialogItemClickListener { pos, _ ->
-                if (unSelectedIndexList.contains(position))
-                    unSelectedIndexList.remove(position)
-                viewHolder.mTvItemValue.text = data[pos]
-                conditionValues[key] = data[pos]
+                val selected = if (pos in labels.indices) pos else 0
+                selectedOptions[position] = selected
+                viewHolder.mTvItemValue.text = labels[selected]
             }
-            val title = myopiaPredictionConditionList[position].itemText
-            when (position) {
-                0 -> {
-                    // 初始近视年龄
-                    data.clear()
-                    for (i in 6..16) {
-                        data.add("${i}周岁")
-                    }
-                    wheelViewDialog.setTitle(title)
-                    wheelViewDialog.setItems(data)
-                    wheelViewDialog.show()
-                    key = MyApplication.INITIAL_MYOPIA_AGE
-                }
-                1 -> {
-                    // 初始近视度数
-                    data.clear()
-                    data.add("50度以下")
-                    data.add("50-95度")
-                    data.add("100-145度")
-                    data.add("150-195度")
-                    data.add("200-245度")
-                    data.add("250-295度")
-                    data.add("300-345度")
-                    data.add("350-395度")
-                    data.add("400-445度")
-                    data.add("450-495度")
-                    data.add("500度以上")
-                    wheelViewDialog.setTitle(title)
-                    wheelViewDialog.setItems(data)
-                    wheelViewDialog.show()
-                    key = MyApplication.INITIAL_MYOPIA_DEGREE
-                }
-                2 -> {
-                    // 近视干预手段
-                    data.clear()
-                    data.add("视功能训练")
-                    data.add("角膜塑性镜训练")
-                    data.add("眼轴防控训练")
-                    data.add("综合防控训练")
-                    wheelViewDialog.setTitle(title)
-                    wheelViewDialog.setItems(data)
-                    wheelViewDialog.show()
-                    key = MyApplication.MYOPIC_INTERVENTION_MEASURE
-                }
-                3 -> {
-                    // 用眼行为习惯
-                    data.clear()
-                    data.add("优(75分以上)")
-                    data.add("良(50<=得分<=75)")
-                    data.add("中(25<=得分<50)")
-                    data.add("差(0<=得分<25)")
-                    wheelViewDialog.setTitle(title)
-                    wheelViewDialog.setItems(data)
-                    wheelViewDialog.show()
-                    key = MyApplication.EYE_BEHAVIOR_HABITS
-                }
-            }
+            wheelViewDialog.show()
         }
         return viewHolder
+    }
+
+    private fun labelsOf(position: Int): ArrayList<String> = when (position) {
+        0 -> ArrayList(ageLabels)
+        1 -> ArrayList(degreeLabels)
+        2 -> ArrayList(interventionLabels)
+        else -> ArrayList(habitLabels)
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {

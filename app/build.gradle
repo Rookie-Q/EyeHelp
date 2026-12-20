@@ -1,34 +1,35 @@
-apply plugin: 'com.android.application'
-apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-android-extensions'
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.plugin.parcelize'
+    id 'org.jetbrains.kotlin.plugin.serialization'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
 
-// 密钥与签名信息从本地 secrets.properties 读取（该文件不入版本库，模板见 secrets.properties.example）
 def secretsFile = rootProject.file('secrets.properties')
 def secrets = new Properties()
 if (secretsFile.exists()) {
     secretsFile.withInputStream { secrets.load(it) }
 }
 
-// Mob: 2. 添加mob插件和扩展
-apply plugin: 'com.mob.sdk'
-MobSDK {
-    appKey secrets.getProperty('APP_KEY', '')
-    appSecret secrets.getProperty('APP_SECRET', '')
-    SMSSDK {}
-    SecVerify {}
-}
+// 真机联调时可在 secrets.properties 中覆盖为局域网地址，例如 http://192.168.1.10:8080/
+def apiBaseUrl = secrets.getProperty('API_BASE_URL', 'http://10.0.2.2:8080/')
 
 android {
-    compileSdkVersion 32
-    buildToolsVersion "32.1.0-rc1"
+    namespace = "com.qjh.eyehelp"
+    // Compose 1.13 起要求 compileSdk 至少 37.1，这里固定在 37.2
+    compileSdk = 37
+    compileSdkMinor = 2
+
     defaultConfig {
         applicationId "com.qjh.eyehelp"
-        minSdkVersion 26
-        targetSdkVersion 32
+        minSdk 26
+        targetSdk 37
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField "String", "API_BASE_URL", "\"${apiBaseUrl}\""
     }
+
     signingConfigs {
         if (secretsFile.exists()) {
             config {
@@ -39,56 +40,72 @@ android {
             }
         }
     }
+
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (secretsFile.exists()) {
-                signingConfig signingConfigs.config
+                signingConfig = signingConfigs.config
             }
         }
     }
-    // 特性@Parcelize当前属于实验特性
-    androidExtensions {
-        experimental = true
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding = true
+        buildConfig = true
+        compose = true
     }
 }
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
-    implementation 'androidx.appcompat:appcompat:1.3.1'
-    implementation 'androidx.core:core-ktx:1.0.2'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.1'
+
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
-    implementation 'com.google.android.gms:play-services-plus:16.0.0'
-    implementation 'androidx.activity:activity:1.2.4'
-    implementation 'androidx.fragment:fragment:1.3.6'
+    implementation 'com.google.android.gms:play-services-plus:17.0.0'
+    implementation 'androidx.activity:activity-ktx:1.9.3'
+    implementation 'androidx.fragment:fragment-ktx:1.8.5'
 
-    // welcome-android: https://github.com/stephentuso/welcome-android/
     implementation 'com.stephentuso:welcome:1.4.1'
-
-    // Banner
-    implementation 'com.youth.banner:banner:1.4.9' // 轮播依赖
-    implementation 'com.github.bumptech.glide:glide:3.7.0' // Glide框架
-
-    // RoundView: https://github.com/csdn-mobile/RoundView
+    implementation 'com.youth.banner:banner:1.4.9'
+    implementation 'com.github.bumptech.glide:glide:3.7.0'
     implementation 'io.github.csdn-mobile:RoundView:1.7.1'
-
-    // RecyclerView
-    implementation 'androidx.recyclerview:recyclerview:1.1.0'
-
-    // WheelView: https://github.com/venshine/WheelView
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
     implementation 'com.wx.wheelview:wheelview:1.3.3'
-
-    // citypicker: https://github.com/crazyandcoder/citypicker
-    implementation 'com.github.crazyandcoder:citypicker:6.0.2'
-
-    // HelloCharts
+    implementation project(':citypickerview')
     implementation 'com.github.lecho:hellocharts-library:1.5.8@aar'
 
-    testImplementation 'junit:junit:4.12'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.0'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.1'
-    implementation 'com.google.android.material:material:1.2.0'
+    // 服务端 API：协程 + Retrofit/OkHttp + kotlinx.serialization
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0'
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+    implementation 'com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter:1.0.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
+    implementation 'com.google.android.material:material:1.12.0'
+
+    // 新版界面：Compose + Material 3
+    implementation platform('androidx.compose:compose-bom:2026.12.00')
+    androidTestImplementation platform('androidx.compose:compose-bom:2026.12.00')
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-graphics'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.activity:activity-compose:1.13.1'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.11.1'
+    debugImplementation 'androidx.compose.ui:ui-tooling'
 }

@@ -1,0 +1,1512 @@
+openapi: 3.0.3
+info:
+  title: EyeHelp API
+  version: 0.1.0
+  description: |
+    青少年智能视力防控系统 API 契约骨架。
+    - Android 与管理端共用同一套 /api/v1 接口。
+    - 认证方式为 JWT Bearer；短信验证码由后端统一发送。
+    - 错误统一返回 ApiResponse.error，并携带 traceId。
+servers:
+  - url: http://localhost:8080
+    description: 本地开发
+tags:
+  - name: System
+  - name: Auth
+  - name: User
+  - name: Vision
+  - name: Appointment
+  - name: Message
+  - name: Content
+  - name: Feedback
+  - name: ClockIn
+  - name: HealthAssessment
+  - name: MyopiaPrediction
+  - name: Admin
+security:
+  - bearerAuth: []
+paths:
+  /api/v1/health:
+    get:
+      tags: [System]
+      summary: 健康检查
+      security: []
+      responses:
+        '200':
+          description: 服务正常
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/auth/sms/send:
+    post:
+      tags: [Auth]
+      summary: 发送短信验证码
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SmsSendRequest'
+      responses:
+        '200':
+          description: 已发送
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '429':
+          description: 发送过于频繁
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/auth/sms/verify:
+    post:
+      tags: [Auth]
+      summary: 校验短信验证码并登录
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SmsVerifyRequest'
+      responses:
+        '200':
+          description: |
+            验证成功。已注册用户直接返回 TokenResponse；
+            未注册用户返回 registrationRequired=true 和 registrationToken。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 验证码错误或已过期
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/auth/register:
+    post:
+      tags: [Auth]
+      summary: 完成注册并签发令牌
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '200':
+          description: 注册成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/auth/refresh:
+    post:
+      tags: [Auth]
+      summary: 刷新访问令牌
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+      responses:
+        '200':
+          description: 刷新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          description: Refresh Token 无效或已撤销
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/auth/logout:
+    post:
+      tags: [Auth]
+      summary: 退出登录并撤销 Refresh Token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+      responses:
+        '200':
+          description: 已退出
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/me:
+    get:
+      tags: [User]
+      summary: 获取当前用户资料
+      responses:
+        '200':
+          description: 用户资料
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    patch:
+      tags: [User]
+      summary: 更新当前用户资料
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfileUpdateRequest'
+      responses:
+        '200':
+          description: 更新后的用户资料
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/me/avatar:
+    post:
+      tags: [User]
+      summary: 上传当前用户头像
+      description: |
+        以 multipart/form-data 提交字段 `file`，仅支持 image/jpeg 与 image/png，大小不超过 2MB。
+        服务端把文件保存到本地头像目录，并将相对地址写入 users.avatar_url，返回更新后的用户资料。
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: 更新后的用户资料（含 avatarUrl）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 文件类型或大小不合法
+  /api/v1/files/avatars/{filename}:
+    get:
+      tags: [User]
+      summary: 读取头像文件
+      description: 公开接口，filename 由服务端生成，客户端直接使用 UserProfile.avatarUrl。
+      security: []
+      parameters:
+        - name: filename
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 图片二进制内容
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: 文件不存在
+  /api/v1/vision-records:
+    get:
+      tags: [Vision]
+      summary: 分页查询视力记录
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: |
+            视力记录列表。data 为 `{items, nextCursor}`：items 按 measuredAt 倒序，
+            nextCursor 为 null 表示没有更多数据；cursor 形如 `<epochMillis>:<id>`，原样回传即可。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    post:
+      tags: [Vision]
+      summary: 新增视力记录
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VisionRecordCreateRequest'
+      responses:
+        '201':
+          description: 创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/appointments:
+    get:
+      tags: [Appointment]
+      summary: 查询当前用户预约
+      parameters:
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/AppointmentStatus'
+      responses:
+        '200':
+          description: 预约列表。data 为预约数组，按 scheduledAt 倒序；status 为空时返回全部状态。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    post:
+      tags: [Appointment]
+      summary: 提交预约
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppointmentCreateRequest'
+      responses:
+        '201':
+          description: 预约已创建
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/appointments/{id}/cancel:
+    post:
+      tags: [Appointment]
+      summary: 取消预约
+      parameters:
+        - $ref: '#/components/parameters/PathId'
+      responses:
+        '200':
+          description: 已取消
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/messages:
+    get:
+      tags: [Message]
+      summary: 查询消息列表
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: |
+            消息列表。data 为 `{items, nextCursor}`：items 按 createdAt 倒序，
+            nextCursor 为 null 表示没有更多数据。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/messages/{id}/read:
+    patch:
+      tags: [Message]
+      summary: 标记消息已读
+      parameters:
+        - $ref: '#/components/parameters/PathId'
+      responses:
+        '200':
+          description: 已读状态已更新
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/content/articles:
+    get:
+      tags: [Content]
+      summary: 查询文章列表
+      security: []
+      responses:
+        '200':
+          description: 文章列表（仅已发布）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/content/articles/{id}:
+    get:
+      tags: [Content]
+      summary: 查询文章详情
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/PathId'
+      responses:
+        '200':
+          description: 文章详情，data 含 title、category、summary、content、publishedAt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 文章不存在或未发布
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/content/prescriptions:
+    get:
+      tags: [Content]
+      summary: 查询中药配伍
+      security: []
+      responses:
+        '200':
+          description: 中药配伍列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/content/vision-standards:
+    get:
+      tags: [Content]
+      summary: 查询视力标准
+      security: []
+      responses:
+        '200':
+          description: 视力标准列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/content/vision-standard-tables:
+    get:
+      tags: [Content]
+      summary: 查询视力标准表格
+      description: 返回表头与行数据，客户端按 code 取用：VISION_DEVELOPMENT、PHYSIOLOGICAL_DIOPTER、OCULAR_AXIS。
+      security: []
+      responses:
+        '200':
+          description: 视力标准表格列表，data 为 VisionStandardTable 数组
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/feedback:
+    get:
+      tags: [Feedback]
+      summary: 查询当前用户的反馈记录
+      description: 按提交时间倒序返回，包含管理员回复与处理时间。
+      responses:
+        '200':
+          description: 反馈列表，data 为 FeedbackView 数组
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    post:
+      tags: [Feedback]
+      summary: 提交反馈
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackCreateRequest'
+      responses:
+        '201':
+          description: 已提交。data 为 `{id, type, status, createdAt}`。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/clock-in/tasks:
+    get:
+      tags: [ClockIn]
+      summary: 查询当前用户打卡任务
+      responses:
+        '200':
+          description: 任务列表，按创建时间正序
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    post:
+      tags: [ClockIn]
+      summary: 新建打卡任务
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClockInTaskCreateRequest'
+      responses:
+        '201':
+          description: 创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/clock-in/tasks/{id}:
+    delete:
+      tags: [ClockIn]
+      summary: 删除打卡任务（同时删除其记录）
+      parameters:
+        - $ref: '#/components/parameters/PathId'
+      responses:
+        '200':
+          description: 已删除
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 任务不存在或不属于当前用户
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/clock-in/tasks/{id}/records:
+    post:
+      tags: [ClockIn]
+      summary: 完成任务打卡
+      parameters:
+        - $ref: '#/components/parameters/PathId'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClockInRecordCreateRequest'
+      responses:
+        '201':
+          description: 打卡成功；durationMinutes 缺省时取任务目标时长
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 任务不存在或不属于当前用户
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/clock-in/records:
+    get:
+      tags: [ClockIn]
+      summary: 查询打卡记录
+      parameters:
+        - name: from
+          in: query
+          description: 起始时间（ISO-8601），与 to 同时提供时生效
+          schema:
+            type: string
+            format: date-time
+        - name: to
+          in: query
+          description: 结束时间（ISO-8601）
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: 记录列表，按完成时间倒序
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/health-assessment:
+    post:
+      tags: [HealthAssessment]
+      summary: 提交健康自评
+      description: 服务端根据答案计算得分（回答“是”的数量 × 5）与等级（优/良/中/差）。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HealthAssessmentCreateRequest'
+      responses:
+        '201':
+          description: 已保存，data 含 score、level、createdAt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/health-assessment/latest:
+    get:
+      tags: [HealthAssessment]
+      summary: 查询最近一次自评结果
+      responses:
+        '200':
+          description: data 为 `{assessed, score, level, createdAt}`；未测评时 assessed=false
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/myopia-predictions:
+    post:
+      tags: [MyopiaPrediction]
+      summary: 提交近视预测
+      description: |
+        服务端根据初始年龄、初始度数、干预手段与用眼习惯推算年度进展并保存。
+        - 基准年增长：低于 100 度 25、100-299 度 50、300 度及以上 75
+        - 用眼习惯系数：优 0.8、良 1.0、中 1.2、差 1.4
+        - 干预手段系数：视功能训练 0.85、角膜塑形镜训练 0.7、眼轴防控训练 0.75、综合防控训练 0.6
+        - 年度进展四舍五入到 5 度；预测曲线覆盖 6-18 岁
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MyopiaPredictionRequest'
+      responses:
+        '201':
+          description: 已保存，data 为 MyopiaPredictionView
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 年龄或度数越界
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/myopia-predictions/latest:
+    get:
+      tags: [MyopiaPrediction]
+      summary: 查询最近一次近视预测
+      responses:
+        '200':
+          description: data 为 `{predicted, prediction}`；未预测时 predicted=false
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/admin/auth/login:
+    post:
+      tags: [Admin]
+      summary: 管理端账号登录
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminLoginRequest'
+      responses:
+        '200':
+          description: 登录成功；Refresh Token 通过 httpOnly Cookie 返回
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          description: 账号或密码错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/admin/auth/refresh:
+    post:
+      tags: [Admin]
+      summary: 刷新管理端访问令牌
+      security: []
+      responses:
+        '200':
+          description: 刷新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/admin/auth/logout:
+    post:
+      tags: [Admin]
+      summary: 退出管理端并清除 Refresh Cookie
+      security: []
+      responses:
+        '200':
+          description: 已退出
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/admin/users:
+    get:
+      tags: [Admin]
+      summary: 管理端分页查询用户
+      parameters:
+        - name: keyword
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: size
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: 用户分页
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 无权限
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/admin/appointments:
+    get:
+      tags: [Admin]
+      summary: 管理端分页查询预约
+      parameters:
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/AppointmentStatus'
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: size
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: 预约分页，data 为 AdminAppointmentPage
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 无权限
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/admin/appointments/{id}/status:
+    patch:
+      tags: [Admin]
+      summary: 管理端更新预约状态
+      parameters:
+        - $ref: '#/components/parameters/PathId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppointmentStatusUpdateRequest'
+      responses:
+        '200':
+          description: 状态已更新，data 为 AdminAppointmentRow
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 非法状态流转
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 预约不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/admin/dashboard:
+    get:
+      tags: [Admin]
+      summary: 管理端仪表盘统计
+      responses:
+        '200':
+          description: data 为 AdminDashboardSummary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminDashboardSummary'
+  /api/v1/admin/feedback:
+    get:
+      tags: [Admin]
+      summary: 管理端分页查询用户反馈
+      parameters:
+        - name: status
+          in: query
+          description: OPEN / REPLIED，缺省为全部
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: size
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: 反馈分页，data 为 AdminFeedbackPage
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+  /api/v1/admin/feedback/{id}/reply:
+    post:
+      tags: [Admin]
+      summary: 回复用户反馈
+      description: 回复后状态置为 REPLIED，并记录处理人与时间。
+      parameters:
+        - $ref: '#/components/parameters/PathId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminFeedbackReplyRequest'
+      responses:
+        '200':
+          description: 回复成功，data 为 AdminFeedbackRow
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '404':
+          description: 反馈不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    PathId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+    Cursor:
+      name: cursor
+      in: query
+      schema:
+        type: string
+    Limit:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    AdminLoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+          format: password
+    AdminTokenResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        expiresIn:
+          type: integer
+          description: Access Token 有效期（秒）
+        admin:
+          $ref: '#/components/schemas/AdminProfile'
+    AdminProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        username:
+          type: string
+        displayName:
+          type: string
+        role:
+          type: string
+          enum: [ADMIN, MANAGER]
+    AdminUserRow:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        phone:
+          type: string
+        name:
+          type: string
+          nullable: true
+        age:
+          type: integer
+          nullable: true
+        sex:
+          type: string
+          nullable: true
+        status:
+          type: string
+        unitIds:
+          type: array
+          items:
+            type: integer
+            format: int64
+        createdAt:
+          type: string
+          format: date-time
+    AdminAppointmentRow:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        userId:
+          type: integer
+          format: int64
+        userName:
+          type: string
+          nullable: true
+        userPhone:
+          type: string
+          nullable: true
+        location:
+          type: string
+        hospital:
+          type: string
+        physician:
+          type: string
+        type:
+          type: string
+        contactNumber:
+          type: string
+        familyMember:
+          type: string
+        note:
+          type: string
+          nullable: true
+        scheduledAt:
+          type: string
+          format: date-time
+        status:
+          $ref: '#/components/schemas/AppointmentStatus'
+        createdAt:
+          type: string
+          format: date-time
+    AdminUserPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminUserRow'
+        page:
+          type: integer
+        size:
+          type: integer
+        total:
+          type: integer
+          format: int64
+    AdminAppointmentPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminAppointmentRow'
+        page:
+          type: integer
+        size:
+          type: integer
+        total:
+          type: integer
+          format: int64
+    ApiResponse:
+      type: object
+      required: [success]
+      properties:
+        success:
+          type: boolean
+        data:
+          description: 业务数据；具体结构见各接口说明与领域 Schema
+        error:
+          $ref: '#/components/schemas/ApiError'
+        traceId:
+          type: string
+          nullable: true
+    ApiError:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        details:
+          type: array
+          items:
+            type: string
+    SmsSendRequest:
+      type: object
+      required: [phone, purpose]
+      properties:
+        phone:
+          type: string
+          pattern: '^1[3-9]\d{9}$'
+        purpose:
+          type: string
+          enum: [LOGIN, REGISTER, RESET]
+    SmsSendResult:
+      type: object
+      properties:
+        expiresInSeconds:
+          type: integer
+        debugCode:
+          type: string
+          description: 仅开发环境返回，生产环境必须为空
+    SmsVerifyRequest:
+      type: object
+      required: [phone, code, purpose]
+      properties:
+        phone:
+          type: string
+        code:
+          type: string
+          minLength: 4
+          maxLength: 8
+        purpose:
+          type: string
+          enum: [LOGIN, REGISTER, RESET]
+    SmsVerifyResult:
+      type: object
+      properties:
+        registrationRequired:
+          type: boolean
+        registrationToken:
+          type: string
+          nullable: true
+        token:
+          $ref: '#/components/schemas/TokenResponse'
+    RegisterRequest:
+      type: object
+      required: [registrationToken, name, age, sex]
+      properties:
+        registrationToken:
+          type: string
+        name:
+          type: string
+          maxLength: 20
+        age:
+          type: integer
+          minimum: 1
+          maximum: 120
+        sex:
+          type: string
+          enum: [MALE, FEMALE, UNKNOWN]
+    RefreshRequest:
+      type: object
+      required: [refreshToken]
+      properties:
+        refreshToken:
+          type: string
+    TokenResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+        expiresIn:
+          type: integer
+          description: Access Token 有效期（秒）
+        user:
+          $ref: '#/components/schemas/UserProfile'
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        phone:
+          type: string
+        name:
+          type: string
+          nullable: true
+        age:
+          type: integer
+          nullable: true
+        sex:
+          type: string
+          nullable: true
+        avatarUrl:
+          type: string
+          nullable: true
+          description: 头像相对地址，形如 /api/v1/files/avatars/{filename}
+        unitIds:
+          type: array
+          items:
+            type: integer
+            format: int64
+        roles:
+          type: array
+          items:
+            type: string
+            enum: [USER, MANAGER, ADMIN]
+    UserProfileUpdateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 20
+        age:
+          type: integer
+          minimum: 1
+          maximum: 120
+        sex:
+          type: string
+          enum: [MALE, FEMALE, UNKNOWN]
+    VisionRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        measuredAt:
+          type: string
+          format: date-time
+        visualAcuityLeft:
+          type: number
+          format: double
+        visualAcuityRight:
+          type: number
+          format: double
+        correctedVisionLeft:
+          type: number
+          format: double
+          nullable: true
+        correctedVisionRight:
+          type: number
+          format: double
+          nullable: true
+        axialLengthLeft:
+          type: number
+          format: double
+          nullable: true
+        axialLengthRight:
+          type: number
+          format: double
+          nullable: true
+        intraocularPressureLeft:
+          type: number
+          format: double
+          nullable: true
+        intraocularPressureRight:
+          type: number
+          format: double
+          nullable: true
+        source:
+          type: string
+          enum: [MANUAL, DEVICE, CLINIC]
+        note:
+          type: string
+          nullable: true
+    VisionRecordCreateRequest:
+      type: object
+      required: [measuredAt, visualAcuityLeft, visualAcuityRight, source]
+      properties:
+        measuredAt:
+          type: string
+          format: date-time
+        visualAcuityLeft:
+          type: number
+          format: double
+        visualAcuityRight:
+          type: number
+          format: double
+        correctedVisionLeft:
+          type: number
+          format: double
+        correctedVisionRight:
+          type: number
+          format: double
+        axialLengthLeft:
+          type: number
+          format: double
+        axialLengthRight:
+          type: number
+          format: double
+        intraocularPressureLeft:
+          type: number
+          format: double
+        intraocularPressureRight:
+          type: number
+          format: double
+        source:
+          type: string
+          enum: [MANUAL, DEVICE, CLINIC]
+        note:
+          type: string
+    AppointmentStatus:
+      type: string
+      enum: [PENDING, CONFIRMED, COMPLETED, CANCELLED]
+    Appointment:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        location:
+          type: string
+        hospital:
+          type: string
+        physician:
+          type: string
+        type:
+          type: string
+        contactNumber:
+          type: string
+        familyMember:
+          type: string
+        note:
+          type: string
+          nullable: true
+        scheduledAt:
+          type: string
+          format: date-time
+        status:
+          $ref: '#/components/schemas/AppointmentStatus'
+        createdAt:
+          type: string
+          format: date-time
+    AppointmentCreateRequest:
+      type: object
+      required: [location, hospital, physician, type, contactNumber, familyMember, scheduledAt]
+      properties:
+        location:
+          type: string
+        hospital:
+          type: string
+        physician:
+          type: string
+        type:
+          type: string
+        contactNumber:
+          type: string
+        familyMember:
+          type: string
+        note:
+          type: string
+        scheduledAt:
+          type: string
+          format: date-time
+    AppointmentStatusUpdateRequest:
+      type: object
+      required: [status]
+      properties:
+        status:
+          $ref: '#/components/schemas/AppointmentStatus'
+        cancelReason:
+          type: string
+          maxLength: 200
+          description: 取消预约时填写，其他状态忽略
+    AdminFeedbackReplyRequest:
+      type: object
+      required: [reply]
+      properties:
+        reply:
+          type: string
+          minLength: 1
+          maxLength: 1000
+    AdminDashboardRecent:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        userName:
+          type: string
+          nullable: true
+        hospital:
+          type: string
+        scheduledAt:
+          type: string
+          format: date-time
+        status:
+          $ref: '#/components/schemas/AppointmentStatus'
+    AdminDashboardSummary:
+      type: object
+      properties:
+        userCount:
+          type: integer
+          format: int64
+        pendingAppointments:
+          type: integer
+          format: int64
+        todayVisionRecords:
+          type: integer
+          format: int64
+        openFeedback:
+          type: integer
+          format: int64
+        recentAppointments:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminDashboardRecent'
+    Message:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        type:
+          type: string
+        title:
+          type: string
+        content:
+          type: string
+        read:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+    ArticleSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        title:
+          type: string
+        summary:
+          type: string
+        coverUrl:
+          type: string
+          nullable: true
+        publishedAt:
+          type: string
+          format: date-time
+    Prescription:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        function:
+          type: string
+        component:
+          type: string
+        usage:
+          type: string
+        dosage:
+          type: string
+          nullable: true
+        fitPeople:
+          type: string
+          nullable: true
+        note:
+          type: string
+          nullable: true
+    VisionStandard:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        type:
+          type: string
+        title:
+          type: string
+        content:
+          type: string
+    VisionStandardTable:
+      type: object
+      properties:
+        code:
+          type: string
+        title:
+          type: string
+        headers:
+          type: array
+          items:
+            type: string
+        rows:
+          type: array
+          items:
+            type: array
+            items:
+              type: string
+    FeedbackCreateRequest:
+      type: object
+      required: [type, content]
+      properties:
+        type:
+          type: string
+          enum: [SUGGESTION, COMPLAINT]
+        content:
+          type: string
+          minLength: 5
+          maxLength: 1000
+    ClockInTaskCreateRequest:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+          maxLength: 120
+        description:
+          type: string
+          maxLength: 500
+        targetMinutes:
+          type: integer
+          minimum: 1
+          maximum: 600
+          default: 10
+        reminderTime:
+          type: string
+          description: 提醒时间，格式 HH:mm
+          example: '08:30'
+    ClockInRecordCreateRequest:
+      type: object
+      properties:
+        durationMinutes:
+          type: integer
+          minimum: 1
+          maximum: 600
+          description: 缺省时使用任务目标时长
+        note:
+          type: string
+          maxLength: 200
+    HealthAnswer:
+      type: object
+      required: [questionIndex, yes]
+      properties:
+        questionIndex:
+          type: integer
+          minimum: 0
+        yes:
+          type: boolean
+    HealthAssessmentCreateRequest:
+      type: object
+      required: [answers]
+      properties:
+        answers:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/HealthAnswer'
+    MyopiaPredictionRequest:
+      type: object
+      required: [initialAge, initialDegree, intervention, habitLevel]
+      properties:
+        initialAge:
+          type: integer
+          minimum: 6
+          maximum: 16
+          description: 初始近视年龄（周岁）
+        initialDegree:
+          type: integer
+          minimum: 0
+          maximum: 1000
+          description: 初始近视度数（区间取中值）
+        intervention:
+          type: string
+          enum: [VISION_TRAINING, ORTHOKERATOLOGY, AXIAL_CONTROL, COMPREHENSIVE]
+        habitLevel:
+          type: string
+          enum: [EXCELLENT, GOOD, FAIR, POOR]
+    MyopiaPredictionView:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        initialAge:
+          type: integer
+        initialDegree:
+          type: integer
+        intervention:
+          type: string
+        habitLevel:
+          type: string
+        annualProgression:
+          type: integer
+          description: 干预后年度进展（度）
+        predictedDegreeNextYear:
+          type: integer
+        predictedDegreeAt18:
+          type: integer
+        riskLevel:
+          type: string
+          enum: [低, 中, 高]
+          description: 依据 18 岁预测度数划分，低于 300 为低、300-599 为中、600 及以上为高
+        ages:
+          type: array
+          items:
+            type: integer
+          description: 预测曲线年龄轴，固定为 6-18
+        baselineSeries:
+          type: array
+          items:
+            type: integer
+          description: 未干预基准度数曲线
+        predictedSeries:
+          type: array
+          items:
+            type: integer
+          description: 干预后预测度数曲线
+        createdAt:
+          type: string
+          format: date-time

@@ -20,7 +20,7 @@ import com.qjh.eyehelp.bean.Article
  */
 class ArticleAdapter(
     private val activity: BaseActivity,
-    private val articleList: List<Article>
+    private var articleList: List<Article> = emptyList()
 ) :
     RecyclerView.Adapter<ArticleAdapter.ViewHolder>() {
 
@@ -30,17 +30,22 @@ class ArticleAdapter(
         val mTvAbstract: TextView = view.findViewById(R.id.tv_articleAbstract)
     }
 
-    private var mArticleId = 1 // 默认打开的文章为第1篇
-    /**
-     * 设置要打开的文章
-     */
-    fun setArticleId(articleId: Int) {
-        mArticleId = articleId
+    fun submit(list: List<Article>) {
+        articleList = list
+        notifyDataSetChanged()
     }
 
-    fun startArticleDetailsActivity() {
+    /**
+     * 打开指定位置的文章详情（轮播图与列表共用）。
+     */
+    fun openArticle(position: Int) {
+        val article = articleList.getOrNull(position) ?: return
+        if (article.remoteId <= 0L) {
+            return
+        }
         val intent = Intent(activity, ArticleDetailsActivity::class.java)
-        intent.putExtra("articleId", mArticleId)
+        intent.putExtra("articleId", article.remoteId)
+        intent.putExtra("articleTitle", article.title)
         activity.startActivity(intent)
     }
 
@@ -49,17 +54,7 @@ class ArticleAdapter(
             .inflate(R.layout.item_article, parent, false)
         val viewHolder = ViewHolder(view)
         viewHolder.itemView.setOnClickListener {
-            val position = viewHolder.adapterPosition
-            val parentActivityName = activity.getSimpleName()
-            if (position == 0) {
-                // 打开第一篇文章详情
-                if (parentActivityName == "BaseHomeActivity") {
-                    setArticleId(4)
-                } else if (parentActivityName == "ArticleActivity") {
-                    setArticleId(1)
-                }
-                startArticleDetailsActivity()
-            }
+            openArticle(viewHolder.bindingAdapterPosition)
         }
         return viewHolder
     }

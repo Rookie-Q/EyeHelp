@@ -4,16 +4,19 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
-import kotlinx.android.synthetic.main.activity_eye_health_development_records.*
+import com.qjh.eyehelp.databinding.ActivityEyeHealthDevelopmentRecordsBinding
 
 class EyeHealthDevelopmentRecordsActivity : BaseActivity() {
 
+    private lateinit var binding: ActivityEyeHealthDevelopmentRecordsBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_eye_health_development_records)
+        binding = ActivityEyeHealthDevelopmentRecordsBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
         // 设置Title为“眼健康发育档案”
-        titleView.setTitle(getString(R.string.txt_eyeHealthDevelopmentRecords))
+        binding.titleView.setTitle(getString(R.string.txt_eyeHealthDevelopmentRecords))
     }
 }

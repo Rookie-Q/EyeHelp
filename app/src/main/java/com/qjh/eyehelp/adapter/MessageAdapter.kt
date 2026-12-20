@@ -11,7 +11,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
 import com.qjh.eyehelp.bean.Message
-import com.qjh.eyehelp.db.MySQLiteOpenHelper
 import com.qjh.eyehelp.view.BadgeHelper
 
 /**
@@ -22,7 +21,8 @@ import com.qjh.eyehelp.view.BadgeHelper
  */
 class MessageAdapter(
     private val activity: BaseActivity,
-    private val messageList: List<Message>
+    private val messageList: List<Message>,
+    private val onMarkRead: (Message) -> Unit = {}
 ) :
     RecyclerView.Adapter<MessageAdapter.ViewHolder>() {
 
@@ -40,20 +40,14 @@ class MessageAdapter(
             .inflate(R.layout.item_message, parent, false)
         val viewHolder = ViewHolder(view)
         viewHolder.itemView.setOnClickListener {
-            val position = viewHolder.adapterPosition
+            val position = viewHolder.bindingAdapterPosition
             showMessage(position) // 显示消息内容
 
             val msg = messageList[position]
             if (msg.state == activity.getString(R.string.msgState_unread)) {
                 msg.state = activity.getString(R.string.msgState_read)
                 viewHolder.mBadgeHelper.setBadgeEnable(false)
-                val dbHelper = MySQLiteOpenHelper(
-                    activity,
-                    activity.getString(R.string.app_database_name),
-                    activity.resources.getInteger(R.integer.app_database_version)
-                )
-                val db = dbHelper.writableDatabase
-                dbHelper.updateMessageState(db, msg.id, true) // 更新数据库中消息的已读状态
+                onMarkRead(msg) // 交由调用方同步服务端已读状态
             }
         }
         return viewHolder

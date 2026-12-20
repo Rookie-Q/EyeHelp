@@ -123,4 +123,23 @@ class TableView(context: Context, attrs: AttributeSet) : FrameLayout(context, at
             mTable.addView(addRows(rowValues[i], i))
         }
     }
+
+    /**
+     * 添加通用数据行，每行单元格数量与表头一致
+     */
+    fun addRows(rows: List<List<String>>) {
+        rows.forEachIndexed { i, values ->
+            val tableRow = TableRow(context)
+            values.forEach { tableRow.addView(newTableCell(it)) }
+            if (i % 2 == 0) {
+                tableRow.setBackgroundColor(
+                    ContextCompat.getColor(
+                        context,
+                        R.color.colorVeryLightGray
+                    )
+                )
+            }
+            mTable.addView(tableRow)
+        }
+    }
 }

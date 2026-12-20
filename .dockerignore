@@ -1,0 +1,10 @@
+.git
+.idea
+.gradle
+**/build
+**/node_modules
+**/dist
+**/.env
+local.properties
+secrets.properties
+*.log

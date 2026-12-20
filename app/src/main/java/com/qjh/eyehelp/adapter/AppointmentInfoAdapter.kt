@@ -15,8 +15,8 @@ import com.lljjcoder.style.cityjd.JDCityConfig
 import com.lljjcoder.style.cityjd.JDCityPicker
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
-import com.qjh.eyehelp.application.MyApplication
 import com.qjh.eyehelp.bean.AppointmentInfo
+import com.qjh.eyehelp.data.remote.SessionStore
 import com.qjh.eyehelp.utils.DateTimeUtils
 import com.qjh.eyehelp.utils.ToastUtils
 import com.wx.wheelview.widget.WheelViewDialog
@@ -93,7 +93,7 @@ class AppointmentInfoAdapter(
             .inflate(R.layout.item_appointment_info, parent, false)
         val viewHolder = ViewHolder(view)
         viewHolder.itemView.setOnClickListener {
-            val position = viewHolder.adapterPosition
+            val position = viewHolder.bindingAdapterPosition
             var valuesIdx: String = ""
 
             val data = ArrayList<String>() // 将某项中可选择的值存入data中
@@ -175,10 +175,9 @@ class AppointmentInfoAdapter(
                     }
                 }
                 4 -> {
-                    // 联系电话
+                    // 联系电话，默认填入当前登录手机号
                     data.clear()
-                    val myApplication = activity.applicationContext as MyApplication
-                    data.add(myApplication.getLoginUser().phoneNumber)
+                    SessionStore(activity).userPhone()?.let { data.add(it) }
                     wheelViewDialog.setTitle(title)
                     wheelViewDialog.setItems(data)
                     wheelViewDialog.show()

@@ -37,7 +37,7 @@ class PersonalAdapter(
         val viewHolder = ViewHolder(view)
 
         viewHolder.itemView.setOnClickListener {
-            when (viewHolder.adapterPosition) {
+            when (viewHolder.bindingAdapterPosition) {
                 0 -> { // 个人信息
                     val intent = Intent(activity, EditUserInfoActivity::class.java)
                     activity.startActivity(intent)

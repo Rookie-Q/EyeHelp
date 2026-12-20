@@ -8,17 +8,23 @@ import android.widget.TextView
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.lifecycle.lifecycleScope
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
 import com.qjh.eyehelp.adapter.AppointmentInfoAdapter
 import com.qjh.eyehelp.application.MyApplication
-import com.qjh.eyehelp.bean.Appointment
 import com.qjh.eyehelp.bean.AppointmentInfo
-import com.qjh.eyehelp.db.MySQLiteOpenHelper
+import com.qjh.eyehelp.data.remote.ApiException
+import com.qjh.eyehelp.data.remote.AppointmentCreateBody
+import com.qjh.eyehelp.data.remote.AppointmentRepository
 import com.qjh.eyehelp.utils.DateTimeUtils
 import com.qjh.eyehelp.utils.ToastUtils
 import com.qjh.eyehelp.view.CardTitleView
 import com.qjh.eyehelp.view.TitleBackView
+import kotlinx.coroutines.launch
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import kotlin.collections.ArrayList
 
 
@@ -31,6 +37,7 @@ class AppointmentActivity : BaseActivity() {
     private lateinit var mEdtTxtRemark: EditText
     private lateinit var mBtnSubmit: Button
     private val appointmentInfoList = ArrayList<AppointmentInfo>()
+    private val appointmentRepository = AppointmentRepository()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -74,46 +81,72 @@ class AppointmentActivity : BaseActivity() {
         mBtnSubmit = findViewById(R.id.btn_appointment_submit)
         mBtnSubmit.setOnClickListener {
             // 提交预约
-            val state = adapter.isAllItemsSelected()
-            if (state) {
-                mEdtTxtRemark = findViewById(R.id.edtTxt_remark)
-                val note = mEdtTxtRemark.text.trim().toString()
-                val appointmentValues = adapter.getAppointmentValues()
-                val appointment = Appointment(
-                    appointmentValues["location"]!!,
-                    appointmentValues["hospital"]!!,
-                    appointmentValues["physician"]!!,
-                    appointmentValues["type"]!!,
-                    appointmentValues["contactNumber"]!!,
-                    appointmentValues["familyMember"]!!,
-                    note,
-                    appointmentValues["time"]!!,
-                    appointmentValues["state"]!!,
-                    appointmentValues["submitTime"]!!
-                )
+            if (!adapter.isAllItemsSelected()) {
+                return@setOnClickListener
+            }
+            mEdtTxtRemark = findViewById(R.id.edtTxt_remark)
+            val note = mEdtTxtRemark.text.trim().toString()
+            val appointmentValues = adapter.getAppointmentValues()
+            val scheduledAt = toIsoInstant(appointmentValues["time"])
+            if (scheduledAt == null) {
+                ToastUtils.showShortCenter(this, getString(R.string.txt_feedbackSubmit_failed))
+                return@setOnClickListener
+            }
 
-                val dbHelper = MySQLiteOpenHelper(
-                    this,
-                    getString(R.string.app_database_name),
-                    resources.getInteger(R.integer.app_database_version)
-                )
-                val db = dbHelper.writableDatabase
-                if (dbHelper.insertAppointment(db, appointment)) {
-                    val myApplication = applicationContext as MyApplication
-                    myApplication.setNewAppointment(this, true) // 用于刷新AppointmentFragment
-                    AlertDialog.Builder(this).apply {
-                        setTitle(getString(R.string.txt_feedbackSubmit_result))
-                        setMessage(getString(R.string.txt_submitSuccessfully))
-                        setCancelable(false)
-                        setPositiveButton(getString(R.string.txt_ok)) { _, _ ->
-                            finish()
-                        }
-                        show()
+            val body = AppointmentCreateBody(
+                location = appointmentValues["location"]!!,
+                hospital = appointmentValues["hospital"]!!,
+                physician = appointmentValues["physician"]!!,
+                type = appointmentValues["type"]!!,
+                contactNumber = appointmentValues["contactNumber"]!!,
+                familyMember = appointmentValues["familyMember"]!!,
+                scheduledAt = scheduledAt,
+                note = note.ifEmpty { null },
+            )
+            submitAppointment(body)
+        }
+    }
+
+    private fun submitAppointment(body: AppointmentCreateBody) {
+        mBtnSubmit.isEnabled = false
+        lifecycleScope.launch {
+            try {
+                appointmentRepository.create(body)
+                mBtnSubmit.isEnabled = true
+                val myApplication = applicationContext as MyApplication
+                myApplication.setNewAppointment(this@AppointmentActivity, true) // 用于刷新AppointmentFragment
+                AlertDialog.Builder(this@AppointmentActivity).apply {
+                    setTitle(getString(R.string.txt_feedbackSubmit_result))
+                    setMessage(getString(R.string.txt_submitSuccessfully))
+                    setCancelable(false)
+                    setPositiveButton(getString(R.string.txt_ok)) { _, _ ->
+                        finish()
                     }
-                } else
-                    ToastUtils.showShortCenter(this, getString(R.string.txt_feedbackSubmit_failed))
+                    show()
+                }
+            } catch (e: ApiException) {
+                mBtnSubmit.isEnabled = true
+                ToastUtils.showShortCenter(
+                    this@AppointmentActivity,
+                    e.message ?: getString(R.string.txt_feedbackSubmit_failed)
+                )
             }
         }
+    }
+
+    /**
+     * 将界面的 "yyyy-MM-dd HH:mm:ss" 本地时间转换为服务端需要的 ISO 时间。
+     */
+    private fun toIsoInstant(localTime: String?): String? {
+        if (localTime.isNullOrEmpty()) {
+            return null
+        }
+        return runCatching {
+            LocalDateTime.parse(localTime, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
+                .atZone(ZoneId.systemDefault())
+                .toInstant()
+                .toString()
+        }.getOrNull()
     }
 
     private fun initAppointmentInfo() {

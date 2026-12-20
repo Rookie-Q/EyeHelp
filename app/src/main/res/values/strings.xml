@@ -2,16 +2,12 @@
 <resources>
     <string name="app_name" translatable="false">EyeHelp</string>
     <string name="app_name_translatable">EyeHelp</string>
-    <string name="app_database_name" translatable="false">EyeHelp.db</string>
     <string name="app_datafile_name" translatable="false">data</string>
 
     <!-- ***AlertDialog -->
-    <string name="title_permissionFailed">Permission application failed.</string>
-    <string name="msg_allowPermission">For better service, please allow the permissions required by the application.</string>
     <string name="msg_register">Your account is unregistered, would you like to register?</string>
     <string name="txt_ok">OK</string>
     <string name="txt_cancel">Cancel</string>
-    <string name="msg_login">Your account is registered, go to login?</string>
 
     <!-- MyWelcomeActivity.kt -->
     <string name="title_basicPage_eyehelpManagement">Eyehelp management</string>
@@ -40,11 +36,20 @@
     <string name="cd_phoneNumber">Image: Phone number</string>
     <string name="cd_captcha">Image: Captcha</string>
     <string name="txt_register">Register</string>
-    <string name="txt_passwordLogin">Password login</string>
     <string name="txt_phoneNumber">Phone number</string>
     <string name="txt_captcha">Captcha</string>
     <string name="txt_send">Send</string>
     <string name="txt_login">Login</string>
+
+    <!-- Compose 登录页 -->
+    <string name="login_welcome_title">Welcome back</string>
+    <string name="login_welcome_subtitle">Sign in to keep protecting your eyesight</string>
+    <string name="login_form_title">Phone sign-in</string>
+    <string name="login_form_subtitle">An unregistered number will be guided to registration</string>
+    <string name="login_phone_placeholder">11-digit phone number</string>
+    <string name="login_code_placeholder">6-digit code</string>
+    <string name="login_no_account">No account yet?</string>
+    <string name="login_countdown_seconds">Resend in %1$ds</string>
 
     <!-- CaptchaLoginActivity.kt -->
     <string name="enterTips_captcha_empty">Please enter the captcha</string>
@@ -54,73 +59,50 @@
     <string name="enterTips_phoneNumber_11">Please enter an 11 digit phoneNumber</string>
     <string name="enterTips_phoneNumber_incorrect">Please enter the correct phoneNumber</string>
 
-    <!-- activity_login_password.xml -->
-    <string name="txt_captchaLogin">Captcha login</string>
-    <string name="txt_password">Password</string>
-    <string name="cd_password">Image: Password</string>
-    <string name="txt_forgotPassword">Forgot password</string>
-
-    <!-- PasswordLoginActivity.kt -->
-    <string name="enterTips_password_empty">Please enter the password</string>
-    <string name="enterTips_password_6">Password minimum 6 letters</string>
-    <string name="errorMsg_pwdNotFoundInDB">Password not found in DB.</string>
-    <string name="enterTips_password_incorrect">Password error, please try again</string>
-
     <!-- CaptchaSenderUtils.kt -->
     <string name="tips_loginSuccessfully">Login successfully</string>
     <string name="txt_sent">Successfully sent</string>
-    <string name="txt_captchaNotSent">Please obtain the captcha first</string>
     <string name="txt_captchaError">Captcha error, please try again</string>
     <string name="txt_captchaSendFailed">Failed to send the captcha. Please try again later</string>
-    <string name="txt_registerSuccessfully">Successfully registered, returning to login interface</string>
+    <string name="msg_debugCode">Dev captcha: %1$s</string>
+    <string name="enterTips_name_empty">Please enter the name</string>
+    <string name="enterTips_age_invalid">Please enter an age between 1 and 120</string>
+    <string name="txt_registerSuccessfully_login">Registered successfully, welcome!</string>
+    <string name="txt_cancelAppointment">Cancel appointment</string>
+    <string name="msg_cancelAppointment">Confirm to cancel this appointment?</string>
+    <string name="txt_cancelSuccessfully">Appointment cancelled</string>
+    <string name="txt_visionRecordsEmpty">No vision records</string>
+    <string name="txt_visionRecordSaved">Vision data saved</string>
+    <string name="enterTips_visualAcuity_empty">Please enter left and right visual acuity</string>
+    <string name="txt_recordAcuity">Acuity: %1$s</string>
+    <string name="txt_recordCorrected">Corrected: %1$s</string>
+    <string name="txt_recordAxial">Axial length: %1$s</string>
+    <string name="txt_recordIop">IOP: %1$s</string>
+    <string name="txt_standardsReference">Standards reference</string>
+    <string name="txt_clockInTask_targetMinutes">Target duration: %1$d minutes</string>
+    <string name="txt_acuityTrend">Visual acuity</string>
+    <string name="txt_axialTrend">Axial length</string>
+    <string name="txt_dataMonitoringEmpty">No vision data to analyze yet</string>
+    <string name="txt_chartLeftEye">● Left eye</string>
+    <string name="txt_chartRightEye">● Right eye</string>
+    <string name="msg_assessmentLevel">; level: %1$s</string>
     <string name="txt_registerFailed">Register failed</string>
-    <string name="txt_userNotFound">No such user, please register first</string>
-    <string name="txt_samePassword">The old and new passwords cannot be the same</string>
-    <string name="txt_passwordChangedSuccessfully">Password changed successfully, returning to login interface</string>
 
     <!-- activity_register.xml -->
     <string name="txt_gotoLogin">Goto login</string>
     <string name="txt_confirmPassword">Confirm password</string>
     <string name="cd_confirmPassword">Image: Confirm password</string>
 
-    <!-- GetbackPasswordActivity.kt -->
-    <string name="enterTips_confirmPassword_empty">Please enter your password again</string>
-    <string name="enterTips_passwordInconsistency">The passwords are inconsistent</string>
-    <string name="txt_getbackPassword">Getback password</string>
-    <string name="enterTips_newPassword_empty">Please enter the new password</string>
-
-    <!-- activity_getback_password.xml -->
-    <string name="txt_newPassword">New password</string>
-    <string name="cd_newPassword">Image: New password</string>
-    <string name="txt_confirmNewPassword">Confirm new password</string>
-    <string name="cd_confirmNewPassword">Image: Confirm new password</string>
-    <string name="txt_submit">Submit</string>
-
     <!-- CountDownTimerUtils.kt -->
     <string name="txt_second">S</string>
     <string name="txt_resend">Resend</string>
 
-    <!-- MySQLiteOpenHelper.kt -->
+    <!-- 通用按钮 -->
+    <string name="txt_submit">Submit</string>
+
+    <!-- MessageCenterActivity.kt -->
     <string name="msgState_read" translatable="false">read</string>
     <string name="msgState_unread" translatable="false">unread</string>
-    <string name="msgType_systemNotification">SystemNotification</string>
-    <string name="msgTitle_welcome">Welcome</string>
-    <string name="msgContent_welcome">
-        Welcome to Eyehelp! Thank you for registering this app.
-        We will try our best to provide you with satisfactory services.
-    </string>
-    <string name="msgSendTime_welcome" translatable="false">2022&#8211;03&#8211;21 08:28</string>
-    <string name="msgTitle_clockInReminder">ClockIn Reminder</string>
-    <string name="msgContent_kneadingAndPattingTherapy">
-        Your clockIn task [kneading and patting therapy] has not been clocked out yet.
-        Please complete it as soon as possible.
-    </string>
-    <string name="msgSendTime_kneadingAndPattingTherapy" translatable="false">2022&#8211;03&#8211;21 10:25</string>
-    <string name="msgContent_acupointTherapy">
-        Your clockIn task [acupoint therapy] has not been clocked out,
-        please complete it as soon as possible.
-    </string>
-    <string name="msgSendTime_acupointTherapy" translatable="false">2022&#8211;03&#8211;21 14:55</string>
 
     <!-- activity_base_home.xml -->
     <string name="txt_homepage">Homepage</string>
@@ -269,6 +251,9 @@
     <string name="txt_name">Name</string>
     <string name="txt_age">Age</string>
     <string name="txt_sex">Sex</string>
+    <string name="txt_male">Male</string>
+    <string name="txt_female">Female</string>
+    <string name="txt_unknown">Not set</string>
     <string name="txt_address">Address</string>
 
     <!-- item_user_info.xml -->
@@ -303,6 +288,12 @@
     <string name="txt_feedbackSubmit_result">Submit result</string>
     <string name="txt_feedbackSubmit_successfully">Submit successfully! Thank you for your feedback</string>
     <string name="txt_feedbackSubmit_failed">Submission failed. Please try again later</string>
+    <string name="txt_myFeedback">My feedback</string>
+    <string name="txt_feedbackEmpty">No feedback yet</string>
+    <string name="txt_feedbackStatusOpen">Pending</string>
+    <string name="txt_feedbackStatusReplied">Replied</string>
+    <string name="txt_feedbackReplyPrefix">Reply: %1$s</string>
+    <string name="txt_feedbackTooShort">Feedback must be at least 5 characters</string>
 
     <!-- activity_data_collection.xml -->
     <string name="txt_offlineDataCollection">Offline Data Collection</string>
@@ -392,11 +383,12 @@
     <!-- activity_myopia_prediction_result.xml-->
     <string name="cd_prediction_result_header">Image: TipsImg</string>
     <string name="txt_explanation_age">Age:</string>
+    <string name="txt_ageSuffix"> years old</string>
     <string name="txt_explanation_degree">Myopia:</string>
     <string name="txt_explanation_1">\t\tIf there is no effective myopia prevention\nand control in time.</string>
     <string name="txt_explanation_2">The degree of myopia may increase to</string>
     <string name="txt_degree">D</string>
-    <string name="txt_explanation_3">The degree of myopia at the age of 17 may be</string>
+    <string name="txt_explanation_3">The degree of myopia at the age of 18 may be</string>
     <string name="txt_explanation_note">\t\t\t\tNote: the prediction results of myopia are big data simulation results.
         If you have any questions, please consult relevant ophthalmologists.</string>
 
@@ -569,5 +561,4 @@
 
     <!-- navigationBar -->
     <string name="txt_information">information</string>
-    <string name="title_activity_image_upload">ImageUploadActivity</string>
 </resources>

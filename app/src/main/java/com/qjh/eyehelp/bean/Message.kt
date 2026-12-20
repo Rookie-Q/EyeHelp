@@ -15,8 +15,8 @@ data class Message(
     val senderId: Int,
     val receiverId: Int,
     val image: ByteArray,
-    val sendTime: String
-) {
+    val sendTime: String,
+    val remoteId: Long = 0) {    // 服务端消息 id，本地旧数据为 0
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false

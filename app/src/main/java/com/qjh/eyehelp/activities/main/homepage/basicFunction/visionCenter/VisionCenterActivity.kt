@@ -4,21 +4,22 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.RadioButton
-import android.widget.TextView
+import androidx.lifecycle.lifecycleScope
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
 import com.qjh.eyehelp.activities.main.homepage.selfHelpFunction.dataCollection.WriteVisionDataActivity
-import com.qjh.eyehelp.application.MyApplication
-import com.qjh.eyehelp.bean.HistoricalVision
-import com.qjh.eyehelp.bean.Vision
-import com.qjh.eyehelp.db.MySQLiteOpenHelper
+import com.qjh.eyehelp.data.remote.ApiException
+import com.qjh.eyehelp.data.remote.VisionRecordDto
+import com.qjh.eyehelp.data.remote.VisionRecordRepository
+import com.qjh.eyehelp.databinding.ActivityVisionCenterBinding
 import com.qjh.eyehelp.utils.ToastUtils
 import com.qjh.eyehelp.view.chart.MyLineChart
-import java.time.format.DateTimeFormatter
-import java.time.LocalDateTime
-import java.util.*
+import kotlinx.coroutines.launch
+import java.time.Instant
+import java.time.OffsetDateTime
+import java.time.YearMonth
+import java.time.ZoneId
 import kotlin.collections.ArrayList
-import kotlinx.android.synthetic.main.activity_vision_center.*
 
 /**
  * 视光中心
@@ -26,22 +27,21 @@ import kotlinx.android.synthetic.main.activity_vision_center.*
  * @date    2022-01-01
  * @update  2022-01-01
  */
-@Suppress("DEPRECATION")
 class VisionCenterActivity : BaseActivity() {
+
+    private lateinit var binding: ActivityVisionCenterBinding
+    private val visionRecordRepository = VisionRecordRepository()
+    private var records: List<VisionRecordDto> = emptyList()
+    private var currentChartPosition = 0 // 0 -> 裸眼视力，1 -> 眼轴长度
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_vision_center)
+        binding = ActivityVisionCenterBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         // region titleView
         // 设置Title为“视光中心”
-        titleView.setTitle(getString(R.string.title_visionCenter))
-        // endregion
-
-        loadBasicVisionData() // 加载用户基本数据
-
-        // region spn_vision
-
+        binding.titleView.setTitle(getString(R.string.title_visionCenter))
         // endregion
 
         // region lineChart
@@ -50,12 +50,18 @@ class VisionCenterActivity : BaseActivity() {
         // endregion
 
         // region tv_modifyVisionInfo
-        tv_modifyVisionInfo.setOnClickListener {
+        binding.tvModifyVisionInfo.setOnClickListener {
             // 修改视力信息
             val intent = Intent(this, WriteVisionDataActivity::class.java)
-            startActivityForResult(intent, 1)
+            startActivity(intent)
         }
         // endregion
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // 返回本页时重新拉取，保证刚提交的视力记录立即生效
+        loadVisionRecords()
     }
 
     // region radioButton
@@ -76,156 +82,93 @@ class VisionCenterActivity : BaseActivity() {
     }
     // endregion
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        when (requestCode) {
-            1 -> {
-                val leftVisionDataList = data?.getStringArrayListExtra("leftVisionDataList")
-                val rightVisionDataList = data?.getStringArrayListExtra("rightVisionDataList")
-                leftVisionDataList?.apply {
-                    val tvLeftList = listOf(
-                        R.id.tv_visualAcuity_left,
-                        R.id.tv_correctedVision_left,
-                        R.id.tv_axialLength_left,
-                        R.id.tv_intraocularPressure_left
-                    )
-
-                    val tvRightList = listOf(
-                        R.id.tv_visualAcuity_right,
-                        R.id.tv_correctedVision_right,
-                        R.id.tv_axialLength_right,
-                        R.id.tv_intraocularPressure_right
-                    )
-
-                    // 更新数据库
-                    val myApplication = application as MyApplication
-                    val userId = myApplication.getLoginUser().id
-                    val dbHelper = MySQLiteOpenHelper(
-                        this@VisionCenterActivity,
-                        getString(R.string.app_database_name),
-                        1
-                    )
-                    val db = dbHelper.writableDatabase
-
-                    val currentTime = LocalDateTime.now()
-                    val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
-                    val createTime: String = currentTime.format(formatter)
-
-                    val vision = Vision(
-                        -1,
-                        userId,
-                        leftVisionDataList[0].toFloat(),
-                        rightVisionDataList!![0].toFloat(),
-                        leftVisionDataList[1].toFloat(),
-                        rightVisionDataList[1].toFloat(),
-                        leftVisionDataList[2].toFloat(),
-                        rightVisionDataList[2].toFloat(),
-                        leftVisionDataList[3].toFloat(),
-                        rightVisionDataList[3].toFloat(),
-                        createTime
-                    )
-                    if (dbHelper.updateVision(db, vision)) {
-                        for (i in leftVisionDataList.indices) {
-                            val tvLeft = findViewById<TextView>(tvLeftList[i])
-                            val tvRight = findViewById<TextView>(tvRightList[i])
-
-                            tvLeft.text = leftVisionDataList[i]
-                            tvRight.text = rightVisionDataList[i]
-                        }
-                        ToastUtils.showLongBottom(this@VisionCenterActivity, "修改成功!")
-                    } else {
-                        ToastUtils.showLongBottom(this@VisionCenterActivity, "修改失败")
-                    }
-                }
+    /**
+     * 最近一条视力记录对应“基本视力信息”
+     */
+    private fun loadVisionRecords() {
+        lifecycleScope.launch {
+            try {
+                records = visionRecordRepository.listAll()
+                renderLatestRecord(records.firstOrNull())
+                showLineChart(currentChartPosition)
+            } catch (e: ApiException) {
+                ToastUtils.showShortCenter(
+                    this@VisionCenterActivity,
+                    e.message ?: getString(R.string.txt_basicVisionInfo)
+                )
             }
         }
     }
 
-    private fun showLineChart(position: Int) {
-        val axisXLabel = getString(R.string.txt_axisXLabel_month)
-        val axisXValues = ArrayList<String>()
-        val nowMonth = Calendar.getInstance().get(Calendar.MONTH) + 1
-        for (i in nowMonth..12) {
-            axisXValues.add(i.toString())
-        }
-        for (i in 1 until nowMonth) {
-            axisXValues.add(i.toString())
-        }
-
-        val myApplication = application as MyApplication
-        val userId = myApplication.getLoginUser().id
-        val dbHelper = MySQLiteOpenHelper(this, getString(R.string.app_database_name), 1)
-        val db = dbHelper.writableDatabase
-        val historicalVisionList = dbHelper.getHistoricalVisionList(db, userId)
-        // 注意：historicalVisionList 可能为空，后续需加判断
-
-        if (position == 0) {
-            // 裸眼视力
-            val axisYLabel = getString(R.string.txt_visualAcuity)
-            val axisYValuesLeft = getHistoricalVision(historicalVisionList, 0)
-            val axisYValuesRight = getHistoricalVision(historicalVisionList, 1)
-
-            MyLineChart().init(
-                lineChart,
-                axisXLabel,
-                axisXValues,
-                axisYLabel,
-                axisYValuesLeft,
-                axisYValuesRight
-            )
-        } else if (position == 1) {
-            // 眼轴长度
-            val axisYLabel = getString(R.string.txt_axialLength)
-            val axisYValuesLeft = getHistoricalVision(historicalVisionList, 2)
-            val axisYValuesRight = getHistoricalVision(historicalVisionList, 3)
-
-            MyLineChart().init(
-                lineChart,
-                axisXLabel,
-                axisXValues,
-                axisYLabel,
-                axisYValuesLeft,
-                axisYValuesRight
-            )
-        }
+    private fun renderLatestRecord(record: VisionRecordDto?) {
+        binding.tvVisualAcuityLeft.text = formatValue(record?.visualAcuityLeft)
+        binding.tvVisualAcuityRight.text = formatValue(record?.visualAcuityRight)
+        binding.tvCorrectedVisionLeft.text = formatValue(record?.correctedVisionLeft)
+        binding.tvCorrectedVisionRight.text = formatValue(record?.correctedVisionRight)
+        binding.tvAxialLengthLeft.text = formatValue(record?.axialLengthLeft)
+        binding.tvAxialLengthRight.text = formatValue(record?.axialLengthRight)
+        binding.tvIntraocularPressureLeft.text = formatValue(record?.intraocularPressureLeft)
+        binding.tvIntraocularPressureRight.text = formatValue(record?.intraocularPressureRight)
     }
 
-    private fun loadBasicVisionData() {
-        val myApplication = application as MyApplication
-        val userId = myApplication.getLoginUser().id
-        val dbHelper = MySQLiteOpenHelper(this, getString(R.string.app_database_name), 1)
-        val db = dbHelper.writableDatabase
-        val vision = dbHelper.getVision(db, userId)
-        tv_visualAcuity_left.text = vision.visualAcuityLeft.toString()
-        tv_visualAcuity_right.text = vision.visualAcuityRight.toString()
-        tv_correctedVision_left.text = vision.correctedVisionLeft.toString()
-        tv_correctedVision_right.text = vision.correctedVisionRight.toString()
-        tv_axialLength_left.text = vision.axialLengthLeft.toString()
-        tv_axialLength_right.text = vision.axialLengthRight.toString()
-        tv_intraocularPressure_left.text = vision.intraocularPressureLeft.toString()
-        tv_intraocularPressure_right.text = vision.intraocularPressureRight.toString()
-    }
+    private fun formatValue(value: Double?): String =
+        value?.toString() ?: getString(R.string.txt_empty)
 
     /**
-     * @param position 0 -> 裸眼视力(左), 1 -> 裸眼视力(右), 2 -> 眼轴长度(左), 3 -> 眼轴长度(右)
+     * 以服务端视力记录按自然月聚合，取每月最新一条绘制近 12 个月趋势。
      */
-    private fun getHistoricalVision(
-        historicalVisionList: ArrayList<HistoricalVision>,
-        position: Int
-    ): ArrayList<Float> {
-        val historicalVision = ArrayList<Float>()
-        historicalVision.add(historicalVisionList[position].jan)
-        historicalVision.add(historicalVisionList[position].feb)
-        historicalVision.add(historicalVisionList[position].mar)
-        historicalVision.add(historicalVisionList[position].apr)
-        historicalVision.add(historicalVisionList[position].may)
-        historicalVision.add(historicalVisionList[position].jun)
-        historicalVision.add(historicalVisionList[position].jul)
-        historicalVision.add(historicalVisionList[position].aug)
-        historicalVision.add(historicalVisionList[position].sep)
-        historicalVision.add(historicalVisionList[position].oct)
-        historicalVision.add(historicalVisionList[position].nov)
-        historicalVision.add(historicalVisionList[position].dec)
-        return historicalVision
+    private fun showLineChart(position: Int) {
+        currentChartPosition = position
+        if (records.isEmpty()) {
+            return
+        }
+
+        val now = YearMonth.now()
+        val months = (11 downTo 0).map { now.minusMonths(it.toLong()) }
+        val axisXValues = ArrayList(months.map { it.monthValue.toString() })
+        val latestByMonth = LinkedHashMap<YearMonth, VisionRecordDto>()
+        records.forEach { record ->
+            val month = monthOf(record.measuredAt) ?: return@forEach
+            if (!latestByMonth.containsKey(month)) {
+                latestByMonth[month] = record
+            }
+        }
+
+        val axisYLabel: String
+        val axisYValuesLeft = ArrayList<Float>()
+        val axisYValuesRight = ArrayList<Float>()
+        if (position == 0) {
+            // 裸眼视力
+            axisYLabel = getString(R.string.txt_visualAcuity)
+            months.forEach { month ->
+                val record = latestByMonth[month]
+                axisYValuesLeft.add(record?.visualAcuityLeft?.toFloat() ?: 0f)
+                axisYValuesRight.add(record?.visualAcuityRight?.toFloat() ?: 0f)
+            }
+        } else {
+            // 眼轴长度
+            axisYLabel = getString(R.string.txt_axialLength)
+            months.forEach { month ->
+                val record = latestByMonth[month]
+                axisYValuesLeft.add(record?.axialLengthLeft?.toFloat() ?: 0f)
+                axisYValuesRight.add(record?.axialLengthRight?.toFloat() ?: 0f)
+            }
+        }
+
+        MyLineChart().init(
+            binding.lineChart,
+            getString(R.string.txt_axisXLabel_month),
+            axisXValues,
+            axisYLabel,
+            axisYValuesLeft,
+            axisYValuesRight
+        )
+    }
+
+    private fun monthOf(measuredAt: String): YearMonth? {
+        val instant = runCatching { Instant.parse(measuredAt) }
+            .getOrElse { runCatching { OffsetDateTime.parse(measuredAt).toInstant() }.getOrNull() }
+            ?: return null
+        return YearMonth.from(instant.atZone(ZoneId.systemDefault()))
     }
 }

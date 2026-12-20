@@ -4,7 +4,6 @@ import android.content.Intent
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
 import com.qjh.eyehelp.activities.main.BaseHomeActivity
-import com.qjh.eyehelp.application.MyApplication
 import com.qjh.eyehelp.utils.ToastUtils
 
 /**
@@ -35,14 +34,11 @@ object LoginUtils {
     }
 
     /**
-     * 打开主页，调用前请保证已有用户登录，即myApplication.mLoginUser!=null
+     * 打开主页，调用前请保证本地会话已建立
      */
     fun startHomepageActivity(activity: BaseActivity) {
-        val myApplication = activity.applicationContext as MyApplication
-        if (myApplication.getLoginUser().phoneNumber.isNotEmpty()) {
-            val intent = Intent(activity, BaseHomeActivity::class.java)
-            activity.startActivity(intent)
-        } else throw Exception(activity.getString(R.string.errorMsg_openHomepageError))
+        val intent = Intent(activity, BaseHomeActivity::class.java)
+        activity.startActivity(intent)
     }
     // endregion
 }

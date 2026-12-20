@@ -1,22 +1,17 @@
 package com.qjh.eyehelp.activities
 
-import android.Manifest
 import android.app.Activity
-import android.app.AlertDialog
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.View
 import android.widget.ProgressBar
 import android.widget.TextView
-import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.login.CaptchaLoginActivity
 import com.qjh.eyehelp.application.MyApplication
-import com.qjh.eyehelp.db.MySQLiteOpenHelper
+import com.qjh.eyehelp.data.remote.SessionStore
 import com.qjh.eyehelp.utils.login.LoginUtils
 import com.stephentuso.welcome.WelcomeHelper
 
@@ -34,7 +29,6 @@ class LauncherActivity : BaseActivity() {
 
     private lateinit var welcomeScreen: WelcomeHelper
     private lateinit var myApplication: MyApplication
-    private var permissionDialog: AlertDialog? = null
     // endregion
 
     // region Functions
@@ -45,61 +39,8 @@ class LauncherActivity : BaseActivity() {
         mTvAppLogo = findViewById(R.id.tv_appLogo)
         mProbarLauncher = findViewById(R.id.proBar_launcher)
 
-        // 创建数据库：EyeHelp.db
-        val dbHelper = MySQLiteOpenHelper(
-            this,
-            getString(R.string.app_database_name),
-            resources.getInteger(R.integer.app_database_version)
-        )
-        dbHelper.writableDatabase
-
-        // startActivity(Intent(this, ImageUploadActivity::class.java))
-
-        // ***申请权限：内存卡存储权限
-        if (ContextCompat.checkSelfPermission(
-                this,
-                Manifest.permission.READ_EXTERNAL_STORAGE
-            ) != PackageManager.PERMISSION_GRANTED
-        ) {
-            ActivityCompat.requestPermissions(
-                this,
-                arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE), 1
-            )
-        } else {
-            showWelcomeActivity()
-        }
-    }
-
-    // ***权限处理结果
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<out String>,
-        grantResults: IntArray
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        when (requestCode) {
-            1 -> {
-                if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    showWelcomeActivity()
-                } else {
-                    permissionDialog = AlertDialog.Builder(this@LauncherActivity).apply {
-                        setTitle(getString(R.string.title_permissionFailed))
-                        setMessage(getString(R.string.msg_allowPermission))
-                        setCancelable(false)
-                        setPositiveButton(getString(R.string.txt_ok)) { _, _ ->
-                            this@LauncherActivity.finishAllActivities() // 不允许权限，则退出应用
-                        }
-                    }
-                        .create()
-                    permissionDialog?.show()
-                }
-            }
-        }
-    }
-
-    override fun onPause() {
-        super.onPause()
-        permissionDialog?.dismiss()
+        // 头像等文件均由系统选择器与网络层处理，启动不再申请存储权限
+        showWelcomeActivity()
     }
 
     /**
@@ -151,10 +92,10 @@ class LauncherActivity : BaseActivity() {
     }
 
     /**
-     * 非首次安装，验证登录状态，打开相应界面
+     * 非首次安装，按本地会话判断登录状态，打开相应界面
      */
     private fun startNextActivity() {
-        val isLogin = myApplication.getLoginState(this)
+        val isLogin = SessionStore(this).hasSession()
         if (isLogin) {
             // 已登录，打开主页
             LoginUtils.startHomepageActivity(this)

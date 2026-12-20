@@ -4,17 +4,20 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
-import kotlinx.android.synthetic.main.activity_refractive_intervention_records.*
+import com.qjh.eyehelp.databinding.ActivityRefractiveInterventionRecordsBinding
 
 class RefractiveInterventionRecordsActivity : BaseActivity() {
 
+    private lateinit var binding: ActivityRefractiveInterventionRecordsBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_refractive_intervention_records)
+        binding = ActivityRefractiveInterventionRecordsBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
 
         // 设置Title为“眼屈光干预档案”
-        titleView.setTitle(getString(R.string.txt_refractiveInterventionRecords))
+        binding.titleView.setTitle(getString(R.string.txt_refractiveInterventionRecords))
     }
 }
