@@ -216,6 +216,9 @@ $env:PGPASSWORD='eyehelp'
 
 阶段 22 已完成：lint 告警全量清零（0 error / 0 warning，报告为 No issues found）。依赖升级并清理：core-ktx 1.19.0、activity-ktx 1.13.1、coroutines 1.11.0、kotlinx-serialization 1.13.0、Retrofit 3.0.0（kotlinx-serialization 转换器切换为官方 `retrofit2:converter-kotlinx-serialization`，包名 `retrofit2.converter.kotlinx.serialization`）、OkHttp 5.5.1（`Response.body` 恒非空，头像加载去掉多余安全调用）；删除无引用依赖 RoundView、recyclerview、viewpager2、wheelview、constraintlayout、fragment-ktx（citypickerview 保留——城市数据来自其 assets）。SharedPreferences 改用 KTX `edit {}`。资源修复：22 张位图统一移入 `drawable-nodpi`（各处均以显式尺寸 + contentScale 渲染，密度桶不影响显示）、`drawable-v24`/`mipmap-anydpi-v26` 目录合并（minSdk 26 无需版本限定）、删除自适应图标冗余密度位图并补 `<monochrome>`、`txt_clockInTask_targetMinutes` 改 plurals（Compose 侧用 `pluralStringResource`）、区间连字符统一为 en dash、manifest 补 `dataExtractionRules` + `fullBackupContent`（均全量排除备份）、`tools:replace` 移除无冲突的 allowBackup。调试明文 HTTP 改用 `src/debug/lint.xml` 抑制 `InsecureBaseConfiguration`（`tools:ignore` 在 network_security_config 中不合法——network security config 解析器不认 tools 命名空间，曾导致启动即崩；同时确认根元素必须写作 `<network-security-config>` 连字符格式）。真机验证：启动→主页（轮播与文章图 nodpi 渲染正常）→文章详情（Retrofit 3 请求链路正常）→打卡页自评拦截弹窗，全程无崩溃。
 
+阶段 23 已完成：交互精简与页面瘦身。登录改为两步（`LoginScreen` 手机号页 + `CodeVerifyScreen` 验证码页同一 Activity 内切换，返回键在验证码页退回手机号页）：手机号页含 +86 区号胶囊（点击弹居中选择器，暂只有大陆一项）、隐私协议勾选与「下一步」；未勾选协议点「下一步」由 `AgreementPromptSheet` 从底部弹出提示，点「同意并继续」即勾选并继续；协议名可点开 `AgreementDialog` 查看条款（`string-array` 存放，中英各一份）。验证码页为 6 个独立格子承载一个透明输入框，支持整串粘贴、输满 6 位自动提交、60 秒重发倒计时。校验结果分流：已注册直接进主页，未注册带 `registrationToken` 进资料补全页（原注册页改造成 `ProfileSetupScreen`，只填姓名/年龄/性别，不再重复输手机号与验证码）；`RegisterViewModel` 精简为只做姓名年龄校验与注册提交。新增通用选择器 `ui/components/PickerDialog.kt`（`NumberPickerDialog` 数字档位、`OptionPickerDialog` 文本选项，均为居中弹窗、选中项高亮并自动滚到可视区中间），年龄在资料补全页与个人信息页都由键盘输入改为弹窗选择。页面瘦身：视光档案由 3 个 112dp 通栏色块改为「说明卡 + 三行紧凑入口」（图标 + 标题 + 一句话说明 + 箭头），眼屈光干预与眼健康发育档案页的大图收进白卡片（`heightIn(max = 320.dp)` + `ContentScale.Fit`）并补图注，不再用 570dp 定高图撑满屏幕。同步清理 10 条失效字符串与 2 个 integer 资源，`lintDebug` 保持 No issues found。真机验证（A83BCP3525407363）：清数据 → 引导页 → 登录页（区号、协议两行不折词）→ 输号点「下一步」弹出协议底部提示 →「同意并继续」进验证码页（debug 码自动回填、倒计时 56s）→ 老号登录进主页 / 新号进资料补全页 → 年龄居中弹窗选择 → 视光档案页三行入口渲染正常，全程无崩溃。
+
+
 ### 设计规范（UI 重做基线）
 
 新页面统一使用 `ui/theme` 下的设计 Token，不再手写色值与字号：
@@ -226,6 +229,7 @@ $env:PGPASSWORD='eyehelp'
 - 圆角：`Shape.kt`（8 / 10 / 12 / 20 / 28dp）
 - 间距与尺寸：`Spacing.kt`（4dp 网格；按钮 52dp、输入框 56dp、图标 16/20/24dp）
 - 通用控件：`ui/components/Controls.kt`（EyeHelpTopBar / EyeHelpBackTopBar / EyeHelpPrimaryButton / EyeHelpTextField / EyeHelpCard / LoadingOverlay）
+- 选择器：`ui/components/PickerDialog.kt`（NumberPickerDialog / OptionPickerDialog，居中弹窗、选中项高亮）
 - 图表：`ui/components/LineChart.kt`（EyeLineChart，双折线、虚线网格、刻度与数据点标注）
 
 可视化规范见 [docs/design-system.html](docs/design-system.html)。

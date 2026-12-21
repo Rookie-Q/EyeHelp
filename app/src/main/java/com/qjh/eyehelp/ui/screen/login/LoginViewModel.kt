@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.data.remote.ApiClient
 import com.qjh.eyehelp.data.remote.ApiException
+import com.qjh.eyehelp.data.remote.AppRepositories
 import com.qjh.eyehelp.data.remote.AuthRepository
 import com.qjh.eyehelp.data.remote.SmsPurpose
 import kotlinx.coroutines.Job
@@ -17,25 +18,40 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /**
- * 验证码登录页状态：输入合法性、发送倒计时与登录结果都在这里收敛，
- * 界面只负责渲染与转发用户操作。
+ * 登录流程状态：手机号步骤与验证码步骤共用一个 ViewModel，
+ * 协议校验、发送倒计时、验证码校验与“未注册转资料补全”都在这里收敛。
  */
 class LoginViewModel(
-    private val authRepository: AuthRepository = AuthRepository(),
+    private val authRepository: AuthRepository = AppRepositories.auth,
     private val countdownSeconds: Int = DEFAULT_COUNTDOWN_SECONDS,
 ) : ViewModel() {
 
+    /** 两步登录：先填手机号，再填验证码 */
+    enum class Step {
+        PHONE,
+        CODE,
+    }
+
+    /** 验证码通过但账号不存在时，带出注册令牌交给资料补全页 */
+    data class RegistrationPrompt(
+        val phone: String,
+        val registrationToken: String,
+    )
+
     data class UiState(
+        val step: Step = Step.PHONE,
         val phone: String = "",
         val code: String = "",
+        val agreed: Boolean = false,
         val loading: Boolean = false,
         val countdown: Int = 0,
+        val showAgreementSheet: Boolean = false,
+        val agreementKind: AgreementKind? = null,
         @StringRes val errorRes: Int? = null,
         val errorMessage: String? = null,
         val message: LoginMessage? = null,
         val navigateHome: Boolean = false,
-        val showRegisterPrompt: Boolean = false,
-        val registrationToken: String? = null,
+        val registration: RegistrationPrompt? = null,
     )
 
     private val _state = MutableStateFlow(UiState())
@@ -48,57 +64,67 @@ class LoginViewModel(
         _state.update { it.copy(phone = digits, errorRes = null, errorMessage = null) }
     }
 
+    /**
+     * 验证码输入：只保留数字，满 6 位立即提交校验，省掉一次点击。
+     */
     fun onCodeChange(input: String) {
         val digits = input.filter { it.isDigit() }.take(CODE_LENGTH)
         _state.update { it.copy(code = digits, errorRes = null, errorMessage = null) }
+        if (digits.length == CODE_LENGTH) {
+            verifyCode()
+        }
     }
 
-    fun sendCode() {
+    fun onAgreedChange(agreed: Boolean) {
+        _state.update { it.copy(agreed = agreed) }
+    }
+
+    /** 点“下一步”：未同意协议时先弹底部提示，同意后才发送验证码 */
+    fun continueWithPhone() {
         val current = _state.value
-        if (current.loading || current.countdown > 0 || !validatePhone(current.phone)) {
+        if (!current.agreed) {
+            _state.update { it.copy(showAgreementSheet = true) }
             return
         }
-        viewModelScope.launch {
-            _state.update { it.copy(loading = true, errorRes = null, errorMessage = null) }
-            try {
-                val result = authRepository.sendSms(current.phone, SmsPurpose.LOGIN)
-                val debugCode = result.debugCode
-                _state.update {
-                    it.copy(
-                        loading = false,
-                        code = debugCode ?: it.code,
-                        message = debugCode?.let { code -> LoginMessage.DebugCode(code) }
-                            ?: LoginMessage.CodeSent,
-                    )
-                }
-                startCountdown()
-            } catch (e: ApiException) {
-                // 服务端给了具体消息就展示它，否则回退到本地资源，界面按当前语言渲染
-                _state.update {
-                    it.copy(
-                        loading = false,
-                        errorMessage = e.message,
-                        errorRes = if (e.message.isNullOrBlank()) {
-                            e.messageRes.takeIf { it != 0 } ?: R.string.msg_requestFailed
-                        } else {
-                            null
-                        },
-                    )
-                }
-            }
+        if (!validatePhone(current.phone)) {
+            return
         }
+        sendCode()
     }
 
-    fun login() {
+    /** 底部弹窗点“同意并继续”：勾上协议后直接走发送流程 */
+    fun agreeFromSheet() {
+        _state.update { it.copy(agreed = true, showAgreementSheet = false) }
+        continueWithPhone()
+    }
+
+    fun dismissAgreementSheet() {
+        _state.update { it.copy(showAgreementSheet = false) }
+    }
+
+    fun openAgreement(kind: AgreementKind) {
+        _state.update { it.copy(agreementKind = kind) }
+    }
+
+    fun closeAgreement() {
+        _state.update { it.copy(agreementKind = null) }
+    }
+
+    /** 验证码页的重新发送，沿用同一条发送链路 */
+    fun resendCode() {
+        if (_state.value.countdown > 0 || _state.value.loading) {
+            return
+        }
+        sendCode()
+    }
+
+    fun verifyCode() {
         val current = _state.value
         if (current.loading) {
             return
         }
-        if (current.code.isEmpty()) {
+        if (current.code.length != CODE_LENGTH) {
             _state.update { it.copy(errorRes = R.string.enterTips_captcha_empty) }
-            return
-        }
-        if (!validatePhone(current.phone)) {
             return
         }
         viewModelScope.launch {
@@ -106,13 +132,19 @@ class LoginViewModel(
             try {
                 val result = authRepository.verifySms(current.phone, current.code, SmsPurpose.LOGIN)
                 val token = result.token
+                val registrationToken = result.registrationToken
                 if (result.registrationRequired || token == null) {
-                    _state.update {
-                        it.copy(
-                            loading = false,
-                            showRegisterPrompt = true,
-                            registrationToken = result.registrationToken,
-                        )
+                    if (registrationToken.isNullOrEmpty()) {
+                        _state.update {
+                            it.copy(loading = false, errorRes = R.string.msg_requestFailed)
+                        }
+                    } else {
+                        _state.update {
+                            it.copy(
+                                loading = false,
+                                registration = RegistrationPrompt(current.phone, registrationToken),
+                            )
+                        }
                     }
                 } else {
                     ApiClient.saveSession(token)
@@ -125,7 +157,6 @@ class LoginViewModel(
                     }
                 }
             } catch (e: ApiException) {
-                // 服务端给了具体消息就展示它，否则回退到本地资源，界面按当前语言渲染
                 _state.update {
                     it.copy(
                         loading = false,
@@ -141,16 +172,60 @@ class LoginViewModel(
         }
     }
 
+    /** 从验证码页返回手机号页，清掉上一次的验证码与错误 */
+    fun backToPhone() {
+        _state.update {
+            it.copy(step = Step.PHONE, code = "", errorRes = null, errorMessage = null)
+        }
+    }
+
     fun onMessageShown() {
         _state.update { it.copy(message = null) }
     }
 
-    fun dismissRegisterPrompt() {
-        _state.update { it.copy(showRegisterPrompt = false) }
+    /** 主页跳转由 Activity 消费一次，避免重组重复启动 */
+    fun consumeNavigateHome() {
+        _state.update { it.copy(navigateHome = false) }
     }
 
-    fun clearCode() {
-        _state.update { it.copy(code = "") }
+    fun consumeRegistrationPrompt() {
+        _state.update { it.copy(registration = null) }
+    }
+
+    private fun sendCode() {
+        val current = _state.value
+        if (current.loading || current.countdown > 0) {
+            return
+        }
+        viewModelScope.launch {
+            _state.update { it.copy(loading = true, errorRes = null, errorMessage = null) }
+            try {
+                val result = authRepository.sendSms(current.phone, SmsPurpose.LOGIN)
+                val debugCode = result.debugCode
+                _state.update {
+                    it.copy(
+                        loading = false,
+                        step = Step.CODE,
+                        code = debugCode ?: "",
+                        message = debugCode?.let { code -> LoginMessage.DebugCode(code) }
+                            ?: LoginMessage.CodeSent,
+                    )
+                }
+                startCountdown()
+            } catch (e: ApiException) {
+                _state.update {
+                    it.copy(
+                        loading = false,
+                        errorMessage = e.message,
+                        errorRes = if (e.message.isNullOrBlank()) {
+                            e.messageRes.takeIf { it != 0 } ?: R.string.msg_requestFailed
+                        } else {
+                            null
+                        },
+                    )
+                }
+            }
+        }
     }
 
     private fun validatePhone(phone: String): Boolean {
@@ -180,8 +255,8 @@ class LoginViewModel(
         const val CODE_LENGTH = 6
         const val DEFAULT_COUNTDOWN_SECONDS = 60
 
-        // 与旧版 SyntaxCheckUtils 保持一致：1 开头、第二位为 3/5/8 的大陆手机号
-        val PHONE_REGEX = "[1][358]\\d{9}".toRegex()
+        // 与服务端 SmsSendRequest 的校验规则保持一致：1 开头、第二位 3-9
+        val PHONE_REGEX = "^1[3-9]\\d{9}$".toRegex()
     }
 }
 

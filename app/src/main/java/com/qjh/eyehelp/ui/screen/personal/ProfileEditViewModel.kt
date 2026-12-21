@@ -51,10 +51,9 @@ class ProfileEditViewModel(
         update(name = name)
     }
 
-    fun updateAge(ageText: String) {
-        val age = ageText.trim().toIntOrNull()
+    fun updateAge(age: Int) {
         // 年龄范围与服务端校验保持一致
-        if (age == null || age !in MIN_AGE..MAX_AGE) {
+        if (age !in MIN_AGE..MAX_AGE) {
             setErrorRes(R.string.txt_changeFailed)
             return
         }

@@ -12,15 +12,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -33,12 +30,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.ui.components.EyeHelpBackTopBar
+import com.qjh.eyehelp.ui.components.NumberPickerDialog
+import com.qjh.eyehelp.ui.components.OptionPickerDialog
 import com.qjh.eyehelp.ui.theme.EyeHelpShapes
 import com.qjh.eyehelp.ui.theme.EyeHelpSpacing
 import com.qjh.eyehelp.ui.theme.Neutral100
@@ -49,25 +47,30 @@ import com.qjh.eyehelp.ui.theme.Neutral900
 import com.qjh.eyehelp.ui.theme.Teal500
 import com.qjh.eyehelp.ui.theme.White
 
-/** 个人信息里可修改的字段 */
-private const val FIELD_NAME = "name"
-private const val FIELD_AGE = "age"
-private const val FIELD_SEX = "sex"
+/** 性别取值与服务端枚举一致 */
+private const val SEX_MALE = "MALE"
+private const val SEX_FEMALE = "FEMALE"
+
+/** 年龄可选范围，与服务端校验保持一致 */
+private const val MIN_AGE = 1
+private const val MAX_AGE = 120
 
 /**
- * 个人信息：姓名、年龄、性别可点开弹窗修改，手机号为登录账号仅展示。
- * 资料读取与保存由 ProfileEditViewModel 负责，界面只维护正在编辑的字段与草稿。
+ * 个人信息：姓名弹输入框，年龄与性别弹居中选择器，手机号为登录账号仅展示。
+ * 资料读取与保存由 ProfileEditViewModel 负责。
  */
 @Composable
 fun ProfileEditScreen(
     state: ProfileEditViewModel.UiState,
     onBack: () -> Unit,
     onUpdateName: (String) -> Unit,
-    onUpdateAge: (String) -> Unit,
+    onUpdateAge: (Int) -> Unit,
     onUpdateSex: (String) -> Unit,
 ) {
-    var editingField by rememberSaveable { mutableStateOf("") }
+    var editingName by rememberSaveable { mutableStateOf(false) }
     var draft by rememberSaveable { mutableStateOf("") }
+    var showAgePicker by rememberSaveable { mutableStateOf(false) }
+    var showSexPicker by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -92,26 +95,20 @@ fun ProfileEditScreen(
                     value = state.name,
                     onClick = {
                         draft = state.name
-                        editingField = FIELD_NAME
+                        editingName = true
                     },
                 )
                 RowDivider()
                 FieldRow(
                     labelRes = R.string.txt_age,
                     value = state.age?.toString().orEmpty(),
-                    onClick = {
-                        draft = state.age?.toString().orEmpty()
-                        editingField = FIELD_AGE
-                    },
+                    onClick = { showAgePicker = true },
                 )
                 RowDivider()
                 FieldRow(
                     labelRes = R.string.txt_sex,
                     value = sexLabel(state.sex),
-                    onClick = {
-                        draft = state.sex.orEmpty()
-                        editingField = FIELD_SEX
-                    },
+                    onClick = { showSexPicker = true },
                 )
                 RowDivider()
                 // 手机号是登录账号，只展示不可修改
@@ -124,37 +121,44 @@ fun ProfileEditScreen(
         }
     }
 
-    if (editingField == FIELD_NAME || editingField == FIELD_AGE) {
-        val isAge = editingField == FIELD_AGE
-        InputDialog(
-            title = stringResource(R.string.txt_change) + stringResource(
-                if (isAge) R.string.txt_age else R.string.txt_name,
-            ),
+    if (editingName) {
+        NameDialog(
             value = draft,
-            numeric = isAge,
             onValueChange = { draft = it },
-            onDismiss = { editingField = "" },
+            onDismiss = { editingName = false },
             onConfirm = {
                 val value = draft
-                editingField = ""
-                if (isAge) {
-                    onUpdateAge(value)
-                } else {
-                    onUpdateName(value)
-                }
+                editingName = false
+                onUpdateName(value)
             },
         )
     }
 
-    if (editingField == FIELD_SEX) {
-        SexDialog(
-            selected = draft,
-            onSelect = { draft = it },
-            onDismiss = { editingField = "" },
+    if (showAgePicker) {
+        NumberPickerDialog(
+            title = stringResource(R.string.picker_age_title),
+            values = MIN_AGE..MAX_AGE,
+            selected = state.age,
+            onDismiss = { showAgePicker = false },
             onConfirm = {
-                val value = draft
-                editingField = ""
-                onUpdateSex(value)
+                showAgePicker = false
+                onUpdateAge(it)
+            },
+        )
+    }
+
+    if (showSexPicker) {
+        OptionPickerDialog(
+            title = stringResource(R.string.txt_sex),
+            options = listOf(
+                SEX_MALE to stringResource(R.string.txt_male),
+                SEX_FEMALE to stringResource(R.string.txt_female),
+            ),
+            selectedKey = state.sex,
+            onDismiss = { showSexPicker = false },
+            onConfirm = {
+                showSexPicker = false
+                onUpdateSex(it)
             },
         )
     }
@@ -177,7 +181,7 @@ private fun FieldRow(@StringRes labelRes: Int, value: String, onClick: (() -> Un
         )
         Spacer(modifier = Modifier.weight(1f))
         Text(
-            text = value,
+            text = value.ifEmpty { stringResource(R.string.txt_unknown) },
             style = MaterialTheme.typography.bodyMedium,
             color = Neutral500,
         )
@@ -201,19 +205,17 @@ private fun RowDivider() {
     )
 }
 
-/** 姓名与年龄共用的单行输入弹窗，年龄弹出数字键盘 */
+/** 姓名修改弹窗：唯一还需要键盘输入的字段 */
 @Composable
-private fun InputDialog(
-    title: String,
+private fun NameDialog(
     value: String,
-    numeric: Boolean,
     onValueChange: (String) -> Unit,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(text = title) },
+        title = { Text(text = stringResource(R.string.txt_change) + stringResource(R.string.txt_name)) },
         text = {
             OutlinedTextField(
                 value = value,
@@ -222,7 +224,7 @@ private fun InputDialog(
                 singleLine = true,
                 shape = EyeHelpShapes.medium,
                 keyboardOptions = KeyboardOptions(
-                    keyboardType = if (numeric) KeyboardType.Number else KeyboardType.Text,
+                    keyboardType = KeyboardType.Text,
                     imeAction = ImeAction.Done,
                 ),
                 colors = OutlinedTextFieldDefaults.colors(
@@ -249,77 +251,10 @@ private fun InputDialog(
     )
 }
 
-/** 性别选择弹窗：男 / 女 二选一，确认后交给 ViewModel 保存 */
-@Composable
-private fun SexDialog(
-    selected: String,
-    onSelect: (String) -> Unit,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit,
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(text = stringResource(R.string.txt_change) + stringResource(R.string.txt_sex)) },
-        text = {
-            Column {
-                SexOption(
-                    label = stringResource(R.string.txt_male),
-                    selected = selected == ProfileEditViewModel.SEX_MALE,
-                    onClick = { onSelect(ProfileEditViewModel.SEX_MALE) },
-                )
-                SexOption(
-                    label = stringResource(R.string.txt_female),
-                    selected = selected == ProfileEditViewModel.SEX_FEMALE,
-                    onClick = { onSelect(ProfileEditViewModel.SEX_FEMALE) },
-                )
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = onConfirm,
-                enabled = selected == ProfileEditViewModel.SEX_MALE ||
-                    selected == ProfileEditViewModel.SEX_FEMALE,
-            ) {
-                Text(text = stringResource(R.string.txt_ok))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(text = stringResource(R.string.txt_cancel))
-            }
-        },
-        shape = EyeHelpShapes.large,
-        containerColor = White,
-    )
-}
-
-@Composable
-private fun SexOption(label: String, selected: Boolean, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(vertical = EyeHelpSpacing.md),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        RadioButton(
-            selected = selected,
-            onClick = null,
-            colors = RadioButtonDefaults.colors(selectedColor = Teal500),
-        )
-        Spacer(modifier = Modifier.width(EyeHelpSpacing.sm))
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyLarge,
-            color = Neutral900,
-        )
-    }
-}
-
 /** 性别取值映射为界面文案，未设置时显示“未设置” */
 @Composable
 private fun sexLabel(sex: String?): String = when (sex) {
-    ProfileEditViewModel.SEX_MALE -> stringResource(R.string.txt_male)
-    ProfileEditViewModel.SEX_FEMALE -> stringResource(R.string.txt_female)
+    SEX_MALE -> stringResource(R.string.txt_male)
+    SEX_FEMALE -> stringResource(R.string.txt_female)
     else -> stringResource(R.string.txt_unknown)
 }

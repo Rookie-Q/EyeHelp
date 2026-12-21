@@ -5,7 +5,6 @@
     <string name="app_datafile_name" translatable="false">data</string>
 
     <!-- ***AlertDialog -->
-    <string name="msg_register">Your account is unregistered, would you like to register?</string>
     <string name="txt_ok">OK</string>
     <string name="txt_cancel">Cancel</string>
 
@@ -29,21 +28,60 @@
     <!-- activity_login_captcha.xml -->
     <!-- cd_* = contentDescription_* -->
     <string name="cd_headerImg">Image: EyeHelp logo</string>
-    <string name="txt_register">Register</string>
     <string name="txt_phoneNumber">Phone number</string>
-    <string name="txt_captcha">Captcha</string>
-    <string name="txt_send">Send</string>
     <string name="txt_login">Login</string>
 
     <!-- Compose 登录页 -->
     <string name="login_welcome_title">Welcome back</string>
     <string name="login_welcome_subtitle">Sign in to keep protecting your eyesight</string>
-    <string name="login_form_title">Phone sign-in</string>
-    <string name="login_form_subtitle">An unregistered number will be guided to registration</string>
+    <string name="login_form_title">Mobile number login</string>
+    <string name="login_form_subtitle">We will text a 6-digit code to confirm it\'s you</string>
     <string name="login_phone_placeholder">11-digit phone number</string>
-    <string name="login_code_placeholder">6-digit code</string>
-    <string name="login_no_account">No account yet?</string>
     <string name="login_countdown_seconds">Resend in %1$ds</string>
+    <string name="login_country_code">China +86</string>
+    <string name="login_action_continue">Continue</string>
+    <string name="login_code_title">Verify your number</string>
+    <string name="login_code_sent_to">Code sent to %1$s</string>
+    <string name="login_code_resend">Resend code</string>
+    <string name="login_agreement_prefix">I have read and agree to the </string>
+    <string name="login_agreement_user">User Agreement</string>
+    <string name="login_agreement_connector"> and the </string>
+    <string name="login_agreement_privacy">Privacy Policy</string>
+    <string name="agreement_sheet_title">Agreement required</string>
+    <string name="agreement_sheet_message">Please read and agree to the User Agreement and Privacy Policy before continuing.</string>
+    <string name="agreement_sheet_agree">Agree and continue</string>
+    <string name="agreement_sheet_disagree">Not now</string>
+    <string name="profile_setup_title">Complete your profile</string>
+    <string name="profile_setup_subtitle">This helps us give age-appropriate eye care advice</string>
+    <string name="profile_setup_submit">Finish</string>
+    <string name="picker_age_title">Select age</string>
+    <string name="picker_confirm">OK</string>
+
+    <!-- 视光档案页说明文案 -->
+    <string name="visionRecords_intro_title">Three record types</string>
+    <string name="visionRecords_intro_desc">Data comes from hospital examinations and is filed by check-up time. Items you have never been examined for stay empty.</string>
+    <string name="visionRecords_health_desc">Visual acuity, corrected vision, axial length and IOP</string>
+    <string name="visionRecords_refractive_desc">Diopter, intervention plan and follow-up visits</string>
+    <string name="visionRecords_development_desc">Growth reference for each age group</string>
+    <string name="visionRecords_template_note">The image above is a record template; actual data follows your hospital examination results.</string>
+
+    <!-- 协议全文：登录前需要用户明确同意 -->
+    <string-array name="agreement_user_items">
+        <item>EyeHelp helps teenagers manage eye health with vision records, eye-care check-ins and science content.</item>
+        <item>Please register with a phone number you own, or one approved by your guardian, and stay responsible for actions taken under the account.</item>
+        <item>Vision data you record is for health management reference only and cannot replace a hospital diagnosis or treatment.</item>
+        <item>Do not publish illegal, false or rights-infringing content through this app.</item>
+        <item>We may adjust features as the service evolves and will notify you in the app of any material change.</item>
+        <item>You can contact us via Feedback at any time, or request account deletion.</item>
+    </string-array>
+    <string-array name="agreement_privacy_items">
+        <item>We collect your phone number only for account identification and sign-in verification.</item>
+        <item>Name, age and sex are used to tailor eye-care advice to your age group, and you can edit them at any time.</item>
+        <item>Vision data stays in your personal profile on the server and is never used for advertising.</item>
+        <item>Verification codes are valid only for the current sign-in and expire right after verification.</item>
+        <item>Data is protected with encrypted transport and access control; we never sell your information to third parties.</item>
+        <item>You can request export or deletion of your data through Feedback.</item>
+    </string-array>
 
     <!-- CaptchaLoginActivity.kt -->
     <string name="enterTips_captcha_empty">Please enter the captcha</string>
@@ -82,13 +120,6 @@
     <string name="txt_chartRightEye">● Right eye</string>
     <string name="msg_assessmentLevel">; level: %1$s</string>
     <string name="txt_registerFailed">Register failed</string>
-
-    <!-- activity_register.xml -->
-    <string name="txt_gotoLogin">Goto login</string>
-
-    <!-- CountDownTimerUtils.kt -->
-    <string name="txt_second">S</string>
-    <string name="txt_resend">Resend</string>
 
     <!-- 通用按钮 -->
     <string name="txt_submit">Submit</string>
