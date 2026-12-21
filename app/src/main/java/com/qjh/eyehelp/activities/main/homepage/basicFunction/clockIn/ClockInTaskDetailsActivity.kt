@@ -2,23 +2,28 @@ package com.qjh.eyehelp.activities.main.homepage.basicFunction.clockIn
 
 import android.app.Activity
 import android.os.Bundle
-import android.widget.Button
-import android.widget.TextView
+import androidx.activity.compose.setContent
+import androidx.activity.viewModels
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
-import com.qjh.eyehelp.data.remote.ApiException
-import com.qjh.eyehelp.data.remote.ClockInRecordCreateBody
-import com.qjh.eyehelp.data.remote.ClockInRepository
+import com.qjh.eyehelp.ui.screen.clockin.ClockInTaskDetailsScreen
+import com.qjh.eyehelp.ui.screen.clockin.ClockInTaskDetailsViewModel
+import com.qjh.eyehelp.ui.theme.EyeHelpTheme
 import com.qjh.eyehelp.utils.ToastUtils
-import com.qjh.eyehelp.view.TitleBackView
 import kotlinx.coroutines.launch
 
 /**
- * 打卡任务详情与打卡Activity
+ * 打卡任务详情与打卡Activity：页面已迁移到 Compose（ClockInTaskDetailsScreen），
+ * 打卡提交在 ClockInTaskDetailsViewModel，本类负责提示与结果回传。
  * @author  qjh
  * @date    2022-01-01
- * @update  2022-01-01
+ * @update  2026-12-21
  */
 class ClockInTaskDetailsActivity : BaseActivity() {
 
@@ -30,67 +35,58 @@ class ClockInTaskDetailsActivity : BaseActivity() {
         const val EXTRA_TASK_STATE = "taskState"
     }
 
-    private lateinit var mTbv: TitleBackView
-    private lateinit var mBtnClockIn: Button
-    private lateinit var mTvTitle: TextView
-    private lateinit var mTvDuration: TextView
-    private lateinit var mTvDescription: TextView
-    private val clockInRepository = ClockInRepository()
+    private val viewModel: ClockInTaskDetailsViewModel by viewModels()
+
+    /** 打卡成功只处理一次，避免状态重放重复提示。 */
+    private var clockInHandled = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_clock_in_task_details)
-
-        // mTbv
-        mTbv = findViewById(R.id.tbv_clockInTaskDetails)
-
-        mTvTitle = findViewById(R.id.tv_clockInTaskDetails_title)
-        mTvDuration = findViewById(R.id.tv_clockInTaskDetails_duration)
-        mTvDescription = findViewById(R.id.tv_clockInTaskDetails_description)
-        mBtnClockIn = findViewById(R.id.btn_clockIn)
 
         val taskTitle = intent.getStringExtra(EXTRA_TASK_TITLE).orEmpty()
+        val taskDescription = intent.getStringExtra(EXTRA_TASK_DESCRIPTION).orEmpty()
         val targetMinutes = intent.getIntExtra(EXTRA_TARGET_MINUTES, 10)
-        val taskState = intent.getStringExtra(EXTRA_TASK_STATE).orEmpty()
+        val taskId = intent.getLongExtra(EXTRA_TASK_ID, 0L)
+        val clockedInToday =
+            intent.getStringExtra(EXTRA_TASK_STATE) == getString(R.string.clockInTask_state_clockedIn)
 
-        mTbv.setTitle(taskTitle.ifEmpty { getString(R.string.txt_eyeHelpClockIn) })
-        mTvTitle.text = taskTitle
-        mTvDuration.text = getString(R.string.txt_clockInTask_targetMinutes, targetMinutes)
-        mTvDescription.text = intent.getStringExtra(EXTRA_TASK_DESCRIPTION).orEmpty()
-
-        if (taskState == getString(R.string.clockInTask_state_clockedIn)) {
-            // 今日已完成，避免重复打卡
-            mBtnClockIn.text = getString(R.string.clockInTask_state_clockedIn)
-            mBtnClockIn.isEnabled = false
-        } else {
-            mBtnClockIn.setOnClickListener { clockIn(targetMinutes) }
+        setContent {
+            EyeHelpTheme {
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                ClockInTaskDetailsScreen(
+                    title = taskTitle,
+                    description = taskDescription,
+                    targetMinutes = targetMinutes,
+                    clockedIn = clockedInToday || state.clockedIn,
+                    submitting = state.submitting,
+                    onBack = ::finish,
+                    onClockIn = { viewModel.clockIn(taskId, targetMinutes) },
+                )
+                LaunchedEffect(state.clockedIn) {
+                    if (state.clockedIn && !clockInHandled) {
+                        clockInHandled = true
+                        ToastUtils.showShortCenter(
+                            this@ClockInTaskDetailsActivity,
+                            getString(R.string.txt_clockIn_successfully),
+                        )
+                        setResult(Activity.RESULT_OK)
+                        finish()
+                    }
+                }
+            }
         }
+        observeViewModel()
     }
 
-    private fun clockIn(targetMinutes: Int) {
-        val taskId = intent.getLongExtra(EXTRA_TASK_ID, 0L)
-        if (taskId <= 0L) {
-            return
-        }
-        mBtnClockIn.isEnabled = false
+    private fun observeViewModel() {
         lifecycleScope.launch {
-            try {
-                clockInRepository.clockIn(
-                    taskId,
-                    ClockInRecordCreateBody(durationMinutes = targetMinutes),
-                )
-                ToastUtils.showShortCenter(
-                    this@ClockInTaskDetailsActivity,
-                    getString(R.string.txt_clockIn_successfully)
-                )
-                setResult(Activity.RESULT_OK)
-                finish()
-            } catch (e: ApiException) {
-                mBtnClockIn.isEnabled = true
-                ToastUtils.showShortCenter(
-                    this@ClockInTaskDetailsActivity,
-                    e.message ?: getString(R.string.txt_clockIn_successfully)
-                )
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.error.collect { error ->
+                    if (error != null) {
+                        ToastUtils.showShortCenter(this@ClockInTaskDetailsActivity, error)
+                        viewModel.consumeError()
+                    }
+                }
             }
         }
     }

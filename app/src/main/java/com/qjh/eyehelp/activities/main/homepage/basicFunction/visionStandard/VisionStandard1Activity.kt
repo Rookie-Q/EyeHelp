@@ -1,88 +1,57 @@
 package com.qjh.eyehelp.activities.main.homepage.basicFunction.visionStandard
 
 import android.os.Bundle
+import androidx.activity.compose.setContent
+import androidx.activity.viewModels
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
-import com.qjh.eyehelp.R
+import androidx.lifecycle.repeatOnLifecycle
 import com.qjh.eyehelp.activities.BaseActivity
-import com.qjh.eyehelp.data.remote.ApiException
-import com.qjh.eyehelp.data.remote.ContentRepository
-import com.qjh.eyehelp.data.remote.VisionStandardTableDto
+import com.qjh.eyehelp.ui.screen.standard.VisionStandard1Screen
+import com.qjh.eyehelp.ui.screen.standard.VisionStandard1ViewModel
+import com.qjh.eyehelp.ui.theme.EyeHelpTheme
 import com.qjh.eyehelp.utils.ToastUtils
-import com.qjh.eyehelp.view.TableTitleView
-import com.qjh.eyehelp.view.TableView
-import com.qjh.eyehelp.view.TitleBackView
 import kotlinx.coroutines.launch
 
 /**
- * 学龄前婴幼儿视力发育标准Activity
+ * 学龄前婴幼儿视力发育标准Activity：页面已迁移到 Compose（VisionStandard1Screen），
+ * 两张表格由 VisionStandard1ViewModel 按 code 加载，这里只处理错误提示与返回。
  * @author  qjh
  * @date    2022-01-01
- * @update  2022-01-01
+ * @update  2026-12-21
  */
 class VisionStandard1Activity : BaseActivity() {
 
-    private lateinit var mTbv: TitleBackView
-    private lateinit var mTtv1: TableTitleView
-    private lateinit var mTtv2: TableTitleView
-    private lateinit var mTable1: TableView
-    private lateinit var mTable2: TableView
-    private val contentRepository = ContentRepository()
+    private val viewModel: VisionStandard1ViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_vision_standard1)
-
-        // mTbv
-        mTbv = findViewById(R.id.tbv_visionStandard1)
-        mTbv.setTitle(getString(R.string.txt_visionStandard)) // 设置标题为“视力标准”
-
-        // mTtv1
-        mTtv1 = findViewById(R.id.ttv_visionStandard1_1)
-        mTtv1.setNumber(1)
-        mTtv1.setTitle(getString(R.string.txt_visionStandard_1))
-
-        // mTtv2
-        mTtv2 = findViewById(R.id.ttv_visionStandard1_2)
-        mTtv2.setNumber(2)
-        mTtv2.setTitle(getString(R.string.txt_visionStandard_2))
-
-        mTable1 = findViewById(R.id.table_visionDevelopmentStandard)
-        mTable2 = findViewById(R.id.table_physiologicalDiopterDevelopmentStandard)
-        loadTables()
-    }
-
-    /**
-     * 表格数据由服务端维护，按 code 分别填充两张表。
-     */
-    private fun loadTables() {
-        lifecycleScope.launch {
-            try {
-                val tables = contentRepository.visionStandardTables().associateBy { it.code }
-                renderTable(tables[CODE_VISION_DEVELOPMENT], mTable1)
-                renderTable(tables[CODE_PHYSIOLOGICAL_DIOPTER], mTable2)
-            } catch (e: ApiException) {
-                ToastUtils.showShortCenter(
-                    this@VisionStandard1Activity,
-                    e.message ?: getString(R.string.txt_visionStandard)
+        setContent {
+            EyeHelpTheme {
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                VisionStandard1Screen(
+                    visionDevelopmentTable = state.visionDevelopment,
+                    physiologicalDiopterTable = state.physiologicalDiopter,
+                    onBack = ::finish,
                 )
             }
         }
+        observeViewModel()
+        viewModel.refresh() // 加载两张标准表格
     }
 
-    private fun renderTable(table: VisionStandardTableDto?, tableView: TableView) {
-        if (table == null || table.headers.isEmpty()) {
-            return
+    private fun observeViewModel() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.error.collect { error ->
+                    if (error != null) {
+                        ToastUtils.showShortCenter(this@VisionStandard1Activity, error)
+                        viewModel.consumeError()
+                    }
+                }
+            }
         }
-        tableView.apply {
-            setColumnNum(table.headers.size)
-            setRowNum(table.rows.size)
-            setHeader(table.headers)
-            addRows(table.rows)
-        }
-    }
-
-    private companion object {
-        const val CODE_VISION_DEVELOPMENT = "VISION_DEVELOPMENT"
-        const val CODE_PHYSIOLOGICAL_DIOPTER = "PHYSIOLOGICAL_DIOPTER"
     }
 }

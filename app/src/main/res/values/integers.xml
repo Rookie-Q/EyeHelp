@@ -1,13 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- 手机号长度 -->
     <integer name="phoneNumber_maxLength">20</integer>
     <!-- 验证码长度 -->
     <integer name="captcha_length">6</integer>
     <!-- 密码最长长度 -->
-    <integer name="password_maxLength">18</integer>
     <!-- 再次获取验证码的倒计时 -->
-    <integer name="captchaCountdown_ms">60000</integer>
     <!-- 倒计时的时间间隔 -->
-    <integer name="countdownInterval_ms">1000</integer>
 </resources>

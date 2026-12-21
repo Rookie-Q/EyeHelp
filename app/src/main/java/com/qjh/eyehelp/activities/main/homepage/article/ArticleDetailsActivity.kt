@@ -1,71 +1,68 @@
 package com.qjh.eyehelp.activities.main.homepage.article
 
 import android.os.Bundle
+import androidx.activity.compose.setContent
+import androidx.activity.viewModels
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
-import com.qjh.eyehelp.data.remote.ApiException
-import com.qjh.eyehelp.data.remote.ContentRepository
-import com.qjh.eyehelp.databinding.ActivityArticleDetailsBinding
+import com.qjh.eyehelp.ui.screen.article.ArticleDetailsScreen
+import com.qjh.eyehelp.ui.screen.article.ArticleDetailsViewModel
+import com.qjh.eyehelp.ui.theme.EyeHelpTheme
 import com.qjh.eyehelp.utils.ToastUtils
 import kotlinx.coroutines.launch
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 
 /**
- * 查看护眼文章内容Activity（对接服务端 /content/articles/{id}）
+ * 查看护眼文章内容Activity：页面已迁移到 Compose（ArticleDetailsScreen），
+ * 正文由 ArticleDetailsViewModel 按 id 拉取，本类只负责提示与返回。
  * @author  qjh
  * @date    2022-01-01
- * @update  2022-01-01
+ * @update  2026-12-21
  */
 class ArticleDetailsActivity : BaseActivity() {
 
-    // region Attributes
-    private lateinit var binding: ActivityArticleDetailsBinding
-    private val contentRepository = ContentRepository()
-    private val dateFormatter =
-        DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneId.systemDefault())
-    // endregion
+    private val viewModel: ArticleDetailsViewModel by viewModels()
 
-    // region Functions
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityArticleDetailsBinding.inflate(layoutInflater)
-        setContentView(binding.root)
 
         val articleId = intent.getLongExtra("articleId", 0L)
-        binding.tbvArticleDetails.setTitle(
-            intent.getStringExtra("articleTitle") ?: getString(R.string.txt_eyeHelpArticle)
-        )
+        val articleTitle = intent.getStringExtra("articleTitle")
+            ?: getString(R.string.txt_eyeHelpArticle)
         if (articleId <= 0L) {
             finish()
             return
         }
-        loadArticle(articleId)
-    }
 
-    private fun loadArticle(articleId: Long) {
-        lifecycleScope.launch {
-            try {
-                val article = contentRepository.article(articleId)
-                binding.tvArticleDetailsTitle.text = article.title
-                binding.tvArticleDetailsMeta.text = listOfNotNull(
-                    article.category?.takeIf { it.isNotBlank() },
-                    article.publishedAt?.let { formatDate(it) },
-                ).joinToString(" · ")
-                binding.tvArticleDetailsSummary.text = article.summary
-                binding.tvArticleDetailsContent.text = article.content
-            } catch (e: ApiException) {
-                ToastUtils.showShortCenter(
-                    this@ArticleDetailsActivity,
-                    e.message ?: getString(R.string.txt_eyeHelpArticle)
+        setContent {
+            EyeHelpTheme {
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                ArticleDetailsScreen(
+                    title = articleTitle,
+                    article = state.article,
+                    meta = state.meta,
+                    onBack = ::finish,
                 )
             }
         }
+        observeViewModel()
+        viewModel.load(articleId)
     }
 
-    private fun formatDate(raw: String): String =
-        runCatching { dateFormatter.format(Instant.parse(raw)) }.getOrDefault(raw)
-    // endregion
+    private fun observeViewModel() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.error.collect { error ->
+                    if (error != null) {
+                        ToastUtils.showShortCenter(this@ArticleDetailsActivity, error)
+                        viewModel.consumeError()
+                    }
+                }
+            }
+        }
+    }
 }

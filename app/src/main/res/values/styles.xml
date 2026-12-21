@@ -5,21 +5,4 @@
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorPrimaryGreen</item>
     </style>
-
-    <!-- 设置 EditText 的光标和下划线颜色 -->
-    <!-- colorControlNormal 为没有获取焦点时下划线的颜色 -->
-    <!-- colorControlActivated 为获取焦点时光标与下划线的颜色 -->
-    <style name="MyEditTextStyle" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="colorControlNormal">@color/colorDarkGray</item>
-        <item name="colorControlActivated">@color/colorPrimaryGreen</item>
-    </style>
-
-    <style name="NoActionBarStyle.NoActionBar">
-        <item name="windowActionBar">false</item>
-        <item name="windowNoTitle">true</item>
-    </style>
-
-    <style name="NoActionBarStyle.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
-
-    <style name="NoActionBarStyle.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
 </resources>

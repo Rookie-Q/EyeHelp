@@ -1,88 +1,99 @@
 package com.qjh.eyehelp.activities.main.homepage.selfHelpFunction.dataCollection
 
 import android.os.Bundle
-import android.view.View
-import android.widget.EditText
+import androidx.activity.compose.setContent
+import androidx.activity.viewModels
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
-import com.qjh.eyehelp.data.remote.ApiException
-import com.qjh.eyehelp.data.remote.VisionRecordCreateBody
-import com.qjh.eyehelp.data.remote.VisionRecordRepository
-import com.qjh.eyehelp.databinding.ActivityWriteVisionDataBinding
+import com.qjh.eyehelp.ui.screen.vision.VisionDataForm
+import com.qjh.eyehelp.ui.screen.vision.WriteVisionDataScreen
+import com.qjh.eyehelp.ui.screen.vision.WriteVisionDataViewModel
+import com.qjh.eyehelp.ui.theme.EyeHelpTheme
 import com.qjh.eyehelp.utils.ToastUtils
 import kotlinx.coroutines.launch
-import java.time.Instant
 
 /**
- * 填写视力数据（提交到服务端 /vision-records）
+ * 填写视力数据Activity：页面已迁移到 Compose（WriteVisionDataScreen），
+ * 输入解析与结果提示在本类，校验与提交在 WriteVisionDataViewModel。
  * @author  qjh
  * @date    2022-01-01
- * @update  2022-01-01
+ * @update  2026-12-21
  */
 class WriteVisionDataActivity : BaseActivity() {
 
-    private lateinit var binding: ActivityWriteVisionDataBinding
-    private val visionRecordRepository = VisionRecordRepository()
+    private val viewModel: WriteVisionDataViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityWriteVisionDataBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-        // region titleView
-        // 设置Title为“填写视力数据”
-        binding.titleView.setTitle(getString(R.string.txt_writeVisionData))
-        // endregion
-
-        // region btn_submit
-        binding.btnSubmit.setOnClickListener {
-            // 提交视力数据到服务端
-            val leftAcuity = readDouble(R.id.edtTxt_visualAcuity_left)
-            val rightAcuity = readDouble(R.id.edtTxt_visualAcuity_right)
-            if (leftAcuity == null || rightAcuity == null) {
-                ToastUtils.showShortCenter(this, getString(R.string.enterTips_visualAcuity_empty))
-                return@setOnClickListener
+        setContent {
+            EyeHelpTheme {
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                WriteVisionDataScreen(
+                    submitting = state.submitting,
+                    onBack = ::finish,
+                    onSubmit = { form -> submit(form) },
+                )
             }
-
-            val body = VisionRecordCreateBody(
-                measuredAt = Instant.now().toString(),
-                visualAcuityLeft = leftAcuity,
-                visualAcuityRight = rightAcuity,
-                correctedVisionLeft = readDouble(R.id.edtTxt_correctedVision_left),
-                correctedVisionRight = readDouble(R.id.edtTxt_correctedVision_right),
-                axialLengthLeft = readDouble(R.id.edtTxt_axialLength_left),
-                axialLengthRight = readDouble(R.id.edtTxt_axialLength_right),
-                intraocularPressureLeft = readDouble(R.id.edtTxt_intraocularPressure_left),
-                intraocularPressureRight = readDouble(R.id.edtTxt_intraocularPressure_right),
-                source = "MANUAL",
-            )
-            submit(body)
         }
-        // endregion
+        observeViewModel()
     }
 
-    private fun submit(body: VisionRecordCreateBody) {
-        binding.btnSubmit.isEnabled = false
+    private fun observeViewModel() {
         lifecycleScope.launch {
-            try {
-                visionRecordRepository.create(body)
-                binding.btnSubmit.isEnabled = true
-                ToastUtils.showShortCenter(
-                    this@WriteVisionDataActivity,
-                    getString(R.string.txt_visionRecordSaved)
-                )
-                finish()
-            } catch (e: ApiException) {
-                binding.btnSubmit.isEnabled = true
-                ToastUtils.showShortCenter(
-                    this@WriteVisionDataActivity,
-                    e.message ?: getString(R.string.txt_feedbackSubmit_failed)
-                )
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    viewModel.state.collect { state ->
+                        if (state.saved) {
+                            viewModel.consumeSaved()
+                            ToastUtils.showShortCenter(
+                                this@WriteVisionDataActivity,
+                                getString(R.string.txt_visionRecordSaved),
+                            )
+                            finish()
+                        }
+                    }
+                }
+                launch {
+                    viewModel.error.collect { error ->
+                        if (error != null) {
+                            ToastUtils.showShortCenter(this@WriteVisionDataActivity, error)
+                            viewModel.consumeError()
+                        }
+                    }
+                }
+                launch {
+                    viewModel.errorRes.collect { errorRes ->
+                        if (errorRes != null) {
+                            ToastUtils.showShortCenter(
+                                this@WriteVisionDataActivity,
+                                getString(errorRes),
+                            )
+                            viewModel.consumeError()
+                        }
+                    }
+                }
             }
         }
     }
 
-    private fun readDouble(viewId: Int): Double? =
-        findViewById<EditText>(viewId).text.toString().trim().toDoubleOrNull()
+    private fun submit(form: VisionDataForm) {
+        viewModel.submit(
+            visualAcuityLeft = toValueOrNull(form.visualAcuityLeft),
+            visualAcuityRight = toValueOrNull(form.visualAcuityRight),
+            correctedVisionLeft = toValueOrNull(form.correctedVisionLeft),
+            correctedVisionRight = toValueOrNull(form.correctedVisionRight),
+            axialLengthLeft = toValueOrNull(form.axialLengthLeft),
+            axialLengthRight = toValueOrNull(form.axialLengthRight),
+            intraocularPressureLeft = toValueOrNull(form.intraocularPressureLeft),
+            intraocularPressureRight = toValueOrNull(form.intraocularPressureRight),
+        )
+    }
+
+    /** 输入框文本转数值：留空或非法输入均视为未填写 */
+    private fun toValueOrNull(text: String): Double? = text.trim().toDoubleOrNull()
 }

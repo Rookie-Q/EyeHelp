@@ -2,9 +2,11 @@ package com.qjh.eyehelp.application
 
 import android.app.Application
 import android.content.Context
+import androidx.core.content.edit
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
 import com.qjh.eyehelp.data.remote.ApiClient
+import com.qjh.eyehelp.utils.AppStrings
 
 /**
  * 自定义Application，用于存放全局数据
@@ -16,6 +18,7 @@ class MyApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         ApiClient.init(this)
+        AppStrings.init(this) // 供 ViewModel 层取字符串资源
     }
 
     companion object {
@@ -29,27 +32,6 @@ class MyApplication : Application() {
 
         /* 护眼打卡 */
         const val CLOCK_IN_STATE_NULL = "noState"
-
-        /* 预约 */
-        private const val HAS_NEW_APPOINTMENT = "hasNewAppointment"
-    }
-
-    /* 预约 */
-    fun setNewAppointment(context: BaseActivity, hasNewAppointment: Boolean) {
-        val editor = context.getSharedPreferences(
-            context.getString(R.string.app_datafile_name),
-            Context.MODE_PRIVATE
-        ).edit()
-        editor.putBoolean(HAS_NEW_APPOINTMENT, hasNewAppointment)
-        editor.apply()
-    }
-
-    fun getNewAppointment(context: BaseActivity): Boolean {
-        val prefs = context.getSharedPreferences(
-            context.getString(R.string.app_datafile_name),
-            Context.MODE_PRIVATE
-        )
-        return prefs.getBoolean(HAS_NEW_APPOINTMENT, false)
     }
 
     // region isFirstInstall [update 2022-01-01]
@@ -57,12 +39,10 @@ class MyApplication : Application() {
      * 设置安装状态为“非首次安装”
      */
     fun setFirstInstallState(context: BaseActivity) {
-        val editor = context.getSharedPreferences(
+        context.getSharedPreferences(
             context.getString(R.string.app_datafile_name),
             Context.MODE_PRIVATE
-        ).edit()
-        editor.putBoolean(IS_FIRST_INSTALL, false)
-        editor.apply()
+        ).edit { putBoolean(IS_FIRST_INSTALL, false) }
     }
 
     /**

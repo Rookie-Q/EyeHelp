@@ -1,6 +1,7 @@
 package com.qjh.eyehelp.data.remote
 
 import android.content.Context
+import androidx.core.content.edit
 
 /**
  * 访问令牌与刷新令牌的本地存储。
@@ -11,12 +12,12 @@ class SessionStore(context: Context) {
         context.applicationContext.getSharedPreferences(FILE_NAME, Context.MODE_PRIVATE)
 
     fun save(token: TokenResponse) {
-        prefs.edit()
-            .putString(KEY_ACCESS_TOKEN, token.accessToken)
-            .putString(KEY_REFRESH_TOKEN, token.refreshToken)
-            .putLong(KEY_USER_ID, token.user.id)
-            .putString(KEY_PHONE, token.user.phone)
-            .apply()
+        prefs.edit {
+            putString(KEY_ACCESS_TOKEN, token.accessToken)
+            putString(KEY_REFRESH_TOKEN, token.refreshToken)
+            putLong(KEY_USER_ID, token.user.id)
+            putString(KEY_PHONE, token.user.phone)
+        }
     }
 
     fun accessToken(): String? = prefs.getString(KEY_ACCESS_TOKEN, null)
@@ -31,7 +32,7 @@ class SessionStore(context: Context) {
     fun userPhone(): String? = prefs.getString(KEY_PHONE, null)
 
     fun clear() {
-        prefs.edit().clear().apply()
+        prefs.edit { clear() }
     }
 
     private companion object {

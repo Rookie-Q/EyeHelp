@@ -1,5 +1,8 @@
 package com.qjh.eyehelp.ui.components
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -20,15 +23,92 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.qjh.eyehelp.R
+import com.qjh.eyehelp.ui.theme.EyeHelpSpacing
+import com.qjh.eyehelp.ui.theme.Teal500
+import com.qjh.eyehelp.ui.theme.Teal600
 
 /**
  * 全站通用控件：统一按钮高度、输入框描边、卡片圆角与加载遮罩，
  * 后续迁移的 Compose 页面直接复用，避免各页自定义样式。
  */
+
+/** 品牌标题栏：青绿渐变底 + 居中标题 + 可选消息入口，各主页面共用 */
+@Composable
+fun EyeHelpTopBar(
+    title: String,
+    modifier: Modifier = Modifier,
+    onMessageClick: (() -> Unit)? = null,
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(50.dp)
+            .background(Brush.horizontalGradient(listOf(Teal600, Teal500))),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = title,
+            color = Color.White,
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Medium,
+        )
+        if (onMessageClick != null) {
+            Image(
+                painter = painterResource(R.drawable.btn_message),
+                contentDescription = stringResource(R.string.title_messageCenter),
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .padding(end = EyeHelpSpacing.md)
+                    .size(32.dp)
+                    .clickable(onClick = onMessageClick),
+            )
+        }
+    }
+}
+
+/**
+ * 内页标题栏：品牌渐变底 + 居中标题 + 左侧返回，二级页面统一使用。
+ */
+@Composable
+fun EyeHelpBackTopBar(
+    title: String,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(50.dp)
+            .background(Brush.horizontalGradient(listOf(Teal600, Teal500))),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = title,
+            color = Color.White,
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Medium,
+        )
+        Image(
+            painter = painterResource(R.drawable.btn_back),
+            contentDescription = stringResource(R.string.cd_back),
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .padding(start = 10.dp)
+                .size(32.dp)
+                .clickable(onClick = onBack),
+        )
+    }
+}
 
 @Composable
 fun EyeHelpPrimaryButton(

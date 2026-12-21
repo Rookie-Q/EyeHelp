@@ -1,61 +1,57 @@
 package com.qjh.eyehelp.activities.main.visionRecords
 
 import android.os.Bundle
-import android.view.View
+import androidx.activity.compose.setContent
+import androidx.activity.viewModels
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.DividerItemDecoration
-import androidx.recyclerview.widget.LinearLayoutManager
-import com.qjh.eyehelp.R
+import androidx.lifecycle.repeatOnLifecycle
 import com.qjh.eyehelp.activities.BaseActivity
-import com.qjh.eyehelp.adapter.VisionRecordAdapter
-import com.qjh.eyehelp.data.remote.ApiException
-import com.qjh.eyehelp.data.remote.VisionRecordRepository
-import com.qjh.eyehelp.databinding.ActivityVisionHealthRecordsBinding
+import com.qjh.eyehelp.ui.screen.vision.VisionRecordsViewModel
+import com.qjh.eyehelp.ui.screen.visionrecords.VisionHealthRecordsScreen
+import com.qjh.eyehelp.ui.theme.EyeHelpTheme
 import com.qjh.eyehelp.utils.ToastUtils
 import kotlinx.coroutines.launch
 
+/**
+ * 视力健康档案Activity：页面已迁移到 Compose（VisionHealthRecordsScreen），
+ * 记录拉取与空态由 VisionRecordsViewModel 处理，本类只负责提示与返回。
+ * @author  qjh
+ * @date    2022-01-01
+ * @update  2026-12-21
+ */
 class VisionHealthRecordsActivity : BaseActivity() {
 
-    private lateinit var binding: ActivityVisionHealthRecordsBinding
-    private val adapter = VisionRecordAdapter()
-    private val visionRecordRepository = VisionRecordRepository()
+    private val viewModel: VisionRecordsViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityVisionHealthRecordsBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-        // 设置Title为“视力健康档案”
-        binding.titleView.setTitle(getString(R.string.txt_visionHealthRecords))
-
-        binding.rvVisionRecords.addItemDecoration(
-            DividerItemDecoration(this, DividerItemDecoration.VERTICAL)
-        )
-        binding.rvVisionRecords.layoutManager = LinearLayoutManager(this)
-        binding.rvVisionRecords.adapter = adapter
-
-        loadRecords()
+        setContent {
+            EyeHelpTheme {
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                VisionHealthRecordsScreen(
+                    state = state,
+                    onBack = ::finish,
+                )
+            }
+        }
+        observeViewModel()
+        viewModel.refresh()
     }
 
-    /**
-     * 视力记录来自服务端 /vision-records，按测量时间倒序展示。
-     */
-    private fun loadRecords() {
+    private fun observeViewModel() {
         lifecycleScope.launch {
-            try {
-                val records = visionRecordRepository.listAll()
-                adapter.submit(records)
-                binding.tvNoVisionRecords.visibility =
-                    if (records.isEmpty()) View.VISIBLE else View.GONE
-                binding.rvVisionRecords.visibility =
-                    if (records.isEmpty()) View.GONE else View.VISIBLE
-            } catch (e: ApiException) {
-                binding.rvVisionRecords.visibility = View.GONE
-                binding.tvNoVisionRecords.visibility = View.VISIBLE
-                ToastUtils.showShortCenter(
-                    this@VisionHealthRecordsActivity,
-                    e.message ?: getString(R.string.txt_visionRecordsEmpty)
-                )
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    viewModel.error.collect { error ->
+                        if (error != null) {
+                            ToastUtils.showShortCenter(this@VisionHealthRecordsActivity, error)
+                            viewModel.consumeError()
+                        }
+                    }
+                }
             }
         }
     }

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">EyeHelp</string>
     <string name="app_name_translatable">EyeHelp</string>
@@ -16,8 +16,6 @@
     <string name="description_basicPage_visionPreventionAndControl">Provide you with intelligent myopia prevention and control scheme</string>
 
     <!-- MyApplication.kt -->
-    <string name="errorMsg_phoneNumber_notFound_1">Wrong phoneNumber to be stored.</string>
-    <string name="errorMsg_phoneNumber_notFound_2">PhoneNumber not found in database.</string>
     <string name="txt_change">Change</string>
     <string name="txt_changeFailed">Change failed</string>
     <string name="txt_changeSuccessfully">Change successfully!</string>
@@ -25,16 +23,12 @@
 
     <!-- LoginUtils.kt -->
     <string name="btnTips_back">Press again to exit the application</string>
-    <string name="errorMsg_openHomepageError">Failed to open the homepage. Please ensure that the user has logged in.</string>
 
     <!-- view_title.xml -->
-    <string name="txt_title">Title</string>
 
     <!-- activity_login_captcha.xml -->
     <!-- cd_* = contentDescription_* -->
     <string name="cd_headerImg">Image: EyeHelp logo</string>
-    <string name="cd_phoneNumber">Image: Phone number</string>
-    <string name="cd_captcha">Image: Captcha</string>
     <string name="txt_register">Register</string>
     <string name="txt_phoneNumber">Phone number</string>
     <string name="txt_captcha">Captcha</string>
@@ -62,8 +56,6 @@
     <!-- CaptchaSenderUtils.kt -->
     <string name="tips_loginSuccessfully">Login successfully</string>
     <string name="txt_sent">Successfully sent</string>
-    <string name="txt_captchaError">Captcha error, please try again</string>
-    <string name="txt_captchaSendFailed">Failed to send the captcha. Please try again later</string>
     <string name="msg_debugCode">Dev captcha: %1$s</string>
     <string name="enterTips_name_empty">Please enter the name</string>
     <string name="enterTips_age_invalid">Please enter an age between 1 and 120</string>
@@ -79,7 +71,10 @@
     <string name="txt_recordAxial">Axial length: %1$s</string>
     <string name="txt_recordIop">IOP: %1$s</string>
     <string name="txt_standardsReference">Standards reference</string>
-    <string name="txt_clockInTask_targetMinutes">Target duration: %1$d minutes</string>
+    <plurals name="txt_clockInTask_targetMinutes">
+        <item quantity="one">Target duration: %1$d minute</item>
+        <item quantity="other">Target duration: %1$d minutes</item>
+    </plurals>
     <string name="txt_acuityTrend">Visual acuity</string>
     <string name="txt_axialTrend">Axial length</string>
     <string name="txt_dataMonitoringEmpty">No vision data to analyze yet</string>
@@ -90,8 +85,6 @@
 
     <!-- activity_register.xml -->
     <string name="txt_gotoLogin">Goto login</string>
-    <string name="txt_confirmPassword">Confirm password</string>
-    <string name="cd_confirmPassword">Image: Confirm password</string>
 
     <!-- CountDownTimerUtils.kt -->
     <string name="txt_second">S</string>
@@ -99,10 +92,6 @@
 
     <!-- 通用按钮 -->
     <string name="txt_submit">Submit</string>
-
-    <!-- MessageCenterActivity.kt -->
-    <string name="msgState_read" translatable="false">read</string>
-    <string name="msgState_unread" translatable="false">unread</string>
 
     <!-- activity_base_home.xml -->
     <string name="txt_homepage">Homepage</string>
@@ -113,32 +102,21 @@
     <!-- MessageCenterActivity.kt -->
     <string name="title_messageCenter">Message Center</string>
 
-    <!-- activity_message_center.xml -->
+    <!-- MessageCenterScreen.kt -->
     <string name="txt_noMessage">No message</string>
 
-    <!-- item_message.xml -->
-    <string name="cd_messageImg">Image: Message</string>
-
     <!-- fragment_homepage -->
-    <string name="cd_visionCenter">Image: Vision center</string>
     <string name="txt_visionCenter_newline">Vision\nCenter</string>
-    <string name="cd_medicinePrescription">Image: Medicine prescription</string>
     <string name="txt_medicinePrescription_newline">Medicine\nPrescription</string>
-    <string name="cd_visionStandard">Image: Vision standard</string>
     <string name="txt_visionStandard_newline">Vision\nStandard</string>
-    <string name="cd_eyeHelpClockIn">Image: EyeHelp clockIn</string>
     <string name="txt_eyeHelpClockIn_newline">EyeHelp\nClockIn</string>
     <string name="txt_more">More</string>
-    <string name="cd_dataCollection">Image: Data collection</string>
     <string name="txt_dataCollection">DataCollection</string>
     <string name="abstract_dataCollection">vision data collect</string>
-    <string name="cd_healthSelfAssessment">Image: Health self-assessment</string>
     <string name="txt_healthSelfAssessment_newline">Health\nSelf-assessment</string>
     <string name="abstract_healthSelfAssessment">eye behavior</string>
-    <string name="cd_dataMonitoring">Image: Data monitoring</string>
     <string name="txt_dataMonitoring">DataMonitoring</string>
     <string name="abstract_dataMonitoring">analyze and forecast</string>
-    <string name="cd_onlineBooking">Image: Online booking</string>
     <string name="txt_onlineBooking">OnlineBooking</string>
     <string name="abstract_onlineBooking">appointment for treatment</string>
 
@@ -146,93 +124,17 @@
     <string name="txt_selfHelpFunction">Self-help Function</string>
     <string name="txt_eyeHelpArticle">EyeHelp Articles</string>
     <string name="txt_articleTitle_1" translatable="false">防蓝光眼镜真的能护眼吗？</string>
-    <string name="txt_articleAbstract_1" translatable="false">防蓝光眼镜对于蓝光引起的视疲劳有一定的缓冲作用，但不能在防控近视方面取得明显效果。</string>
     <string name="txt_articleTitle_2" translatable="false">假期学生护眼六步法</string>
-    <string name="txt_articleAbstract_2" translatable="false">每年暑假，特别是寒假，是儿童青少年近视的高发季，孩子经常与电子产品为伴，这对近视防控提出了更高要求。</string>
     <string name="txt_articleTitle_3" translatable="false">近视眼中医治疗六法</string>
-    <string name="txt_articleAbstract_3" translatable="false">近视眼中医名“能近怯远症”，采用升阳泄阴，补阴壮阳、益心定志等法，取得较好效果。</string>
-    <string name="txt_articleTitle_4" translatable="false">超长寒假，孩子们如何护眼？</string>
-    <string name="txt_articleAbstract_4" translatable="false">户外活动时间减少，在家近距离用眼事件增多，保护孩子们的视力显得更加困难。</string>
-    <string name="txt_articleTitle_5" translatable="false">高度近视者的五个护眼方法</string>
-    <string name="txt_articleAbstract_5" translatable="false">高度近视者由于眼轴相对较长且眼球壁极薄，因此在日常生活中更应做好护眼措施。</string>
-    <string name="txt_articleTitle_6" translatable="false">巧用穴位，护眼养眼</string>
-    <string name="txt_articleAbstract_6" translatable="false">通过按摩眼部穴位来调整眼部的血液循环，改善眼部疲劳，以达到护眼效果。</string>
-    <string name="txt_articleTitle_7" translatable="false">叶黄素和叶黄酯的护眼功能</string>
-    <string name="txt_articleAbstract_7" translatable="false">叶黄素与叶黄酯作为黄斑点色素的重要组成部分，可吸收强损伤的蓝色光纤，对眼部有一定的保护作用。</string>
-    <string name="txt_articleTitle_8" translatable="false">赏雪景莫忘保暖护眼</string>
-    <string name="txt_articleAbstract_8" translatable="false">冬日赏雪乃一大乐事，需提醒您的是，欣赏雪景时且莫忽视冰雪天气对人体健康和安全的影响。</string>
-    <string name="txt_articleTitle_9" translatable="false">食之有道，护眼亮眸</string>
-    <string name="txt_articleAbstract_9" translatable="false">临床研究证明，眼角膜的光洁度、明亮度以及视力状况，都与眼镜相关结构的营养状态密切相关。</string>
-    <string name="txt_articleTitle_10" translatable="false">且说护眼用品</string>
-    <string name="txt_articleAbstract_10" translatable="false">传统的护眼方法时从医学角度出发，而随着科技的进步，一些新型护眼用品逐渐受到青睐。</string>
 
     <!-- item_article.xml -->
     <string name="cd_articleImg">Image: Article</string>
 
     <!-- activity_article_1.xml -->
-    <string name="article1_author" translatable="false">\t作者：刘小晓</string>
-    <string name="article1_time" translatable="false">\t发布时间：2022&#8211;03&#8211;21 18:20:13</string>
-    <string name="article1_keywords" translatable="false">\t关键词：蓝光；眼镜；护眼</string>
-    <string name="article1_context_p1" translatable="false">
-        \t\t\t\t近年来，防蓝光概念异常火爆，显示屏眼镜、手机膜、护肤品……无不打着防蓝光的口号。
-        人们购买眼镜的时候都会被推荐防蓝光眼镜，有的甚至还会说这种眼镜能预防和缓解近视。蓝光到底有什么危害，防蓝光眼镜真的能防近视？
-    </string>
-    <string name="article1_subtitle_1" translatable="false">蓝光不能一防了之</string>
-    <string name="article1_context_p2to4" translatable="false">
-        \t\t\t\t根据大多数国家的标准，将波长范围在400~500纳米之间的可见光称为蓝光，大多数人会认为蓝光全是有害的，它广泛存在于自然界中、电子屏幕和太阳光，甚至许多LED灯具的光也有蓝光。\n
-        \t\t\t\t实际上，在整个波段的蓝光中又可以细分为两部分，一部分确实对眼睛视网膜会造成光学损害，加速视网膜黄斑区细胞的氧化衰老。通常这部分蓝光的波长大约在415~450纳米，它对眼睛的损伤是逐渐积累而形成的。专家认为蓝光危害与视网膜接收到蓝光的剂量有关，只有在长时间、高强度的照射下，蓝光才有可能造成视网膜的伤害。\n
-        \t\t\t\t在蓝光中还有一部分对人体有益，那就是波长在480~500纳米的蓝光，它可以调整生物节律，对于睡眠、情绪、记忆都有帮助。如果把这个波长的蓝光过滤掉了，会影响人体褪黑素的分泌，影响人的昼夜规律，造成失眠、情绪不稳定等。
-    </string>
-    <string name="article1_subtitle_2" translatable="false">防蓝光不等于防近视</string>
-    <string name="article1_context_p5to6" translatable="false">
-        \t\t\t\t防蓝光眼镜是一种能够预防蓝光刺激眼睛的眼镜，通过在镜片表面镀膜将有害蓝光进行反射，或者在镜片基材中加入防蓝光因子，将有害蓝光吸收，实.现对有害蓝光的阻隔，保护人眼免受蓝光长期辐射可能带来的损伤。\n
-        \t\t\t\t虽然防蓝光眼镜对于蓝光弓|起的视疲劳有一定的缓解作用，但这并不能证明防蓝光眼镜在防控近视方面能够起到明显效果。理论上，眼球结构中与近视度数有关的参数主要是角膜曲率和眼轴长度，而蓝光影响的主要是视网膜，因此防蓝光眼镜并不能预防近视。
-    </string>
-    <string name="article1_subtitle_3" translatable="false">\t有效护眼的好习惯</string>
-    <string name="article1_subtitle_3_1" translatable="false">遵循“20&#8211;20&#8211;20”法则，缓解视疲劳</string>
-    <string name="article1_context_p7" translatable="false">
-        \t\t\t\t在工作、学习时，遵循“20-20-20”法则，即使用电脑时每隔20分钟要抬头远眺6米（20英尺）外的任何物体至少20秒钟以上，放松睫状肌，缓解视疲劳。
-    </string>
-    <string name="article1_subtitle_3_2" translatable="false">\t避免在黑暗中使用电子产品</string>
-    <string name="article1_context_p8" translatable="false">
-        \t\t\t\t在昏暗或者完全黑暗的情况下看电子产品，由于没有背景光，光线反差大，容易引起眼疲劳、眼睛干涩等问题，造成视力下降，会对眼睛造成不可逆的损伤。
-    </string>
-    <string name="article1_subtitle_3_3" translatable="false">\t保证均衡的饮食</string>
-    <string name="article1_context_p9" translatable="false">
-        \t\t\t\t在日常生活中要保证均衡的饮食，吃不同种类的水果和蔬菜，多补充叶黄素和鱼油，例如菠菜、木瓜、南瓜等，里面的欧米伽3可以保护黄斑部感光细胞，是眼睛的防晒剂。
-    </string>
 
     <!-- activity_article_4.xml -->
-    <string name="article4_author" translatable="false">\t作者：《民生周刊》——罗燕</string>
-    <string name="article4_time" translatable="false">\t发布时间：2022&#8211;03&#8211;21 18:20:13</string>
-    <string name="article4_keywords" translatable="false">\t关键词：护眼；眼镜；户外活动</string>
-    <string name="article4_context_p1to3" translatable="false">
-        \t\t\t\t“给孩子配副眼镜吧”\n
-        \t\t\t\t拿到验光结果后，杨丽听到了这样的建议。作为一名“海淀妈“，她对孩子以后可能近视有心理准备，但没想到近视会来得这么早。
-        杨丽的孩子才上小学二年级，这学期总说黑板上的字有些看不清楚，趁着放假，她带孩子做了视力检查，发现孩子已经近视200度。
-        杨丽后悔没及早保护孩子的眼睛，孩子有时会拿大人的手机看几集动画片，还要上一些在线课程，那时她总是抱着一丝侥幸心理。\n
-        \t\t\t\t今年的寒假长达40多天，而且疫情防控要求依然严格，孩子户外活动时间减少，在家近距离用眼时间增加，保护孩子的视力显得更难。
-        近日，教育部发布《2021年寒假中小学生和幼儿护眼要诀》，引导中小学生和幼儿在寒假期间合理安排学习、生活，科学健康护眼。
-    </string>
-    <string name="article4_subtitle_1" translatable="false">10个学生9个近视</string>
-    <string name="article4_context_p4to6" translatable="false">
-        \t\t“一年换了两副眼镜。”提到孩子的近视，湖南的王志有些无奈。他的儿子上初二，去年上半年在家上了几个月的网课，学校复课后去检查视力，就发现眼镜度数需要上调50度，于是换了一副眼镜。到了年底，再带孩子去检查视力时，发现原来的眼镜又不合适了，还要再上调50度，只好再次换眼镜。\n
-        \t\t“6儿子班上40多个人，只有10多个人不戴眼镜。”王志说，他记得自己上学的时候，班上戴眼镜的是少数。\n
-        \t\t教育部去年8月份公布了对9个省区市小学、初中、高中学生在疫情期间视力变化情况的调研结果。半年多来，被调查学生视力不良发生率从59.2%.上升到70.6%，其中小学生视力不良率为61.6%、初中生视力不良率为80.3%、高中生视力不良率为89.3%。也就是说，到高中毕业的时候，10个学生里9个近视了。
-    </string>
-    <string name="article4_subtitle_2" translatable="false">养成良好的行为习惯</string>
-    <string name="article4_context_p7to9" translatable="false">
-        \t\t\t\t“保持正确读写姿势，一尺拳加一寸”“每天坚持做两次眼保健操”“充足睡眠，规律作息”……《2021年寒假中小学生和幼儿护眼要诀》强调了这些生活习惯。\n
-        \t\t\t\t事实上，“一尺一拳一寸”是近视防控中经常被提及的要诀，指的是阅读书写时桌椅高度要合适，做到书本离眼睛一尺、胸口离桌一拳、握笔手指离笔尖一寸。\n
-        \t\t\t\t“近视是可以预防的，也是可以规避的，而且防大于治。”范春雷强调。他认为，近视跟学习强度和学习习惯有很大关系。现在的孩子把太多精力放在学习上，相应地就减少了体育运动时间，减少了眼肌放松的机会。
-    </string>
-    <string name="article4_subtitle_3" translatable="false">电子产品使用要节制</string>
-    <string name="article4_context_p10to11" translatable="false">
-        \t\t\t\t手机、电脑、电视……电子产品大量使用是近年来青少年近视率上升的重要原因。疫情期间的网课已经让很多孩子视力下降。寒假期间如何控制孩子的视屏时间成为很多家庭的难题。\n
-        \t\t\t\t国家卫健委在《儿童青少年新冠肺炎疫情期间近视预防指引》对中小学生电子产品使用时间做出规定:线上学习时间，小学生每天不超过2.5小时，每次不超过20分钟。中学生每天不超过4小时，每次不超过30分钟。其他用途的视屏时间每天累计不超过1小时。
-    </string>
 
-    <!-- fragment_personal.xml -->
+    <!-- PersonalScreen.kt -->
     <string name="txt_username">Username</string>
     <string name="txt_edit">Edit</string>
 
@@ -241,33 +143,25 @@
     <string name="txt_systemSetting">System settings</string>
     <string name="txt_feedback">Feedback</string>
 
-    <!-- item_personal.xml -->
-    <string name="cd_itemImg">Image: Item image</string>
-    <string name="txt_itemTxt">ItemText</string>
+    <!-- item_myopia_prediction_condition.xml -->
     <string name="cd_openSubPage">Image: OpenSubPage</string>
 
+    <!-- Controls.kt -->
+    <string name="cd_back">Back</string>
+
     <!-- EditUserInfoActivity.kt -->
-    <!-- <string name="txt_avatar">Avatar</string> -->
     <string name="txt_name">Name</string>
     <string name="txt_age">Age</string>
     <string name="txt_sex">Sex</string>
     <string name="txt_male">Male</string>
     <string name="txt_female">Female</string>
     <string name="txt_unknown">Not set</string>
-    <string name="txt_address">Address</string>
 
-    <!-- item_user_info.xml -->
-    <string name="txt_itemTitle">ItemTitle</string>
-    <string name="txt_itemValue">ItemValue</string>
+    <!-- item_appointment_info.xml -->
 
-    <!-- view_alert_dialog.xml -->
-    <string name="txt_colon">:</string>
-
-    <!-- activity_system_setting.xml -->
+    <!-- SystemSettingScreen.kt -->
     <string name="txt_versionUpdate">Version update</string>
-    <string name="value_versionUpdate">Version:</string>
     <string name="txt_logout">Logout</string>
-    <string name="value_logout">Now account: </string>
 
     <!-- SystemSettingActivity.kt -->
     <string name="txt_versionUpToDate">Version is up to date.</string>
@@ -325,10 +219,9 @@
     <!-- AppointmentInfoAdapter.kt -->
     <string name="txt_dateWrong_late">The date should exceed the current date</string>
     <string name="txt_dateWrong_48">The date needs to be 48 hours later than the current date</string>
-    <string name="txt_timeWrong_late">The time should exceed the current time</string>
     <string name="txt_timeWrong_work">Working hours are 8:00&#8211;22:00, please reselect</string>
 
-    <!-- fragment_appointment.xml -->
+    <!-- AppointmentScreen.kt -->
     <string name="txt_appointmentType_check">examination</string>
     <string name="txt_appointmentType_train">train</string>
     <string name="txt_newAppointment">NewAppointment</string>
@@ -338,8 +231,9 @@
     <string name="tab_title_processing">processing</string>
     <string name="tab_title_confirmed">confirmed</string>
     <string name="tab_title_cancelled">cancelled</string>
+    <string name="txt_appointmentEmpty">No appointments yet</string>
 
-    <!-- view_appointment.xml -->
+    <!-- AppointmentScreen.kt 预约卡片 -->
     <string name="txt_store_hospital_colon">Store|Hospital:</string>
     <string name="txt_physician_colon">Physician:</string>
     <string name="txt_time_colon">Time:</string>
@@ -360,7 +254,6 @@
     <string name="txt_close">Close</string>
 
     <!-- item_question.xml -->
-    <string name="txt_question">Question</string>
     <string name="txt_yes">Yes</string>
     <string name="txt_no">No</string>
 
@@ -415,12 +308,8 @@
     <string name="clockInTask_state_clockedIn">ClockedIn</string>
 
     <!-- item_clock_in_task.xml -->
-    <string name="txt_clockInTaskName">ClockInTaskName</string>
-    <string name="txt_clockInTaskState">ClockInTaskState</string>
-    <string name="txt_clockInTaskAbstract">ClockInTaskAbstract</string>
 
     <!-- activity_add_clock_in_task.xml -->
-    <string name="txt_recommendedClockInTask">RecommendedClockInTask</string>
     <string name="txt_otherClockInTask">Other ClockIn Task</string>
     <string name="txt_noClockInTask">No more clockIn task</string>
     <string name="txt_add">Add</string>
@@ -431,20 +320,6 @@
 
     <!-- activity_clock_in_task_details.xml -->
     <string name="cd_clockInTaskImg">Image: ClockInTaskImg</string>
-    <string name="txt_clockInTask1_1">Basic Technique:</string>
-    <string name="txt_clockInTask1_2">Supine Position:</string>
-    <string name="txt_clockInTask1_3">Prone Position:</string>
-    <string name="txt_clockInTask1_4">Sitting Position:</string>
-    <string name="txt_clockInTask1_5">Note:</string>
-    <string name="taskContent1_1" translatable="false">
-        \t\t\t\t开天门、推坎宫、揉太阳。用食、中、无名三指同时点、揉攒竹、鱼腰、丝竹空和印堂。攒竹1-3分钟；
-        中指揉睛明、四白1-3分钟；拇、食指捏提鼻梁；拇指揉压额部三条线5-8遍；
-        拇、食、中三指揉压阳白、承光、太阳及鱼腰、目窗3-5分钟；拇、食二指拨揉太阳、四白及攒竹、丝竹空3 -5分钟；
-        拇指点压头部三条线；侧掌叩击头部；拇指拨压曲池、颈点、足三里、三阴交。
-    </string>
-    <string name="taskContent1_2" translatable="false">\t\t\t\t空拳㨰、揉脊柱两侧数遍，食、中二指揉压心俞、隔俞、肝俞、脾俞、胃俞、肾俞、侧掌攘打脊柱两侧。</string>
-    <string name="taskContent1_3" translatable="false">\t\t\t\t拇指分推C1一T7，两侧数遍：项两侧，双手掌鸣天鼓，多指拿肩井结束。</string>
-    <string name="taskContent1_4" translatable="false">\t\t\t\t以上手法每天1次，每次30min左右。多指揉拿颈10次为1个。</string>
     <string name="txt_clockIn">ClockIn</string>
 
     <!-- ClockInTaskDetailsActivity.kt -->
@@ -456,34 +331,6 @@
 
     <!-- MedicinePrescriptionActivity.kt -->
     <string name="title_medicinePrescription">Medicine Prescription</string>
-    <string name="prescription_name_1" translatable="false">加味定志丸</string>
-    <string name="prescription_function_1" translatable="false">
-        过虑多思，因乱真而伤神志，能近怯远症，且兼见心悸气短，神疲体倦，舌苔淡白，脉细弱者。</string>
-    <string name="prescription_component_1" translatable="false">
-        ①远志200g；②葛蒲200g；③党参100g；\n④获神100g；⑤黄茂200g；⑥朱砂15g。</string>
-    <string name="prescription_usage_1" translatable="false">
-        \t\t\t\t研为细末炼蜜为丸如黄豆大，朱砂为衣，早晚各服10克，开水送下。</string>
-    <string name="prescription_function_1_t" translatable="false">
-        \t\t\t\t过虑多思，因乱真而伤神志，能近怯远症，且兼见心悸气短，神疲体倦，舌苔淡白，脉细弱者。
-    </string>
-    <string name="prescription_name_2" translatable="false">加减益气聪明汤</string>
-    <string name="prescription_function_2" translatable="false">
-        能近怯远症，且兼见耳鸣失聪，头晕目眩，少气懒言，疲倦无力，口苦吸干，脉虚无力。</string>
-    <string name="prescription_name_3" translatable="false">益气增视丸</string>
-    <string name="prescription_function_3" translatable="false">
-        促进细胞免疫功能，抗炎、抗氧化、抗衰老作用，活血，对中枢神经系统有抗炎活性。</string>
-    <string name="prescription_name_4" translatable="false">补阴壮阳汤</string>
-    <string name="prescription_function_4" translatable="false">
-        能近怯远症，且兼见精神不振，腰膝酸冷，舌苔淡白，脉沉细无力。</string>
-    <string name="prescription_name_5" translatable="false">加味补心汤</string>
-    <string name="prescription_function_5" translatable="false">
-        久视伤血，能近怯远症，且兼心悸健忘，失眠多梦；口咽干燥，舌红少津，脉细数者。</string>
-    <string name="prescription_name_6" translatable="false">加减舒肝明目汤</string>
-    <string name="prescription_function_6" translatable="false">
-        肝气郁结，经络涩滞，则目之光华不能发越于远。能近怯远症，且兼见眉骨酸疼，头痛眼胀，干涩昏花，脉沉弦，或沉而无力者。</string>
-    <string name="prescription_name_7" translatable="false">加味补肾丸</string>
-    <string name="prescription_function_7" translatable="false">
-        能近怯远症。眼目昏暗，时见黑花渐成内障者。</string>
 
     <!-- item_prescription.xml -->
     <string name="prescription_name">Prescription Name:</string>
@@ -510,7 +357,6 @@
     <string name="txt_visionStandard_3">Mean of children\'s Ocular Axis Development</string>
 
     <!-- view_table_title.xml -->
-    <string name="num_1" translatable="false">1</string>
     <!-- 上面已检查 -->
 
 
@@ -531,7 +377,7 @@
     <string name="txt_visualTrendChart">VisualTrendChart</string>
     <string name="txt_showAllData">Tip: Swipe left or right to view all data</string>
 
-    <!-- fragment_vision_records.xml -->
+    <!-- VisionRecordsScreen.kt -->
     <string name="txt_visionHealthRecords">Vision health records</string>
     <string name="txt_refractiveInterventionRecords">Refractive intervention records</string>
     <string name="txt_eyeHealthDevelopmentRecords">Eye health development records</string>
@@ -556,9 +402,87 @@
 
     <!-- activity label and title -->
 
-    <string name="title_myAppointment">My Appointment</string>
     <string name="title_appointmentDetails">Appointment Details</string>
 
     <!-- navigationBar -->
-    <string name="txt_information">information</string>
+
+    <!-- WelcomeActivity -->
+    <string name="txt_welcome_skip">Skip</string>
+    <string name="txt_welcome_start">Get started</string>
+
+    <!-- 通用提示 -->
+    <string name="txt_underConstruction">Coming soon…</string>
+    <string name="msg_localAppointmentCannotCancel">This appointment is stored locally and cannot be cancelled yet.</string>
+    <string name="msg_requestFailed">Request failed, please try again later.</string>
+    <string name="msg_requestFailedWithCode">Request failed (%1$d).</string>
+    <string name="msg_networkFailed">Network error, please check your connection and try again.</string>
+    <string name="msg_sessionExpired">Session expired, please sign in again.</string>
+
+    <!-- 预约状态 -->
+    <string name="txt_statusConfirmed">Confirmed</string>
+    <string name="txt_statusCancelled">Cancelled</string>
+    <string name="txt_statusCompleted">Completed</string>
+    <string name="txt_statusProcessing">Processing</string>
+
+    <!-- 健康自评 -->
+    <string name="txt_questionTitle">Question %1$d: %2$s</string>
+    <string name="msg_questionRequired">Please answer question %1$d.</string>
+    <string name="msg_assessmentRequired">Please complete the health self-assessment first.</string>
+    <string name="msg_visionLevelConfirm">Your current vision risk level is %1$s. Change it?</string>
+    <string-array name="assessment_questions">
+        <item>Do you often read or write while lying on your stomach?</item>
+        <item>Do you often read or write with your head tilted?</item>
+        <item>Do you often read while walking or riding in a vehicle?</item>
+        <item>Do you often read in strong sunlight?</item>
+        <item>Do you often read in dim light?</item>
+        <item>Do you often read while lying down?</item>
+        <item>Do you rarely look into the distance at regular intervals?</item>
+        <item>Do you often read or write continuously for more than 40 minutes?</item>
+        <item>Do you often rub or squint your eyes?</item>
+        <item>Do you use phones, computers or tablets every day?</item>
+        <item>Do you spend more than 30 minutes a day on electronic devices?</item>
+        <item>Do you use phones or watch TV in the dark?</item>
+        <item>Do you dislike vegetables and fruit?</item>
+        <item>Do you often eat fried food?</item>
+        <item>Do you often eat pickled food?</item>
+        <item>Do you often eat sweets?</item>
+        <item>Do you rarely take part in outdoor exercise?</item>
+        <item>Do you like piano, embroidery, Go, puzzles or other activities requiring intense near vision?</item>
+        <item>There is no dedicated student eye-protection lamp at home.</item>
+        <item>You do not do eye exercises carefully every day.</item>
+    </string-array>
+
+    <!-- 中药配伍 -->
+    <string name="txt_prescriptionName">Prescription</string>
+    <string name="txt_prescription_fitPeople">Suitable for: %1$s</string>
+    <string name="txt_prescription_note">Note: %1$s</string>
+
+    <!-- 近视预测 -->
+    <string name="txt_axisXLabel_age">(years)</string>
+    <string name="txt_axisYLabel_degree">(degree)</string>
+    <string-array name="prediction_degree_labels">
+        <item>Below 50</item>
+        <item>50–95</item>
+        <item>100–145</item>
+        <item>150–195</item>
+        <item>200–245</item>
+        <item>250–295</item>
+        <item>300–345</item>
+        <item>350–395</item>
+        <item>400–445</item>
+        <item>450–495</item>
+        <item>500 and above</item>
+    </string-array>
+    <string-array name="prediction_intervention_labels">
+        <item>Vision function training</item>
+        <item>Orthokeratology training</item>
+        <item>Axial control training</item>
+        <item>Comprehensive training</item>
+    </string-array>
+    <string-array name="prediction_habit_labels">
+        <item>Excellent (75+)</item>
+        <item>Good (50–75)</item>
+        <item>Fair (25–50)</item>
+        <item>Poor (0–25)</item>
+    </string-array>
 </resources>

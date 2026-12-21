@@ -3,30 +3,20 @@ package com.qjh.eyehelp.activities.main.homepage.selfHelpFunction.dataMonitoring
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.widget.TextView
-import com.qjh.eyehelp.R
+import androidx.activity.compose.setContent
 import com.qjh.eyehelp.activities.BaseActivity
 import com.qjh.eyehelp.data.remote.MyopiaPredictionDto
-import com.qjh.eyehelp.view.CardTitleView
-import com.qjh.eyehelp.view.TitleBackView
-import com.qjh.eyehelp.view.chart.MyLineChart
-import lecho.lib.hellocharts.view.LineChartView
+import com.qjh.eyehelp.ui.screen.prediction.MyopiaPredictionResultScreen
+import com.qjh.eyehelp.ui.theme.EyeHelpTheme
 
 /**
- * 近视预测结果Activity
+ * 近视预测结果Activity：页面已迁移到 Compose（MyopiaPredictionResultScreen），
+ * 预测结果由服务端返回，通过 Intent 额外项传入。
  * @author  qjh
  * @date    2022-01-01
- * @update  2022-01-01
+ * @update  2026-12-21
  */
 class MyopiaPredictionResultActivity : BaseActivity() {
-
-    private lateinit var mTbvMyopiaPredictionResult: TitleBackView
-    private lateinit var mCtvMyopiaPredictionResult: CardTitleView
-    private lateinit var mTvExplanationAge: TextView
-    private lateinit var mTvExplanationDegree: TextView
-    private lateinit var mTvExplanationNextAge: TextView
-    private lateinit var mTvExplanationAge17: TextView
-    private lateinit var mLineChart: LineChartView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,57 +27,25 @@ class MyopiaPredictionResultActivity : BaseActivity() {
             finish() // 缺少服务端预测结果，直接退出
             return
         }
-        setContentView(R.layout.activity_myopia_prediction_result)
+        val initialAge = intent.getIntExtra(EXTRA_INITIAL_AGE, 0)
+        val initialDegree = intent.getIntExtra(EXTRA_INITIAL_DEGREE, 0)
+        val nextYearDegree = intent.getIntExtra(EXTRA_NEXT_YEAR_DEGREE, 0)
+        val degreeAt18 = intent.getIntExtra(EXTRA_DEGREE_AT_18, 0)
 
-        // mTbvMyopiaPredictionResult
-        mTbvMyopiaPredictionResult = findViewById(R.id.tbv_myopiaPredictionResult)
-        mTbvMyopiaPredictionResult.setTitle(getString(R.string.txt_myopiaPrediction)) // 设置标题为“近视预测”
-
-        // mCtvMyopiaPredictionResult
-        mCtvMyopiaPredictionResult = findViewById(R.id.ctv_myopiaPredictionResult)
-        mCtvMyopiaPredictionResult.setTitle(getString(R.string.txt_explanation))
-        mCtvMyopiaPredictionResult.setTextColor(getColor(android.R.color.black))
-        mCtvMyopiaPredictionResult.setUnderlineColor(getColor(R.color.colorDeepBlue))
-
-        mLineChart = findViewById(R.id.lineChart)
-        showLineChart(ages, baselineSeries, predictedSeries)
-
-        // mTvExplanationAge, mTvExplanationDegree, mTvExplanationNextAge, mTvExplanationAge17
-        mTvExplanationAge = findViewById(R.id.tv_explanation_age)
-        mTvExplanationAge.text =
-            "${intent.getIntExtra(EXTRA_INITIAL_AGE, 0)}${getString(R.string.txt_ageSuffix)}"
-        mTvExplanationDegree = findViewById(R.id.tv_explanation_degree)
-        mTvExplanationDegree.text =
-            "${intent.getIntExtra(EXTRA_INITIAL_DEGREE, 0)}${getString(R.string.txt_degree)}"
-        mTvExplanationNextAge = findViewById(R.id.tv_explanation_nextAge)
-        mTvExplanationNextAge.text = intent.getIntExtra(EXTRA_NEXT_YEAR_DEGREE, 0).toString()
-        mTvExplanationAge17 = findViewById(R.id.tv_explanation_age17)
-        mTvExplanationAge17.text = intent.getIntExtra(EXTRA_DEGREE_AT_18, 0).toString()
-    }
-
-    private fun showLineChart(ages: IntArray, baselineSeries: IntArray, predictedSeries: IntArray) {
-        val axisXLabel = "(周岁)"
-        val axisXValues = ArrayList<String>()
-        for (age in ages) {
-            axisXValues.add(age.toString())
+        setContent {
+            EyeHelpTheme {
+                MyopiaPredictionResultScreen(
+                    initialAge = initialAge,
+                    initialDegree = initialDegree,
+                    nextYearDegree = nextYearDegree,
+                    degreeAt18 = degreeAt18,
+                    ages = ages.toList(),
+                    baselineSeries = baselineSeries.toList(),
+                    predictedSeries = predictedSeries.toList(),
+                    onBack = ::finish,
+                )
+            }
         }
-
-        // 近视度数：红线为无干预基准，蓝线为干预后预测
-        val axisYLabel = "(度)"
-        val axisYValuesNoIntervene = ArrayList<Float>(baselineSeries.map { it.toFloat() })
-        val axisYValuesIntervene = ArrayList<Float>(predictedSeries.map { it.toFloat() })
-
-        val myLineChart = MyLineChart()
-        myLineChart.setDecimalDigitsNumber(0)
-        myLineChart.setLineColorString("#F04937", "#458DFB")
-        myLineChart.init(
-            mLineChart,
-            axisXLabel,
-            axisXValues,
-            axisYLabel,
-            axisYValuesNoIntervene,
-            axisYValuesIntervene
-        )
     }
 
     companion object {

@@ -37,7 +37,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -62,7 +61,14 @@ fun LoginScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
-    val context = LocalContext.current
+    val message = state.message
+    // 提示文案在组合中解析，配置变化（如切换语言）时会自动重新取最新资源
+    val messageText = when (message) {
+        null -> null
+        LoginMessage.CodeSent -> stringResource(R.string.txt_sent)
+        is LoginMessage.DebugCode -> stringResource(R.string.msg_debugCode, message.code)
+        LoginMessage.LoginSuccess -> stringResource(R.string.tips_loginSuccessfully)
+    }
 
     LaunchedEffect(state.navigateHome) {
         if (state.navigateHome) {
@@ -70,13 +76,8 @@ fun LoginScreen(
         }
     }
 
-    LaunchedEffect(state.message) {
-        val message = state.message ?: return@LaunchedEffect
-        val text = when (message) {
-            LoginMessage.CodeSent -> context.getString(R.string.txt_sent)
-            is LoginMessage.DebugCode -> context.getString(R.string.msg_debugCode, message.code)
-            LoginMessage.LoginSuccess -> context.getString(R.string.tips_loginSuccessfully)
-        }
+    LaunchedEffect(messageText) {
+        val text = messageText ?: return@LaunchedEffect
         viewModel.onMessageShown()
         snackbarHostState.showSnackbar(text)
     }

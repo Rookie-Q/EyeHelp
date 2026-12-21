@@ -1,79 +1,56 @@
 package com.qjh.eyehelp.activities.main.homepage.basicFunction.visionStandard
 
 import android.os.Bundle
+import androidx.activity.compose.setContent
+import androidx.activity.viewModels
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
-import com.qjh.eyehelp.R
+import androidx.lifecycle.repeatOnLifecycle
 import com.qjh.eyehelp.activities.BaseActivity
-import com.qjh.eyehelp.data.remote.ApiException
-import com.qjh.eyehelp.data.remote.ContentRepository
-import com.qjh.eyehelp.data.remote.VisionStandardTableDto
+import com.qjh.eyehelp.ui.screen.standard.VisionStandard2Screen
+import com.qjh.eyehelp.ui.screen.standard.VisionStandard2ViewModel
+import com.qjh.eyehelp.ui.theme.EyeHelpTheme
 import com.qjh.eyehelp.utils.ToastUtils
-import com.qjh.eyehelp.view.TableTitleView
-import com.qjh.eyehelp.view.TableView
-import com.qjh.eyehelp.view.TitleBackView
 import kotlinx.coroutines.launch
 
 /**
- * 儿童眼轴发育标准均值表Activity
+ * 儿童眼轴发育标准均值表Activity：页面已迁移到 Compose（VisionStandard2Screen），
+ * 表格由 VisionStandard2ViewModel 按 code 加载，这里只处理错误提示与返回。
  * @author  qjh
  * @date    2022-01-01
- * @update  2022-01-01
+ * @update  2026-12-21
  */
 class VisionStandard2Activity : BaseActivity() {
 
-    private lateinit var mTbv: TitleBackView
-    private lateinit var mTtv: TableTitleView
-    private lateinit var mTable: TableView
-    private val contentRepository = ContentRepository()
+    private val viewModel: VisionStandard2ViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_vision_standard2)
-
-        // mTbv
-        mTbv = findViewById(R.id.tbv_visionStandard2)
-        mTbv.setTitle(getString(R.string.txt_visionStandard)) // 设置标题为“视力标准”
-
-        // mTtv
-        mTtv = findViewById(R.id.ttv_visionStandard2)
-        mTtv.setNumber(1)
-        mTtv.setTitle(getString(R.string.txt_visionStandard_3))
-
-        mTable = findViewById(R.id.table_meanOfOcularAxisDevelopment)
-        loadTable()
-    }
-
-    /**
-     * 表格数据由服务端维护，按 code 取用。
-     */
-    private fun loadTable() {
-        lifecycleScope.launch {
-            try {
-                val table = contentRepository.visionStandardTables()
-                    .firstOrNull { it.code == CODE_OCULAR_AXIS }
-                renderTable(table)
-            } catch (e: ApiException) {
-                ToastUtils.showShortCenter(
-                    this@VisionStandard2Activity,
-                    e.message ?: getString(R.string.txt_visionStandard)
+        setContent {
+            EyeHelpTheme {
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                VisionStandard2Screen(
+                    ocularAxisTable = state.ocularAxis,
+                    onBack = ::finish,
                 )
             }
         }
+        observeViewModel()
+        viewModel.refresh() // 加载眼轴发育均值表
     }
 
-    private fun renderTable(table: VisionStandardTableDto?) {
-        if (table == null || table.headers.isEmpty()) {
-            return
+    private fun observeViewModel() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.error.collect { error ->
+                    if (error != null) {
+                        ToastUtils.showShortCenter(this@VisionStandard2Activity, error)
+                        viewModel.consumeError()
+                    }
+                }
+            }
         }
-        mTable.apply {
-            setColumnNum(table.headers.size)
-            setRowNum(table.rows.size)
-            setHeader(table.headers)
-            addRows(table.rows)
-        }
-    }
-
-    private companion object {
-        const val CODE_OCULAR_AXIS = "OCULAR_AXIS"
     }
 }

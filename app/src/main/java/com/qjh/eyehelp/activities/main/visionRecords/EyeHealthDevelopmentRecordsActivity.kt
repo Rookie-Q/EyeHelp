@@ -1,22 +1,26 @@
 package com.qjh.eyehelp.activities.main.visionRecords
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import com.qjh.eyehelp.R
+import androidx.activity.compose.setContent
 import com.qjh.eyehelp.activities.BaseActivity
-import com.qjh.eyehelp.databinding.ActivityEyeHealthDevelopmentRecordsBinding
+import com.qjh.eyehelp.ui.screen.visionrecords.EyeHealthDevelopmentRecordsScreen
+import com.qjh.eyehelp.ui.theme.EyeHelpTheme
 
+/**
+ * 眼健康发育档案Activity：页面已迁移到 Compose（EyeHealthDevelopmentRecordsScreen），
+ * 内容为静态示意图，本类只负责挂载 Compose 与返回。
+ * @author  qjh
+ * @date    2022-01-01
+ * @update  2026-12-21
+ */
 class EyeHealthDevelopmentRecordsActivity : BaseActivity() {
-
-    private lateinit var binding: ActivityEyeHealthDevelopmentRecordsBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityEyeHealthDevelopmentRecordsBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-
-        // 设置Title为“眼健康发育档案”
-        binding.titleView.setTitle(getString(R.string.txt_eyeHealthDevelopmentRecords))
+        setContent {
+            EyeHelpTheme {
+                EyeHealthDevelopmentRecordsScreen(onBack = ::finish)
+            }
+        }
     }
 }

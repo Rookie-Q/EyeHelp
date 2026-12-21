@@ -73,7 +73,18 @@ class LoginViewModel(
                 }
                 startCountdown()
             } catch (e: ApiException) {
-                _state.update { it.copy(loading = false, errorMessage = e.message) }
+                // 服务端给了具体消息就展示它，否则回退到本地资源，界面按当前语言渲染
+                _state.update {
+                    it.copy(
+                        loading = false,
+                        errorMessage = e.message,
+                        errorRes = if (e.message.isNullOrBlank()) {
+                            e.messageRes.takeIf { it != 0 } ?: R.string.msg_requestFailed
+                        } else {
+                            null
+                        },
+                    )
+                }
             }
         }
     }
@@ -114,7 +125,18 @@ class LoginViewModel(
                     }
                 }
             } catch (e: ApiException) {
-                _state.update { it.copy(loading = false, errorMessage = e.message) }
+                // 服务端给了具体消息就展示它，否则回退到本地资源，界面按当前语言渲染
+                _state.update {
+                    it.copy(
+                        loading = false,
+                        errorMessage = e.message,
+                        errorRes = if (e.message.isNullOrBlank()) {
+                            e.messageRes.takeIf { it != 0 } ?: R.string.msg_requestFailed
+                        } else {
+                            null
+                        },
+                    )
+                }
             }
         }
     }

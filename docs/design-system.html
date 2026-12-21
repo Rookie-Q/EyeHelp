@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EyeHelp 设计规范 · Design Tokens</title>
+<style>
+  :root{
+    --teal-100:#CFF0EE; --teal-200:#9FE1DD; --teal-500:#1CBCB4; --teal-600:#11A29B; --teal-700:#0B827D; --teal-900:#064B48;
+    --blue-100:#E3EDFF; --blue-500:#3B82F6; --indigo-500:#6366F1;
+    --green-100:#DCFCE7; --green-500:#16A34A;
+    --amber-100:#FEF3C7; --amber-500:#F59E0B;
+    --red-50:#FEF2F2; --red-500:#DC2626;
+    --white:#FFFFFF; --n25:#F8FAFB; --n50:#F3F6F8; --n100:#E9EEF2; --n200:#D8E0E6; --n400:#97A6B2; --n500:#66788A; --n700:#3B4A55; --n900:#15222B;
+    --ink:#15222B; --muted:#66788A; --line:#E9EEF2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--n50);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;line-height:1.6}
+  header{background:linear-gradient(135deg,var(--teal-600),var(--teal-500));color:#fff;padding:40px 32px 32px}
+  header h1{margin:0 0 6px;font-size:28px;font-weight:700;letter-spacing:.5px}
+  header p{margin:0;opacity:.9;font-size:14px}
+  main{max-width:1080px;margin:0 auto;padding:28px 24px 64px}
+  section{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:22px;box-shadow:0 2px 10px rgba(21,34,43,.04)}
+  h2{font-size:18px;margin:0 0 4px;font-weight:700}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .swatch{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .chip{height:64px}
+  .meta{padding:8px 10px;font-size:12px}
+  .meta b{display:block;font-size:12px;font-weight:600}
+  .meta span{color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:11px}
+  .meta em{display:block;color:var(--muted);font-style:normal;font-size:11px;margin-top:2px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.3px}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:var(--n50);padding:2px 6px;border-radius:6px;border:1px solid var(--line)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .radius{width:84px;height:56px;background:var(--teal-100);border:1px solid var(--teal-200);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--teal-900)}
+  .space{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+  .bar{height:12px;background:var(--teal-500);border-radius:3px}
+  .demo{margin-top:8px;padding:18px;background:var(--n50);border-radius:16px;border:1px solid var(--line)}
+  .btn{display:block;width:100%;height:52px;border:0;border-radius:12px;background:var(--teal-600);color:#fff;font-size:16px;font-weight:600;letter-spacing:.3px}
+  .field{height:56px;border:1px solid var(--n200);border-radius:12px;background:#fff;display:flex;align-items:center;padding:0 16px;color:var(--muted);font-size:14px;margin-bottom:12px}
+  .card{background:#fff;border-radius:20px;box-shadow:0 3px 10px rgba(21,34,43,.07);padding:20px}
+  .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;margin-right:6px}
+  .notes{margin:0;padding-left:18px;font-size:13px;color:var(--n700)}
+  .notes li{margin-bottom:6px}
+  .mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>EyeHelp 设计规范</h1>
+  <p>Design Tokens v1 · 与 <span class="mono">ui/theme</span> 中的 Color / Type / Shape / Spacing 一一对应</p>
+</header>
+<main>
+
+  <section>
+    <h2>1. 品牌色板</h2>
+    <p class="sub">主色沿用旧版青绿 #1CBCB4，用于品牌头部、主按钮、选中态。</p>
+    <div class="grid">
+      <div class="swatch"><div class="chip" style="background:var(--teal-100)"></div><div class="meta"><b>Teal100</b><span>#CFF0EE</span><em>主色浅底 / 选中背景</em></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--teal-200)"></div><div class="meta"><b>Teal200</b><span>#9FE1DD</span><em>描边、进度槽</em></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--teal-500)"></div><div class="meta"><b>Teal500</b><span>#1CBCB4</span><em>品牌渐变起点</em></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--teal-600)"></div><div class="meta"><b>Teal600</b><span>#11A29B</span><em>primary 主色</em></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--teal-700)"></div><div class="meta"><b>Teal700</b><span>#0B827D</span><em>按下态 / 深色文字</em></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--teal-900)"></div><div class="meta"><b>Teal900</b><span>#064B48</span><em>主色容器上的文字</em></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. 语义色</h2>
+    <p class="sub">状态标签、结果页、表单校验统一取语义色，不在页面里写死色值。Compose 侧通过 <code>MaterialTheme.eyeHelpColors</code> 获取。</p>
+    <div class="grid">
+      <div class="swatch"><div class="chip" style="background:var(--green-500)"></div><div class="meta"><b>success</b><span>#16A34A</span><em>打卡成功、已完成</em></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--amber-500)"></div><div class="meta"><b>warning</b><span>#F59E0B</span><em>待就诊、待处理</em></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--red-500)"></div><div class="meta"><b>error</b><span>#DC2626</span><em>失败、异常、删除</em></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--blue-500)"></div><div class="meta"><b>info</b><span>#3B82F6</span><em>提示、链接、次要操作</em></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--indigo-500)"></div><div class="meta"><b>tertiary</b><span>#6366F1</span><em>数据图表辅助</em></div></div>
+    </div>
+    <div style="margin-top:16px">
+      <span class="tag" style="background:var(--green-100);color:var(--green-500)">已完成</span>
+      <span class="tag" style="background:var(--amber-100);color:#B45309">待就诊</span>
+      <span class="tag" style="background:var(--red-50);color:var(--red-500)">已取消</span>
+      <span class="tag" style="background:var(--blue-100);color:var(--blue-500)">进行中</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. 中性色</h2>
+    <p class="sub">背景、卡片、分割线与三级文字。正文用 Neutral900，次要信息 Neutral500，辅助说明 Neutral400。</p>
+    <div class="grid">
+      <div class="swatch"><div class="chip" style="background:var(--n25)"></div><div class="meta"><b>Neutral25</b><span>#F8FAFB</span><em>卡片内浅底</em></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--n50)"></div><div class="meta"><b>Neutral50</b><span>#F3F6F8</span><em>页面背景</em></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--n100)"></div><div class="meta"><b>Neutral100</b><span>#E9EEF2</span><em>分割线 / 禁用底</em></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--n200)"></div><div class="meta"><b>Neutral200</b><span>#D8E0E6</span><em>输入框描边</em></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--n400)"></div><div class="meta"><b>Neutral400</b><span>#97A6B2</span><em>占位符 / 辅助说明</em></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--n500)"></div><div class="meta"><b>Neutral500</b><span>#66788A</span><em>次要文字</em></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--n700)"></div><div class="meta"><b>Neutral700</b><span>#3B4A55</span><em>正文（次级）</em></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--n900)"></div><div class="meta"><b>Neutral900</b><span>#15222B</span><em>标题 / 主文字</em></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. 字阶</h2>
+    <p class="sub">标题偏粗、正文偏松；Android 默认字体（思源黑体/系统字体），不使用自定义字体文件。</p>
+    <table>
+      <tr><th>Token</th><th>字号 / 行高</th><th>字重</th><th>用途</th><th>示例</th></tr>
+      <tr><td>displaySmall</td><td>30 / 38</td><td>Bold</td><td>品牌首屏大标题</td><td style="font-size:22px;font-weight:700">EyeHelp</td></tr>
+      <tr><td>headlineMedium</td><td>24 / 32</td><td>Bold</td><td>结果页主标题</td><td style="font-size:20px;font-weight:700">预测结果</td></tr>
+      <tr><td>headlineSmall</td><td>20 / 28</td><td>SemiBold</td><td>页面区块标题</td><td style="font-size:18px;font-weight:600">基础功能</td></tr>
+      <tr><td>titleLarge</td><td>18 / 26</td><td>SemiBold</td><td>卡片标题</td><td style="font-size:17px;font-weight:600">护眼知识</td></tr>
+      <tr><td>titleMedium</td><td>16 / 24</td><td>SemiBold</td><td>列表主文案</td><td style="font-size:16px;font-weight:600">如何预防近视</td></tr>
+      <tr><td>bodyLarge</td><td>16 / 24</td><td>Normal</td><td>正文（大）</td><td style="font-size:15px">正文内容示例</td></tr>
+      <tr><td>bodyMedium</td><td>14 / 21</td><td>Normal</td><td>正文（默认）</td><td style="font-size:14px">正文内容示例</td></tr>
+      <tr><td>bodySmall</td><td>12 / 18</td><td>Normal</td><td>辅助说明</td><td style="font-size:12px;color:var(--muted)">更新时间 12-21</td></tr>
+      <tr><td>labelLarge</td><td>16 / 24</td><td>SemiBold</td><td>按钮文字</td><td style="font-size:15px;font-weight:600">登录</td></tr>
+      <tr><td>labelMedium</td><td>13 / 18</td><td>Medium</td><td>标签、角标</td><td style="font-size:13px;font-weight:500">待就诊</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>5. 圆角与间距</h2>
+    <p class="sub">圆角阶梯来自 <code>EyeHelpShapes</code>，间距按 4dp 倍数取自 <code>EyeHelpSpacing</code>。</p>
+    <div class="row" style="margin-bottom:20px">
+      <div class="radius" style="border-radius:8px">8 · xs</div>
+      <div class="radius" style="border-radius:10px">10 · sm</div>
+      <div class="radius" style="border-radius:12px">12 · md</div>
+      <div class="radius" style="border-radius:20px">20 · lg</div>
+      <div class="radius" style="border-radius:28px">28 · xl</div>
+    </div>
+    <table>
+      <tr><th>圆角</th><th>取值</th><th>用于</th></tr>
+      <tr><td>extraSmall / xs</td><td>8dp</td><td>小标签、图片缩略</td></tr>
+      <tr><td>small / sm</td><td>10dp</td><td>次级按钮</td></tr>
+      <tr><td>medium / md</td><td>12dp</td><td>输入框、主按钮</td></tr>
+      <tr><td>large / lg</td><td>20dp</td><td>卡片、列表容器</td></tr>
+      <tr><td>extraLarge / xl</td><td>28dp</td><td>底部弹层、首屏容器</td></tr>
+    </table>
+    <div style="margin-top:18px">
+      <div class="space"><span class="mono" style="width:90px">xs · 4dp</span><span class="bar" style="width:4px"></span></div>
+      <div class="space"><span class="mono" style="width:90px">sm · 8dp</span><span class="bar" style="width:8px"></span></div>
+      <div class="space"><span class="mono" style="width:90px">md · 12dp</span><span class="bar" style="width:12px"></span></div>
+      <div class="space"><span class="mono" style="width:90px">lg · 16dp</span><span class="bar" style="width:16px"></span></div>
+      <div class="space"><span class="mono" style="width:90px">xl · 20dp</span><span class="bar" style="width:20px"></span></div>
+      <div class="space"><span class="mono" style="width:90px">xxl · 24dp</span><span class="bar" style="width:24px"></span></div>
+      <div class="space"><span class="mono" style="width:90px">xxxl · 32dp</span><span class="bar" style="width:32px"></span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>6. 组件规格</h2>
+    <p class="sub">与 <code>ui/components/Controls.kt</code> 对应：新页面只允许复用这些控件，不单独手写样式。</p>
+    <table>
+      <tr><th>组件</th><th>规格</th><th>说明</th></tr>
+      <tr><td>EyeHelpPrimaryButton</td><td>高 52dp，圆角 12dp，主色底</td><td>loading 时替换为 20dp 环形进度</td></tr>
+      <tr><td>EyeHelpTextField</td><td>高 56dp，描边 1dp，圆角 12dp</td><td>聚焦主色描边，标签浮动</td></tr>
+      <tr><td>EyeHelpCard</td><td>圆角 20dp，阴影 3dp，内边距 20dp</td><td>页面内容容器</td></tr>
+      <tr><td>LoadingOverlay</td><td>全屏半透明遮罩 + 主色进度</td><td>接口请求期间使用</td></tr>
+      <tr><td>图标</td><td>16 / 20 / 24dp</td><td>列表内 20dp，导航栏 24dp</td></tr>
+      <tr><td>列表项</td><td>最小高 56dp，垂直内边距 14dp</td><td>保证可点区域</td></tr>
+    </table>
+    <div class="demo">
+      <button class="btn">登录</button>
+      <div style="height:14px"></div>
+      <div class="field">请输入手机号</div>
+      <div class="card">
+        <div style="font-size:16px;font-weight:600;margin-bottom:6px">今日护眼任务</div>
+        <div style="font-size:13px;color:var(--muted)">保持 40 分钟远眺 5 分钟</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>7. 使用约定</h2>
+    <ul class="notes">
+      <li>新页面统一用 <code>EyeHelpTheme { }</code> 包裹，颜色取 <code>MaterialTheme.colorScheme</code>，业务状态色取 <code>MaterialTheme.eyeHelpColors</code>。</li>
+      <li>字号、圆角、间距一律走 Token，禁止在 Composable 里写 <code>16.sp</code>、<code>#FF0000</code> 这类裸值。</li>
+      <li>旧 XML 页面暂不改动，颜色继续引用 <code>colors.xml</code>；新值向本规范靠拢（<code>colorPrimaryGreen #1CBCB4</code> = Teal500）。</li>
+      <li>文案必须放 <code>strings.xml</code>，中英文各一份，不在布局或代码里写中文常量。</li>
+      <li>页面结构：顶部标题栏 → 内容区（页面左右 20dp）→ 底部操作区；卡片之间间距 16dp，区块之间 24dp。</li>
+    </ul>
+  </section>
+
+</main>
+</body>
+</html>

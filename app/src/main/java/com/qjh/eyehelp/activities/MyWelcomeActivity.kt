@@ -1,42 +1,32 @@
 package com.qjh.eyehelp.activities
 
-import com.qjh.eyehelp.R
-import com.stephentuso.welcome.*
+import android.app.Activity
+import android.os.Bundle
+import androidx.activity.compose.setContent
+import androidx.appcompat.app.AppCompatActivity
+import com.qjh.eyehelp.ui.screen.welcome.WelcomeScreen
+import com.qjh.eyehelp.ui.theme.EyeHelpTheme
 
 /**
- * 欢迎界面
+ * 欢迎界面：首次安装时展示三页引导（Compose），点击跳过/开始使用即完成。
+ * 由 LauncherActivity 以 startActivityForResult 打开，RESULT_OK 表示已看过引导。
  * @author  qjh
  * @date    2022-01-01
- * @update  2022-01-01
+ * @update  2026-12-21
  */
-class MyWelcomeActivity : WelcomeActivity() {
+class MyWelcomeActivity : AppCompatActivity() {
 
-    override fun configuration(): WelcomeConfiguration {
-        return WelcomeConfiguration.Builder(this)
-            .defaultBackgroundColor(R.color.colorPrimaryGreen)
-            .page(
-                TitlePage(
-                    R.mipmap.ic_eyehelp_logo,
-                    getString(R.string.app_name_translatable)
-                )
-            )
-            .page(
-                BasicPage(
-                    R.drawable.bg_eyehelp_management,
-                    getString(R.string.title_basicPage_eyehelpManagement),
-                    getString(R.string.description_basicPage_eyehelpManagement)
-                )
-                    .background(R.color.colorDarkRed)
-            )
-            .page(
-                BasicPage(
-                    R.drawable.bg_vision_prevention_and_control,
-                    getString(R.string.title_basicPage_visionPreventionAndControl),
-                    getString(R.string.description_basicPage_visionPreventionAndControl)
-                )
-                    .background(R.color.colorDarkerBlue)
-            )
-            .swipeToDismiss(true)
-            .build()
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            EyeHelpTheme {
+                WelcomeScreen(onComplete = ::complete)
+            }
+        }
+    }
+
+    private fun complete() {
+        setResult(Activity.RESULT_OK)
+        finish()
     }
 }

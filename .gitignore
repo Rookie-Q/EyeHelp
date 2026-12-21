@@ -42,3 +42,4 @@ replay_pid*.log
 
 # 本地头像等运行时上传文件
 /data
+/server/data

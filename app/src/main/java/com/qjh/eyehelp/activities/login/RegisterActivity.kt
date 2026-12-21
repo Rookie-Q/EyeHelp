@@ -1,198 +1,144 @@
 package com.qjh.eyehelp.activities.login
 
 import android.os.Bundle
-import android.view.View
-import android.widget.Button
-import android.widget.EditText
-import android.widget.ImageView
-import android.widget.ProgressBar
+import androidx.activity.compose.setContent
+import androidx.activity.viewModels
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.activities.BaseActivity
-import com.qjh.eyehelp.data.remote.ApiException
-import com.qjh.eyehelp.data.remote.AuthRepository
-import com.qjh.eyehelp.data.remote.SmsPurpose
-import com.qjh.eyehelp.utils.CountDownTimerUtils
+import com.qjh.eyehelp.ui.screen.login.RegisterMessage
+import com.qjh.eyehelp.ui.screen.login.RegisterScreen
+import com.qjh.eyehelp.ui.screen.login.RegisterViewModel
+import com.qjh.eyehelp.ui.theme.EyeHelpTheme
 import com.qjh.eyehelp.utils.ToastUtils
 import com.qjh.eyehelp.utils.login.LoginUtils
-import com.qjh.eyehelp.utils.login.SyntaxCheckUtils
-import com.qjh.eyehelp.view.TitleView
 import kotlinx.coroutines.launch
 
 /**
- * 注册Activity（对接服务端 /auth/register 接口）
+ * 注册Activity：页面已迁移到 Compose（RegisterScreen），
+ * 状态与网络逻辑在 RegisterViewModel，本类只负责表单输入、一次性提示与错误提示。
  * @author  qjh
  * @date    2022-01-01
- * @update  2022-01-01
+ * @update  2026-12-21
  */
 class RegisterActivity : BaseActivity() {
 
     companion object {
         const val EXTRA_PHONE = "extra_phone"
         const val EXTRA_REGISTRATION_TOKEN = "extra_registration_token"
+
+        // 姓名与年龄的长度上限，与旧布局 activity_register.xml 的 maxLength 保持一致
+        private const val NAME_MAX_LENGTH = 20
+        private const val AGE_MAX_LENGTH = 3
     }
 
-    // region Attributes
-    private lateinit var mTitleView: TitleView
-    private lateinit var mBtnGotoLogin: Button
+    private val viewModel: RegisterViewModel by viewModels()
 
-    private lateinit var mEdtPhoneNumber: EditText
-    private lateinit var mIvPhoneNumber: ImageView
-    private lateinit var mBtnClearPhoneNumber: Button
-
-    private lateinit var mEdtCaptcha: EditText
-    private lateinit var mIvCaptcha: ImageView
-    private lateinit var mBtnClearCaptcha: Button
-    private lateinit var mBtnSendCaptcha: Button
-
-    private lateinit var mEdtName: EditText
-    private lateinit var mEdtAge: EditText
-
-    private lateinit var mBtnRegister: Button
-    private lateinit var mProbarRegister: ProgressBar
-
-    private val authRepository = AuthRepository()
-    private var registrationToken: String? = null
-    // endregion
-
-    // region Functions
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_register)
 
-        registrationToken = intent.getStringExtra(EXTRA_REGISTRATION_TOKEN)
+        viewModel.setRegistrationToken(intent.getStringExtra(EXTRA_REGISTRATION_TOKEN))
+        // 登录页带过来的手机号，作为手机号输入框的初始值
+        val initialPhone = intent.getStringExtra(EXTRA_PHONE).orEmpty()
+        val phoneMaxLength = resources.getInteger(R.integer.phoneNumber_maxLength)
+        val captchaMaxLength = resources.getInteger(R.integer.captcha_length)
 
-        // mTitleView
-        mTitleView = findViewById(R.id.tw_register)
-        mTitleView.setTitle(getString(R.string.txt_register)) // 设置标题为“注册”
+        setContent {
+            EyeHelpTheme {
+                val state by viewModel.state.collectAsStateWithLifecycle()
 
-        // mBtnGotoLogin
-        mBtnGotoLogin = findViewById(R.id.btn_register_gotoLogin)
-        mBtnGotoLogin.setOnClickListener {
-            finish() // 去登录，直接结束当前Activity
-        }
+                var phone by rememberSaveable { mutableStateOf(initialPhone) }
+                var captcha by rememberSaveable { mutableStateOf("") }
+                var name by rememberSaveable { mutableStateOf("") }
+                var age by rememberSaveable { mutableStateOf("") }
 
-        // mEdtPhoneNumber
-        mEdtPhoneNumber = findViewById(R.id.edtTxt_register_phoneNumber)
-        mIvPhoneNumber = findViewById(R.id.iv_register_phoneNumber)
-        mBtnClearPhoneNumber = findViewById(R.id.btn_register_clearPhoneNumber)
-        BaseLoginActivity.edtTxtEvent(
-            mEdtPhoneNumber,
-            BaseLoginActivity.PHONE_NUMBER,
-            mIvPhoneNumber,
-            mBtnClearPhoneNumber
-        )
-        intent.getStringExtra(EXTRA_PHONE)?.let { mEdtPhoneNumber.setText(it) }
+                // 一次性提示：验证码已发送、开发环境回显验证码、注册成功
+                LaunchedEffect(state.message) {
+                    val message = state.message ?: return@LaunchedEffect
+                    when (message) {
+                        RegisterMessage.CodeSent -> ToastUtils.showShortCenter(
+                            this@RegisterActivity,
+                            getString(R.string.txt_sent),
+                        )
 
-        // region mEdtCaptcha
-        mEdtCaptcha = findViewById(R.id.edtTxt_register_captcha)
-        mIvCaptcha = findViewById(R.id.iv_register_captcha)
-        mBtnClearCaptcha = findViewById(R.id.btn_register_clearCaptcha)
-        BaseLoginActivity.edtTxtEvent(
-            mEdtCaptcha,
-            BaseLoginActivity.CAPTCHA,
-            mIvCaptcha,
-            mBtnClearCaptcha
-        )
+                        is RegisterMessage.DebugCode -> {
+                            captcha = message.code // 开发环境把验证码回填到输入框
+                            ToastUtils.showShortCenter(
+                                this@RegisterActivity,
+                                getString(R.string.msg_debugCode, message.code),
+                            )
+                        }
 
-        mBtnSendCaptcha = findViewById(R.id.btn_register_sendCaptcha)
-        mEdtName = findViewById(R.id.edtTxt_register_name)
-        mEdtAge = findViewById(R.id.edtTxt_register_age)
-        mBtnRegister = findViewById(R.id.btn_register)
-        mProbarRegister = findViewById(R.id.proBar_register)
-        mBtnSendCaptcha.setOnClickListener {
-            // 发送注册验证码
-            val phoneNumber = mEdtPhoneNumber.text.toString().trim()
-            if (SyntaxCheckUtils.isPhoneNumber(this, phoneNumber)) {
-                sendCaptcha(phoneNumber)
-            }
-        }
-        // endregion
-
-        // mBtnRegister
-        mBtnRegister.setOnClickListener {
-            val phoneNumber = mEdtPhoneNumber.text.toString().trim()
-            val captcha = mEdtCaptcha.text.toString().trim()
-            val name = mEdtName.text.toString().trim()
-            val age = mEdtAge.text.toString().trim().toIntOrNull()
-            when {
-                // 从登录页带注册令牌进入时，验证码已校验过，无需再次填写
-                registrationToken == null && captcha.isEmpty() -> ToastUtils.showShortCenter(
-                    this, getString(R.string.enterTips_captcha_empty)
-                )
-                name.isEmpty() -> ToastUtils.showShortCenter(
-                    this, getString(R.string.enterTips_name_empty)
-                )
-                age == null || age !in 1..120 -> ToastUtils.showShortCenter(
-                    this, getString(R.string.enterTips_age_invalid)
-                )
-                SyntaxCheckUtils.isPhoneNumber(this, phoneNumber) -> register(phoneNumber, captcha, name, age)
-            }
-        }
-    }
-
-    private fun sendCaptcha(phoneNumber: String) {
-        setLoading(true)
-        lifecycleScope.launch {
-            try {
-                val result = authRepository.sendSms(phoneNumber, SmsPurpose.REGISTER)
-                setLoading(false)
-                ToastUtils.showShortCenter(this@RegisterActivity, getString(R.string.txt_sent))
-                result.debugCode?.let { code ->
-                    mEdtCaptcha.setText(code)
-                    ToastUtils.showShortCenter(
-                        this@RegisterActivity,
-                        getString(R.string.msg_debugCode, code)
-                    )
+                        RegisterMessage.RegisterSuccess -> {
+                            ToastUtils.showShortCenter(
+                                this@RegisterActivity,
+                                getString(R.string.txt_registerSuccessfully_login),
+                            )
+                            LoginUtils.startHomepageActivity(this@RegisterActivity)
+                            finish() // 成功跳转之后销毁当前页面
+                        }
+                    }
+                    viewModel.onMessageShown()
                 }
-                CountDownTimerUtils(
-                    this@RegisterActivity,
-                    mBtnSendCaptcha,
-                    resources.getInteger(R.integer.captchaCountdown_ms).toLong(),
-                    resources.getInteger(R.integer.countdownInterval_ms).toLong()
-                ).start()
-            } catch (e: ApiException) {
-                setLoading(false)
-                ToastUtils.showShortCenter(
-                    this@RegisterActivity,
-                    e.message ?: getString(R.string.txt_captchaSendFailed)
+
+                RegisterScreen(
+                    state = state,
+                    phone = phone,
+                    captcha = captcha,
+                    name = name,
+                    age = age,
+                    onPhoneChange = { phone = it.take(phoneMaxLength) },
+                    onCaptchaChange = { captcha = it.take(captchaMaxLength) },
+                    onNameChange = { name = it.take(NAME_MAX_LENGTH) },
+                    onAgeChange = { age = it.take(AGE_MAX_LENGTH) },
+                    onSendCaptcha = { viewModel.sendCode(phone.trim()) },
+                    onRegister = {
+                        viewModel.register(
+                            phone = phone.trim(),
+                            code = captcha.trim(),
+                            name = name,
+                            ageText = age,
+                        )
+                    },
+                    onGotoLogin = ::finish, // 去登录，直接结束当前Activity
                 )
             }
         }
+
+        observeViewModel()
     }
 
-    private fun register(phoneNumber: String, captcha: String, name: String, age: Int) {
-        setLoading(true)
+    private fun observeViewModel() {
         lifecycleScope.launch {
-            try {
-                // 登录页已校验过验证码时会直接携带注册令牌
-                val token = registrationToken ?: authRepository
-                    .verifySms(phoneNumber, captcha, SmsPurpose.REGISTER)
-                    .registrationToken
-                    ?: throw ApiException(getString(R.string.txt_registerFailed))
-
-                val session = authRepository.register(token, name, age, "UNKNOWN")
-                setLoading(false)
-                ToastUtils.showShortCenter(
-                    this@RegisterActivity,
-                    getString(R.string.txt_registerSuccessfully_login)
-                )
-                LoginUtils.startHomepageActivity(this@RegisterActivity)
-                finish() // 成功跳转之后销毁当前页面
-            } catch (e: ApiException) {
-                setLoading(false)
-                ToastUtils.showShortCenter(
-                    this@RegisterActivity,
-                    e.message ?: getString(R.string.txt_registerFailed)
-                )
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    viewModel.error.collect { error ->
+                        if (error != null) {
+                            ToastUtils.showShortCenter(this@RegisterActivity, error)
+                            viewModel.consumeError()
+                        }
+                    }
+                }
+                launch {
+                    viewModel.errorRes.collect { errorRes ->
+                        if (errorRes != null) {
+                            ToastUtils.showShortCenter(
+                                this@RegisterActivity,
+                                getString(errorRes),
+                            )
+                            viewModel.consumeError()
+                        }
+                    }
+                }
             }
         }
     }
-
-    private fun setLoading(loading: Boolean) {
-        mProbarRegister.visibility = if (loading) View.VISIBLE else View.GONE
-        mBtnRegister.isEnabled = !loading
-        mBtnSendCaptcha.isEnabled = !loading
-    }
-    // endregion
 }

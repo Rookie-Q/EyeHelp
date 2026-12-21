@@ -34,3 +34,9 @@ val Neutral400 = Color(0xFF97A6B2)
 val Neutral500 = Color(0xFF66788A)
 val Neutral700 = Color(0xFF3B4A55)
 val Neutral900 = Color(0xFF15222B)
+
+// 首页自助功能卡配色（沿用旧版视觉，仅此处使用）
+val SkyDeep = Color(0xFF309CBD)
+val SkyDark = Color(0xFF288ACC)
+val LeafGreen = Color(0xFF7CBD30)
+val SoftPurple = Color(0xFFB39AE3)

@@ -1,8 +1,9 @@
 package com.qjh.eyehelp.data.remote
 
 import android.content.Context
-import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import com.qjh.eyehelp.BuildConfig
+import com.qjh.eyehelp.R
 import kotlinx.serialization.json.Json
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
@@ -94,7 +95,7 @@ object ApiClient {
 
         response.close()
         val renewed = synchronized(this) { renewAccessToken(accessToken) }
-            ?: throw ApiException("登录已过期，请重新登录")
+            ?: throw ApiException(null, R.string.msg_sessionExpired)
         chain.proceed(request.newBuilder().header("Authorization", "Bearer $renewed").build())
     }
 

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 仅调试变体：network_security_config 允许明文连任意局域网开发机（IP 不固定），
+     属刻意配置；发布变体不包含本文件，仍按主目录严格配置检查。 -->
+<lint>
+    <issue id="InsecureBaseConfiguration" severity="ignore" />
+</lint>

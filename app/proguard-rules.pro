@@ -27,12 +27,4 @@
   public *;
 }
 
-# Banner 的混淆代码
--keep class com.youth.banner.** {
-    *;
- }
 
- # android-welcome
- -keepclassmembers class * extends com.stephentuso.welcome.WelcomeActivity {
-     public static java.lang.String welcomeKey();
- }
