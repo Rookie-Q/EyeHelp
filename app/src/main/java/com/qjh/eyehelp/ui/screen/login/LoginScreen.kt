@@ -3,6 +3,7 @@ package com.qjh.eyehelp.ui.screen.login
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,11 +20,11 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -31,6 +32,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,10 +43,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.qjh.eyehelp.R
@@ -201,13 +210,12 @@ private fun LoginHeader() {
                 .padding(horizontal = EyeHelpSpacing.xxl),
             verticalArrangement = Arrangement.Center,
         ) {
-            Surface(modifier = Modifier.size(56.dp), shape = CircleShape, color = Color.White) {
-                Image(
-                    painter = painterResource(R.mipmap.ic_eyehelp_logo),
-                    contentDescription = stringResource(R.string.cd_headerImg),
-                    modifier = Modifier.padding(EyeHelpSpacing.xs),
-                )
-            }
+            // Logo 自身已带透明背景，直接绘制在渐变底上，不再套白色圆底
+            Image(
+                painter = painterResource(R.mipmap.ic_eyehelp_logo),
+                contentDescription = stringResource(R.string.cd_headerImg),
+                modifier = Modifier.size(56.dp),
+            )
             Spacer(modifier = Modifier.height(EyeHelpSpacing.md))
             Text(
                 text = stringResource(R.string.login_welcome_title),
@@ -245,45 +253,65 @@ private fun CountryCodeChip(text: String, onClick: () -> Unit) {
     }
 }
 
-/** 协议勾选行：勾选框 + 说明，协议名单独一行展示并可点开全文 */
+/**
+ * 协议勾选行：勾选框与整句协议文案排在同一行，
+ * 两个协议名带下划线且可单独点击查看全文（点按位置落在哪个协议名就打开哪个）。
+ */
 @Composable
 private fun AgreementRow(
     agreed: Boolean,
     onAgreedChange: (Boolean) -> Unit,
     onOpenAgreement: (AgreementKind) -> Unit,
 ) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Checkbox(
-            checked = agreed,
-            onCheckedChange = onAgreedChange,
-            colors = CheckboxDefaults.colors(checkedColor = Teal600),
-        )
-        Column {
-            Text(
-                text = stringResource(R.string.login_agreement_prefix),
-                style = MaterialTheme.typography.bodySmall,
-                color = Neutral500,
-            )
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = stringResource(R.string.login_agreement_user),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Teal600,
-                    modifier = Modifier.clickable { onOpenAgreement(AgreementKind.USER) },
-                )
-                Text(
-                    text = stringResource(R.string.login_agreement_connector),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Neutral500,
-                )
-                Text(
-                    text = stringResource(R.string.login_agreement_privacy),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Teal600,
-                    modifier = Modifier.clickable { onOpenAgreement(AgreementKind.PRIVACY) },
-                )
-            }
+    val prefix = stringResource(R.string.login_agreement_prefix)
+    val userText = stringResource(R.string.login_agreement_user)
+    val connector = stringResource(R.string.login_agreement_connector)
+    val privacyText = stringResource(R.string.login_agreement_privacy)
+
+    // 记录两个协议名在整句中的字符区间，用于把点击落到对应协议
+    val userStart = prefix.length
+    val userEnd = userStart + userText.length
+    val privacyStart = userEnd + connector.length
+    val privacyEnd = privacyStart + privacyText.length
+
+    val sentence = buildAnnotatedString {
+        append(prefix)
+        withStyle(SpanStyle(color = Teal600, textDecoration = TextDecoration.Underline)) {
+            append(userText)
         }
+        append(connector)
+        withStyle(SpanStyle(color = Teal600, textDecoration = TextDecoration.Underline)) {
+            append(privacyText)
+        }
+    }
+    var textLayout by remember { mutableStateOf<TextLayoutResult?>(null) }
+
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        // 去掉勾选框的 48dp 最小触摸区，让它与上方 +86 胶囊左边缘对齐且不挤占文案宽度
+        CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
+            Checkbox(
+                checked = agreed,
+                onCheckedChange = onAgreedChange,
+                modifier = Modifier.size(20.dp),
+                colors = CheckboxDefaults.colors(checkedColor = Teal600),
+            )
+        }
+        Spacer(modifier = Modifier.width(EyeHelpSpacing.xs))
+        Text(
+            text = sentence,
+            style = MaterialTheme.typography.labelSmall,
+            color = Neutral500,
+            onTextLayout = { textLayout = it },
+            modifier = Modifier.pointerInput(userStart, privacyStart) {
+                detectTapGestures { offset ->
+                    val position = textLayout?.getOffsetForPosition(offset) ?: return@detectTapGestures
+                    when (position) {
+                        in userStart until userEnd -> onOpenAgreement(AgreementKind.USER)
+                        in privacyStart until privacyEnd -> onOpenAgreement(AgreementKind.PRIVACY)
+                    }
+                }
+            },
+        )
     }
 }
 
