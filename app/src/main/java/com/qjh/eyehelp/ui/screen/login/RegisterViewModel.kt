@@ -5,6 +5,7 @@ import com.qjh.eyehelp.R
 import com.qjh.eyehelp.data.remote.ApiException
 import com.qjh.eyehelp.data.remote.AppRepositories
 import com.qjh.eyehelp.data.remote.AuthRepository
+import com.qjh.eyehelp.data.remote.ProfileRules
 import com.qjh.eyehelp.ui.base.BaseViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -50,7 +51,7 @@ class RegisterViewModel(
             setErrorRes(R.string.enterTips_name_empty)
             return
         }
-        if (age == null || age !in MIN_AGE..MAX_AGE) {
+        if (age == null || age !in ProfileRules.AGE_RANGE) {
             setErrorRes(R.string.enterTips_age_invalid)
             return
         }
@@ -70,11 +71,6 @@ class RegisterViewModel(
     /** 一次性提示展示后清除 */
     fun onMessageShown() {
         _state.update { it.copy(message = null) }
-    }
-
-    private companion object {
-        const val MIN_AGE = 1
-        const val MAX_AGE = 120
     }
 }
 

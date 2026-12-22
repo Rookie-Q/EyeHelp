@@ -31,6 +31,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.qjh.eyehelp.R
+import com.qjh.eyehelp.data.remote.ProfileRules
+import com.qjh.eyehelp.data.remote.UserSex
 import com.qjh.eyehelp.ui.components.EyeHelpBackTopBar
 import com.qjh.eyehelp.ui.components.EyeHelpCard
 import com.qjh.eyehelp.ui.components.EyeHelpPrimaryButton
@@ -43,13 +45,6 @@ import com.qjh.eyehelp.ui.theme.Neutral50
 import com.qjh.eyehelp.ui.theme.Neutral500
 import com.qjh.eyehelp.ui.theme.Neutral900
 import com.qjh.eyehelp.ui.theme.White
-
-/** 资料补全用到的年龄范围，与服务端注册参数校验一致 */
-private const val MIN_AGE = 1
-private const val MAX_AGE = 120
-
-/** 姓名长度上限，与旧注册页的输入限制保持一致 */
-private const val NAME_MAX_LENGTH = 20
 
 /**
  * 新用户资料补全：验证码通过后只在这里补姓名、年龄与性别，
@@ -69,8 +64,8 @@ fun ProfileSetupScreen(
 
     val ageText = age?.let { it.toString() + stringResource(R.string.txt_ageSuffix) }.orEmpty()
     val sexText = when (sex) {
-        ProfileSex.MALE -> stringResource(R.string.txt_male)
-        ProfileSex.FEMALE -> stringResource(R.string.txt_female)
+        UserSex.MALE -> stringResource(R.string.txt_male)
+        UserSex.FEMALE -> stringResource(R.string.txt_female)
         else -> ""
     }
     val canSubmit = !loading && name.isNotBlank() && age != null && sex.isNotEmpty()
@@ -110,7 +105,7 @@ fun ProfileSetupScreen(
             EyeHelpCard {
                 EyeHelpTextField(
                     value = name,
-                    onValueChange = { name = it.take(NAME_MAX_LENGTH) },
+                    onValueChange = { name = it.take(ProfileRules.NAME_MAX_LENGTH) },
                     label = stringResource(R.string.txt_name),
                     enabled = !loading,
                 )
@@ -129,7 +124,7 @@ fun ProfileSetupScreen(
                 Spacer(modifier = Modifier.height(EyeHelpSpacing.xxl))
                 EyeHelpPrimaryButton(
                     text = stringResource(R.string.profile_setup_submit),
-                    onClick = { onSubmit(name.trim(), age ?: MIN_AGE, sex) },
+                    onClick = { onSubmit(name.trim(), age ?: ProfileRules.AGE_RANGE.first, sex) },
                     enabled = canSubmit,
                     loading = loading,
                 )
@@ -140,7 +135,7 @@ fun ProfileSetupScreen(
     if (showAgePicker) {
         NumberPickerDialog(
             title = stringResource(R.string.picker_age_title),
-            values = MIN_AGE..MAX_AGE,
+            values = ProfileRules.AGE_RANGE,
             selected = age,
             onDismiss = { showAgePicker = false },
             onConfirm = {
@@ -154,8 +149,8 @@ fun ProfileSetupScreen(
         OptionPickerDialog(
             title = stringResource(R.string.txt_sex),
             options = listOf(
-                ProfileSex.MALE to stringResource(R.string.txt_male),
-                ProfileSex.FEMALE to stringResource(R.string.txt_female),
+                UserSex.MALE to stringResource(R.string.txt_male),
+                UserSex.FEMALE to stringResource(R.string.txt_female),
             ),
             selectedKey = sex,
             onDismiss = { showSexPicker = false },
@@ -200,10 +195,4 @@ private fun PickerField(label: String, value: String, onClick: () -> Unit) {
             )
         }
     }
-}
-
-/** 性别取值，与服务端 Sex 枚举保持一致 */
-object ProfileSex {
-    const val MALE = "MALE"
-    const val FEMALE = "FEMALE"
 }

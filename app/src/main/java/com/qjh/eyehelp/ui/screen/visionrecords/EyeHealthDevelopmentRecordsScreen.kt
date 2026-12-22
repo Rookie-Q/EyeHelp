@@ -33,7 +33,7 @@ fun EyeHealthDevelopmentRecordsScreen(onBack: () -> Unit) {
                 .verticalScroll(rememberScrollState()),
         ) {
             VisionRecordTips(descriptionLines = VisionRecordDescriptions.DEVELOPMENT)
-            TemplateCard(images = listOf(R.drawable.bg_eye_health_development))
+            VisionRecordTemplateCard(images = listOf(R.drawable.bg_eye_health_development))
         }
     }
 }

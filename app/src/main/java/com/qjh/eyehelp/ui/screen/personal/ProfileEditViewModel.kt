@@ -3,6 +3,8 @@ package com.qjh.eyehelp.ui.screen.personal
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.data.remote.AppRepositories
 import com.qjh.eyehelp.data.remote.AuthRepository
+import com.qjh.eyehelp.data.remote.ProfileRules
+import com.qjh.eyehelp.data.remote.UserSex
 import com.qjh.eyehelp.ui.base.BaseViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -52,17 +54,16 @@ class ProfileEditViewModel(
     }
 
     fun updateAge(age: Int) {
-        // 年龄范围与服务端校验保持一致
-        if (age !in MIN_AGE..MAX_AGE) {
+        // 年龄范围与注册页、服务端校验共用同一份规则
+        if (age !in ProfileRules.AGE_RANGE) {
             setErrorRes(R.string.txt_changeFailed)
             return
         }
         update(age = age)
     }
 
-    fun updateSex(sexText: String) {
-        val sex = parseSex(sexText)
-        if (sex == null) {
+    fun updateSex(sex: String) {
+        if (sex != UserSex.MALE && sex != UserSex.FEMALE) {
             setErrorRes(R.string.txt_changeFailed)
             return
         }
@@ -88,19 +89,6 @@ class ProfileEditViewModel(
             }
         }
     }
-
-    companion object {
-        const val SEX_MALE = "MALE"
-        const val SEX_FEMALE = "FEMALE"
-
-        private const val MIN_AGE = 1
-        private const val MAX_AGE = 120
-
-        /** 兼容界面上的中文选项与接口返回的枚举值。 */
-        private fun parseSex(text: String): String? = when (text.trim().lowercase()) {
-            "male", "男" -> SEX_MALE
-            "female", "女" -> SEX_FEMALE
-            else -> null
-        }
-    }
 }
+
+

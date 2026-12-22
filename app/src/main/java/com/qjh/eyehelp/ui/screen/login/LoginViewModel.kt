@@ -1,6 +1,8 @@
 package com.qjh.eyehelp.ui.screen.login
 
 import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.qjh.eyehelp.R
@@ -251,8 +253,6 @@ class LoginViewModel(
     }
 
     private companion object {
-        const val PHONE_LENGTH = 11
-        const val CODE_LENGTH = 6
         const val DEFAULT_COUNTDOWN_SECONDS = 60
 
         // 与服务端 SmsSendRequest 的校验规则保持一致：1 开头、第二位 3-9
@@ -267,4 +267,13 @@ sealed interface LoginMessage {
     data object CodeSent : LoginMessage
     data class DebugCode(val code: String) : LoginMessage
     data object LoginSuccess : LoginMessage
+}
+
+/** 把一次性提示转成当前语言的文案，两个登录步骤共用 */
+@Composable
+internal fun loginMessageText(message: LoginMessage?): String? = when (message) {
+    null -> null
+    LoginMessage.CodeSent -> stringResource(R.string.txt_sent)
+    is LoginMessage.DebugCode -> stringResource(R.string.msg_debugCode, message.code)
+    LoginMessage.LoginSuccess -> stringResource(R.string.tips_loginSuccessfully)
 }

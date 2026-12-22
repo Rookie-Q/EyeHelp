@@ -226,10 +226,4 @@ private fun CodeCell(digit: Char?, focused: Boolean, modifier: Modifier = Modifi
     }
 }
 
-/** 验证码位数，与服务端校验规则保持一致 */
-private const val CODE_LENGTH = 6
-
-/** 区号展示值，与登录页保持一致 */
-private const val COUNTRY_CODE = "+86"
-
 private val CELL_HEIGHT = 56.dp

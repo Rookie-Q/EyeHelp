@@ -314,21 +314,3 @@ private fun AgreementRow(
         )
     }
 }
-
-/** 大陆手机号长度，用于按钮可用性判断 */
-private const val PHONE_LENGTH = 11
-
-/** 区号展示值 */
-private const val COUNTRY_CODE = "+86"
-
-/** 区号选择项的 key */
-private const val COUNTRY_CODE_CHINA = "CN"
-
-/** 把 ViewModel 的一次性提示转成当前语言的文案 */
-@Composable
-internal fun loginMessageText(message: LoginMessage?): String? = when (message) {
-    null -> null
-    LoginMessage.CodeSent -> stringResource(R.string.txt_sent)
-    is LoginMessage.DebugCode -> stringResource(R.string.msg_debugCode, message.code)
-    LoginMessage.LoginSuccess -> stringResource(R.string.tips_loginSuccessfully)
-}

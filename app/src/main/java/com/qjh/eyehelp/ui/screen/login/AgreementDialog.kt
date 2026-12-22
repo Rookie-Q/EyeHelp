@@ -131,14 +131,14 @@ fun AgreementPromptSheet(onAgree: () -> Unit, onDismiss: () -> Unit) {
 
 /** 协议标题资源 */
 @StringRes
-internal fun titleRes(kind: AgreementKind): Int = when (kind) {
+private fun titleRes(kind: AgreementKind): Int = when (kind) {
     AgreementKind.USER -> R.string.login_agreement_user
     AgreementKind.PRIVACY -> R.string.login_agreement_privacy
 }
 
 /** 协议条款数组资源 */
 @ArrayRes
-internal fun itemsRes(kind: AgreementKind): Int = when (kind) {
+private fun itemsRes(kind: AgreementKind): Int = when (kind) {
     AgreementKind.USER -> R.array.agreement_user_items
     AgreementKind.PRIVACY -> R.array.agreement_privacy_items
 }

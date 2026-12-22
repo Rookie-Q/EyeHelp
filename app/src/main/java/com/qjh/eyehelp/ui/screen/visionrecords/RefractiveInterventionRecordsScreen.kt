@@ -49,7 +49,7 @@ fun RefractiveInterventionRecordsScreen(onBack: () -> Unit) {
                 .verticalScroll(rememberScrollState()),
         ) {
             VisionRecordTips(descriptionLines = VisionRecordDescriptions.REFRACTIVE)
-            TemplateCard(
+            VisionRecordTemplateCard(
                 images = listOf(
                     R.drawable.bg_refractive_intervention_1,
                     R.drawable.bg_refractive_intervention_2,
@@ -64,7 +64,7 @@ fun RefractiveInterventionRecordsScreen(onBack: () -> Unit) {
  * 底部补一句图注说明模板与真实数据的关系。
  */
 @Composable
-internal fun TemplateCard(images: List<Int>) {
+internal fun VisionRecordTemplateCard(images: List<Int>) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()

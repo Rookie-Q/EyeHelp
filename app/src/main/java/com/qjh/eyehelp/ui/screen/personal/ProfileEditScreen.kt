@@ -34,6 +34,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.qjh.eyehelp.R
+import com.qjh.eyehelp.data.remote.ProfileRules
+import com.qjh.eyehelp.data.remote.UserSex
 import com.qjh.eyehelp.ui.components.EyeHelpBackTopBar
 import com.qjh.eyehelp.ui.components.NumberPickerDialog
 import com.qjh.eyehelp.ui.components.OptionPickerDialog
@@ -46,14 +48,6 @@ import com.qjh.eyehelp.ui.theme.Neutral500
 import com.qjh.eyehelp.ui.theme.Neutral900
 import com.qjh.eyehelp.ui.theme.Teal500
 import com.qjh.eyehelp.ui.theme.White
-
-/** 性别取值与服务端枚举一致 */
-private const val SEX_MALE = "MALE"
-private const val SEX_FEMALE = "FEMALE"
-
-/** 年龄可选范围，与服务端校验保持一致 */
-private const val MIN_AGE = 1
-private const val MAX_AGE = 120
 
 /**
  * 个人信息：姓名弹输入框，年龄与性别弹居中选择器，手机号为登录账号仅展示。
@@ -137,7 +131,7 @@ fun ProfileEditScreen(
     if (showAgePicker) {
         NumberPickerDialog(
             title = stringResource(R.string.picker_age_title),
-            values = MIN_AGE..MAX_AGE,
+            values = ProfileRules.AGE_RANGE,
             selected = state.age,
             onDismiss = { showAgePicker = false },
             onConfirm = {
@@ -151,8 +145,8 @@ fun ProfileEditScreen(
         OptionPickerDialog(
             title = stringResource(R.string.txt_sex),
             options = listOf(
-                SEX_MALE to stringResource(R.string.txt_male),
-                SEX_FEMALE to stringResource(R.string.txt_female),
+                UserSex.MALE to stringResource(R.string.txt_male),
+                UserSex.FEMALE to stringResource(R.string.txt_female),
             ),
             selectedKey = state.sex,
             onDismiss = { showSexPicker = false },
@@ -254,7 +248,7 @@ private fun NameDialog(
 /** 性别取值映射为界面文案，未设置时显示“未设置” */
 @Composable
 private fun sexLabel(sex: String?): String = when (sex) {
-    SEX_MALE -> stringResource(R.string.txt_male)
-    SEX_FEMALE -> stringResource(R.string.txt_female)
+    UserSex.MALE -> stringResource(R.string.txt_male)
+    UserSex.FEMALE -> stringResource(R.string.txt_female)
     else -> stringResource(R.string.txt_unknown)
 }
