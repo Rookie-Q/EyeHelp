@@ -1,0 +1,43 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <group
+        android:pivotX="120"
+        android:pivotY="120"
+        android:scaleX="1.15"
+        android:scaleY="1.15">
+        <!-- 白色档案板 -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M64,24 L176,24 A24,24 0,0 1,200 48 L200,192 A24,24 0,0 1,176 216 L64,216 A24,24 0,0 1,40 192 L40,48 A24,24 0,0 1,64 24 Z" />
+        <path
+            android:fillColor="#FFCFF0EE"
+            android:pathData="M96,40 L144,40 A6,6 0,0 1,150 46 L150,52 A6,6 0,0 1,144 58 L96,58 A6,6 0,0 1,90 52 L90,46 A6,6 0,0 1,96 40 Z" />
+        <!-- 中央眼睛，表达视力档案 -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M60,110 C78,84 98,76 120,76 C142,76 162,84 180,110 C162,136 142,144 120,144 C98,144 78,136 60,110 Z"
+            android:strokeColor="#FF11A29B"
+            android:strokeWidth="8"
+            android:strokeLineJoin="round" />
+        <path
+            android:fillColor="#FF11A29B"
+            android:pathData="M120,94 A16,16 0,1 0,120 126 A16,16 0,1 0,120 94 Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M126,99 A5,5 0,1 0,126 109 A5,5 0,1 0,126 99 Z" />
+        <!-- 下方趋势线，表达记录变化 -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M66,182 L94,164 L122,174 L174,150"
+            android:strokeColor="#FF3B82F6"
+            android:strokeWidth="8"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:fillColor="#FF3B82F6"
+            android:pathData="M66,176 A6,6 0,1 0,66 188 A6,6 0,1 0,66 176 Z M94,158 A6,6 0,1 0,94 170 A6,6 0,1 0,94 158 Z M122,168 A6,6 0,1 0,122 180 A6,6 0,1 0,122 168 Z M174,144 A6,6 0,1 0,174 156 A6,6 0,1 0,174 144 Z" />
+    </group>
+</vector>

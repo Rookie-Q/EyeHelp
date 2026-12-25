@@ -123,14 +123,6 @@ interface EyeHelpApi {
 
     @POST("api/v1/feedback")
     suspend fun submitFeedback(@Body body: FeedbackBody): ApiEnvelope<FeedbackDto>
-
-    @POST("api/v1/myopia-predictions")
-    suspend fun predictMyopia(
-        @Body body: MyopiaPredictionBody,
-    ): ApiEnvelope<MyopiaPredictionDto>
-
-    @GET("api/v1/myopia-predictions/latest")
-    suspend fun latestMyopiaPrediction(): ApiEnvelope<MyopiaPredictionStatusDto>
 }
 
 /**

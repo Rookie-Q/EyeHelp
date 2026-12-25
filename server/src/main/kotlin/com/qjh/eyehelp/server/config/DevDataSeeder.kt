@@ -21,8 +21,6 @@ import com.qjh.eyehelp.server.domain.content.VisionStandardTable
 import com.qjh.eyehelp.server.domain.content.VisionStandardTableRepository
 import com.qjh.eyehelp.server.domain.message.Message
 import com.qjh.eyehelp.server.domain.message.MessageRepository
-import com.qjh.eyehelp.server.domain.myopia.MyopiaPrediction
-import com.qjh.eyehelp.server.domain.myopia.MyopiaPredictionRepository
 import com.qjh.eyehelp.server.domain.user.Sex
 import com.qjh.eyehelp.server.domain.user.User
 import com.qjh.eyehelp.server.domain.user.UserRepository
@@ -53,7 +51,6 @@ class DevDataSeeder(
     private val clockInRecordRepository: ClockInRecordRepository,
     private val healthAssessmentRepository: HealthAssessmentRepository,
     private val feedbackRepository: FeedbackRepository,
-    private val myopiaPredictionRepository: MyopiaPredictionRepository,
     private val articleRepository: ArticleRepository,
     private val prescriptionRepository: PrescriptionRepository,
     private val visionStandardRepository: VisionStandardRepository,
@@ -435,25 +432,6 @@ class DevDataSeeder(
                 ),
             )
         }
-        if (myopiaPredictionRepository.count() == 0L) {
-            val annual = 45
-            myopiaPredictionRepository.save(
-                MyopiaPrediction(
-                    userId = userId,
-                    initialAge = 6,
-                    initialDegree = 300,
-                    intervention = "COMPREHENSIVE",
-                    habitLevel = "GOOD",
-                    annualProgression = annual,
-                    predictedDegreeNextYear = 300 + annual,
-                    predictedDegreeAt18 = 300 + annual * 12,
-                    riskLevel = "高",
-                    baselineSeries = (6..18).joinToString(",") { (300 + 75 * (it - 6)).toString() },
-                    predictedSeries = (6..18).joinToString(",") { (300 + annual * (it - 6)).toString() },
-                    createdAt = now.minus(4, ChronoUnit.DAYS),
-                ),
-            )
-        }
-        log.info("dev 档已写入用户业务演示数据：视力记录、消息、打卡任务、健康自评、反馈与近视预测（用户 {}）", userId)
+        log.info("dev 档已写入用户业务演示数据：视力记录、消息、打卡任务、健康自评与反馈（用户 {}）", userId)
     }
 }

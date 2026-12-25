@@ -60,7 +60,6 @@ class ClockInActivity : BaseActivity() {
                         addTaskLauncher.launch(intent)
                     },
                     onOpenAssessment = ::openAssessment,
-                    onExit = ::finish,
                 )
             }
         }
@@ -104,10 +103,9 @@ class ClockInActivity : BaseActivity() {
         showTaskLauncher.launch(intent)
     }
 
-    /** 自评引导的确认分支：进入健康自评并结束当前页面。 */
+    /** 自评完成后返回本页，刷新最近一次自评结果。 */
     private fun openAssessment() {
         val intent = Intent(this, HealthSelfAssessmentActivity::class.java)
         startActivity(intent)
-        finish()
     }
 }

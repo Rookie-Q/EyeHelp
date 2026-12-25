@@ -1,0 +1,40 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <group
+        android:pivotX="120"
+        android:pivotY="120"
+        android:scaleX="1.15"
+        android:scaleY="1.15">
+        <!-- 盾牌轮廓，表达视力防护 -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M120,20 L196,48 L196,104 C196,154 164,194 120,216 C76,194 44,154 44,104 L44,48 Z" />
+        <path
+            android:fillColor="#FFCFF0EE"
+            android:pathData="M120,38 L178,60 L178,104 C178,143 155,174 120,194 C85,174 62,143 62,104 L62,60 Z" />
+        <!-- 盾内眼睛 -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M70,112 C86,90 102,82 120,82 C138,82 154,90 170,112 C154,134 138,142 120,142 C102,142 86,134 70,112 Z"
+            android:strokeColor="#FF0B827D"
+            android:strokeWidth="8"
+            android:strokeLineJoin="round" />
+        <path
+            android:fillColor="#FF11A29B"
+            android:pathData="M120,94 A18,18 0,1 0,120 130 A18,18 0,1 0,120 94 Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M127,99 A6,6 0,1 0,127 111 A6,6 0,1 0,127 99 Z" />
+        <!-- 底部防护勾 -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M88,158 L108,176 L154,148"
+            android:strokeColor="#FF3B82F6"
+            android:strokeWidth="9"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

@@ -3,7 +3,6 @@ package com.qjh.eyehelp.ui.screen.home
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -17,20 +16,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -38,259 +32,259 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.qjh.eyehelp.R
 import com.qjh.eyehelp.bean.Article
+import com.qjh.eyehelp.data.remote.VisionRecordDto
 import com.qjh.eyehelp.ui.components.EyeHelpTopBar
 import com.qjh.eyehelp.ui.theme.EyeHelpShapes
 import com.qjh.eyehelp.ui.theme.EyeHelpSpacing
-import com.qjh.eyehelp.ui.theme.LeafGreen
+import com.qjh.eyehelp.ui.theme.Neutral100
 import com.qjh.eyehelp.ui.theme.Neutral400
 import com.qjh.eyehelp.ui.theme.Neutral50
 import com.qjh.eyehelp.ui.theme.Neutral500
 import com.qjh.eyehelp.ui.theme.Neutral900
-import com.qjh.eyehelp.ui.theme.SkyDark
-import com.qjh.eyehelp.ui.theme.SkyDeep
-import com.qjh.eyehelp.ui.theme.SoftPurple
 import com.qjh.eyehelp.ui.theme.Teal100
 import com.qjh.eyehelp.ui.theme.Teal500
-import androidx.compose.ui.unit.sp
-import kotlinx.coroutines.delay
+import com.qjh.eyehelp.ui.theme.Teal600
+import com.qjh.eyehelp.ui.theme.White
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
-/** 首页功能入口，点击后由界面层决定跳转目标 */
-enum class HomeEntry {
-    VISION_CENTER,          // 视光中心
-    MEDICINE_PRESCRIPTION,  // 中药配伍
-    CLOCK_IN,               // 护眼打卡
-    VISION_STANDARD,        // 视力标准
-    DATA_COLLECTION,        // 数据采集
-    HEALTH_ASSESSMENT,      // 健康自评
-    DATA_MONITORING,        // 数据监控
-    APPOINTMENT,            // 在线预约
-}
+private const val HOME_ARTICLE_COUNT = 3
 
-private const val BANNER_INTERVAL_MILLIS = 3000L
-
-private val bannerImages = listOf(
-    R.drawable.bg_article_text_1,
-    R.drawable.bg_article_text_2,
-    R.drawable.bg_article_text_3,
-)
-
-private val bannerTitles = listOf(
-    R.string.txt_articleTitle_1,
-    R.string.txt_articleTitle_2,
-    R.string.txt_articleTitle_3,
-)
-
-/**
- * 首页：品牌标题栏 + 轮播 + 基础功能 + 自助功能 + 护眼资讯。
- * 只负责渲染，文章数据来自 ArticleListViewModel，跳转由 [HomeScreen] 的回调交给 Fragment。
- */
+/** 首页采用扁平分区，不再用大卡片堆叠内容。 */
 @Composable
 fun HomeScreen(
     articles: List<Article>,
-    onBannerClick: (Int) -> Unit,
+    latestRecord: VisionRecordDto?,
+    visionLoaded: Boolean,
+    completedTaskCount: Int,
+    totalTaskCount: Int,
+    onRecordVision: () -> Unit,
+    onOpenRecords: () -> Unit,
+    onOpenEyeCare: () -> Unit,
+    onOpenAssessment: () -> Unit,
     onMoreArticles: () -> Unit,
     onMessageClick: () -> Unit,
     onArticleClick: (Article) -> Unit,
-    onEntryClick: (HomeEntry) -> Unit,
 ) {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(Neutral50),
+            .background(White),
         contentPadding = PaddingValues(bottom = EyeHelpSpacing.lg),
     ) {
-        item { EyeHelpTopBar(title = stringResource(R.string.txt_homepage), onMessageClick = onMessageClick) }
-        item { BannerSection(onBannerClick = onBannerClick) }
-        item { BasicFunctionCard(onEntryClick = onEntryClick) }
-        item { SelfHelpCard(onEntryClick = onEntryClick) }
+        item {
+            EyeHelpTopBar(
+                title = stringResource(R.string.txt_homepage),
+                onMessageClick = onMessageClick,
+            )
+        }
+        item {
+            VisionSummarySection(
+                record = latestRecord,
+                loaded = visionLoaded,
+                onRecordVision = onRecordVision,
+                onOpenRecords = onOpenRecords,
+            )
+        }
+        item { HorizontalDivider(thickness = 1.dp, color = Neutral100) }
+        item {
+            EyeCareSummarySection(
+                completedTaskCount = completedTaskCount,
+                totalTaskCount = totalTaskCount,
+                onOpenEyeCare = onOpenEyeCare,
+                onOpenAssessment = onOpenAssessment,
+            )
+        }
+        item { HorizontalDivider(thickness = 8.dp, color = Neutral50) }
         item {
             SectionHeader(
                 title = stringResource(R.string.txt_eyeHelpArticle),
                 onMoreClick = onMoreArticles,
             )
         }
-        items(articles, key = { it.remoteId }) { article ->
-            ArticleRow(article = article, onClick = { onArticleClick(article) })
-        }
-    }
-}
-
-/** 轮播：3 秒自动切换，底部标题条与圆点指示 */
-@Composable
-private fun BannerSection(onBannerClick: (Int) -> Unit) {
-    val pagerState = rememberPagerState { bannerImages.size }
-
-    LaunchedEffect(pagerState) {
-        while (true) {
-            delay(BANNER_INTERVAL_MILLIS)
-            if (!pagerState.isScrollInProgress) {
-                pagerState.animateScrollToPage((pagerState.currentPage + 1) % bannerImages.size)
-            }
-        }
-    }
-
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(200.dp),
-    ) {
-        HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
-            Image(
-                painter = painterResource(bannerImages[page]),
-                contentDescription = stringResource(bannerTitles[page]),
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .clickable { onBannerClick(page) },
-            )
-        }
-        // 底部渐变遮罩，保证标题可读
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .height(56.dp)
-                .background(
-                    Brush.verticalGradient(listOf(Color.Transparent, Color(0x99000000))),
-                ),
-        )
-        Text(
-            text = stringResource(bannerTitles[pagerState.currentPage]),
-            color = Color.White,
-            fontSize = 14.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .padding(start = EyeHelpSpacing.md, end = EyeHelpSpacing.md, bottom = EyeHelpSpacing.xxs),
-        )
-        Row(
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(end = EyeHelpSpacing.md, bottom = EyeHelpSpacing.sm),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            repeat(bannerImages.size) { index ->
-                Box(
-                    modifier = Modifier
-                        .size(6.dp)
-                        .clip(CircleShape)
-                        .background(if (index == pagerState.currentPage) Color.White else Color(0x66FFFFFF)),
+        val homeArticles = articles.take(HOME_ARTICLE_COUNT)
+        if (homeArticles.isEmpty()) {
+            item {
+                Text(
+                    text = stringResource(R.string.home_articles_empty),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Neutral500,
+                    modifier = Modifier.padding(EyeHelpSpacing.screenHorizontal),
                 )
             }
-        }
-    }
-}
-
-/** 基础功能：四个圆形图标入口 */
-@Composable
-private fun BasicFunctionCard(onEntryClick: (HomeEntry) -> Unit) {
-    val entries = listOf(
-        Triple(HomeEntry.VISION_CENTER, R.drawable.bg_vision_center, R.string.txt_visionCenter_newline),
-        Triple(HomeEntry.MEDICINE_PRESCRIPTION, R.drawable.bg_medicine_prescription, R.string.txt_medicinePrescription_newline),
-        Triple(HomeEntry.CLOCK_IN, R.drawable.bg_eyehelp_clock_in, R.string.txt_eyeHelpClockIn_newline),
-        Triple(HomeEntry.VISION_STANDARD, R.drawable.bg_vision_standard, R.string.txt_visionStandard_newline),
-    )
-    EyeHelpSectionCard {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            entries.forEach { (entry, icon, label) ->
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.clickable { onEntryClick(entry) },
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(48.dp)
-                            .clip(CircleShape)
-                            .background(Teal100),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Image(
-                            painter = painterResource(icon),
-                            contentDescription = stringResource(label),
-                            modifier = Modifier.size(32.dp),
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(EyeHelpSpacing.xs))
-                    Text(
-                        text = stringResource(label),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Neutral900,
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                        fontSize = 12.sp,
-                        lineHeight = 15.sp,
-                    )
-                }
+        } else {
+            items(homeArticles, key = { it.remoteId }) { article ->
+                ArticleRow(article = article, onClick = { onArticleClick(article) })
             }
         }
     }
 }
 
-/** 自助功能：彩色大卡片入口 */
 @Composable
-private fun SelfHelpCard(onEntryClick: (HomeEntry) -> Unit) {
-    val entries = listOf(
-        SelfHelpEntry(HomeEntry.DATA_COLLECTION, SkyDeep, R.drawable.bg_data_collection, R.string.txt_dataCollection, R.string.abstract_dataCollection),
-        SelfHelpEntry(HomeEntry.HEALTH_ASSESSMENT, SkyDark, R.drawable.bg_health_self_assessment, R.string.txt_healthSelfAssessment_newline, R.string.abstract_healthSelfAssessment),
-        SelfHelpEntry(HomeEntry.DATA_MONITORING, LeafGreen, R.drawable.bg_data_monitoring, R.string.txt_dataMonitoring, R.string.abstract_dataMonitoring),
-        SelfHelpEntry(HomeEntry.APPOINTMENT, SoftPurple, R.drawable.bg_online_booking, R.string.txt_onlineBooking, R.string.abstract_onlineBooking),
-    )
-    EyeHelpSectionCard(title = stringResource(R.string.txt_selfHelpFunction)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(EyeHelpSpacing.sm)) {
-            entries.forEach { entry ->
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(98.dp)
-                        .clip(EyeHelpShapes.medium)
-                        .background(entry.color)
-                        .clickable { onEntryClick(entry.entry) }
-                        .padding(vertical = EyeHelpSpacing.sm),
-                ) {
-                    Image(
-                        painter = painterResource(entry.icon),
-                        contentDescription = stringResource(entry.title),
-                        modifier = Modifier.size(36.dp),
+private fun VisionSummarySection(
+    record: VisionRecordDto?,
+    loaded: Boolean,
+    onRecordVision: () -> Unit,
+    onOpenRecords: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Teal100.copy(alpha = 0.32f))
+            .padding(horizontal = EyeHelpSpacing.screenHorizontal, vertical = EyeHelpSpacing.lg),
+    ) {
+        SectionTitleRow(
+            title = stringResource(R.string.home_vision_title),
+            action = stringResource(R.string.home_view_records),
+            onAction = onOpenRecords,
+        )
+        Spacer(modifier = Modifier.height(EyeHelpSpacing.md))
+        when {
+            record != null -> {
+                Text(
+                    text = stringResource(R.string.home_latest_date, formatRecordDate(record.measuredAt)),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Neutral500,
+                )
+                Spacer(modifier = Modifier.height(EyeHelpSpacing.sm))
+                Text(
+                    text = stringResource(R.string.txt_visualAcuity),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Neutral500,
+                )
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    HomeEyeValue(
+                        label = stringResource(R.string.vision_left_eye_label),
+                        value = record.visualAcuityLeft,
+                        modifier = Modifier.weight(1f),
                     )
-                    Spacer(modifier = Modifier.height(EyeHelpSpacing.xs))
-                    Text(
-                        text = stringResource(entry.title),
-                        color = Color.White,
-                        fontSize = 12.sp,
-                        lineHeight = 14.sp,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                    )
-                    Text(
-                        text = stringResource(entry.description),
-                        color = Color(0xCCFFFFFF),
-                        fontSize = 10.sp,
-                        lineHeight = 12.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                    HomeEyeValue(
+                        label = stringResource(R.string.vision_right_eye_label),
+                        value = record.visualAcuityRight,
+                        modifier = Modifier.weight(1f),
                     )
                 }
             }
+            loaded -> Text(
+                text = stringResource(R.string.home_vision_empty),
+                style = MaterialTheme.typography.bodyMedium,
+                color = Neutral500,
+            )
+            else -> Text(
+                text = stringResource(R.string.home_vision_loading),
+                style = MaterialTheme.typography.bodyMedium,
+                color = Neutral500,
+            )
         }
+        Text(
+            text = stringResource(R.string.home_record_vision),
+            style = MaterialTheme.typography.labelLarge,
+            color = Teal600,
+            modifier = Modifier
+                .clickable(onClick = onRecordVision)
+                .padding(vertical = EyeHelpSpacing.sm),
+        )
     }
 }
 
-private data class SelfHelpEntry(
-    val entry: HomeEntry,
-    val color: Color,
-    val icon: Int,
-    val title: Int,
-    val description: Int,
-)
-
-/** 区块标题行：标题 + 右侧“更多” */
 @Composable
-private fun SectionHeader(title: String, onMoreClick: (() -> Unit)? = null) {
+private fun HomeEyeValue(label: String, value: Double, modifier: Modifier = Modifier) {
+    Column(modifier = modifier) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodySmall,
+            color = Neutral500,
+        )
+        Text(
+            text = value.toString(),
+            style = MaterialTheme.typography.headlineSmall,
+            color = Teal600,
+        )
+    }
+}
+
+@Composable
+private fun EyeCareSummarySection(
+    completedTaskCount: Int,
+    totalTaskCount: Int,
+    onOpenEyeCare: () -> Unit,
+    onOpenAssessment: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = EyeHelpSpacing.screenHorizontal, vertical = EyeHelpSpacing.lg),
+    ) {
+        SectionTitleRow(
+            title = stringResource(R.string.home_eye_task_title),
+            action = stringResource(R.string.home_open_eye_care),
+            onAction = onOpenEyeCare,
+        )
+        Spacer(modifier = Modifier.height(EyeHelpSpacing.md))
+        if (totalTaskCount > 0) {
+            Text(
+                text = stringResource(
+                    R.string.home_eye_task_progress,
+                    completedTaskCount,
+                    totalTaskCount,
+                ),
+                style = MaterialTheme.typography.bodyLarge,
+                color = Neutral900,
+            )
+            Spacer(modifier = Modifier.height(EyeHelpSpacing.sm))
+            LinearProgressIndicator(
+                progress = { completedTaskCount.toFloat() / totalTaskCount },
+                modifier = Modifier.fillMaxWidth(),
+                color = Teal500,
+            )
+        } else {
+            Text(
+                text = stringResource(R.string.home_eye_task_empty),
+                style = MaterialTheme.typography.bodyMedium,
+                color = Neutral500,
+            )
+        }
+        Text(
+            text = stringResource(R.string.home_assessment),
+            style = MaterialTheme.typography.labelLarge,
+            color = Teal600,
+            modifier = Modifier
+                .clickable(onClick = onOpenAssessment)
+                .padding(vertical = EyeHelpSpacing.sm),
+        )
+    }
+}
+
+@Composable
+private fun SectionTitleRow(
+    title: String,
+    action: String,
+    onAction: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            color = Neutral900,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            text = action,
+            style = MaterialTheme.typography.labelLarge,
+            color = Teal600,
+            modifier = Modifier
+                .clickable(onClick = onAction)
+                .padding(vertical = EyeHelpSpacing.xs),
+        )
+    }
+}
+
+@Composable
+private fun SectionHeader(title: String, onMoreClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -310,84 +304,62 @@ private fun SectionHeader(title: String, onMoreClick: (() -> Unit)? = null) {
             color = Neutral900,
             modifier = Modifier.weight(1f),
         )
-        if (onMoreClick != null) {
-            Text(
-                text = stringResource(R.string.txt_more),
-                style = MaterialTheme.typography.bodySmall,
-                color = Neutral500,
-                modifier = Modifier.clickable(onClick = onMoreClick),
-            )
-        }
+        Text(
+            text = stringResource(R.string.txt_more),
+            style = MaterialTheme.typography.bodySmall,
+            color = Neutral500,
+            modifier = Modifier.clickable(onClick = onMoreClick),
+        )
     }
 }
 
-/** 文章行：缩略图 + 标题 + 摘要 */
 @Composable
 private fun ArticleRow(article: Article, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = EyeHelpSpacing.screenHorizontal)
-            .clip(EyeHelpShapes.medium)
-            .background(Color.White)
-            .clickable(onClick = onClick)
-            .padding(EyeHelpSpacing.md),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Image(
-            painter = painterResource(article.imageId),
-            contentDescription = article.title,
-            contentScale = ContentScale.Crop,
+    Column {
+        Row(
             modifier = Modifier
-                .size(width = 96.dp, height = 64.dp)
-                .clip(EyeHelpShapes.small),
-        )
-        Spacer(modifier = Modifier.width(EyeHelpSpacing.md))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = article.title,
-                style = MaterialTheme.typography.bodyLarge,
-                color = Neutral900,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .padding(horizontal = EyeHelpSpacing.screenHorizontal, vertical = EyeHelpSpacing.md),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Image(
+                painter = painterResource(article.imageId),
+                contentDescription = article.title,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(width = 104.dp, height = 70.dp)
+                    .clip(EyeHelpShapes.medium),
             )
-            Spacer(modifier = Modifier.height(EyeHelpSpacing.xs))
-            Text(
-                text = article.abstract,
-                style = MaterialTheme.typography.bodySmall,
-                color = Neutral400,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
-    Spacer(modifier = Modifier.height(EyeHelpSpacing.sm))
-}
-
-/** 首页统一的白色卡片容器：圆角、内边距与间距按设计规范取值 */
-@Composable
-private fun EyeHelpSectionCard(
-    title: String? = null,
-    content: @Composable () -> Unit,
-) {
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = EyeHelpSpacing.md, vertical = EyeHelpSpacing.sm),
-        shape = EyeHelpShapes.large,
-        color = Color.White,
-        shadowElevation = 2.dp,
-    ) {
-        Column(modifier = Modifier.padding(EyeHelpSpacing.cardPadding)) {
-            if (title != null) {
+            Spacer(modifier = Modifier.width(EyeHelpSpacing.md))
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium,
+                    text = article.title,
+                    style = MaterialTheme.typography.bodyLarge,
                     color = Neutral900,
-                    modifier = Modifier.padding(bottom = EyeHelpSpacing.md),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(modifier = Modifier.height(EyeHelpSpacing.xs))
+                Text(
+                    text = article.abstract,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Neutral400,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
-            content()
         }
+        HorizontalDivider(
+            modifier = Modifier.padding(start = 136.dp),
+            thickness = 1.dp,
+            color = Neutral100,
+        )
     }
 }
+
+private fun formatRecordDate(raw: String): String =
+    runCatching { HOME_DATE_FORMATTER.format(Instant.parse(raw)) }.getOrDefault(raw)
+
+private val HOME_DATE_FORMATTER: DateTimeFormatter =
+    DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneId.systemDefault())

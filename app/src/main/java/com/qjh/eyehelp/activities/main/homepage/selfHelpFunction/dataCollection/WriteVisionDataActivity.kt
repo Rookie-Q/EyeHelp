@@ -54,6 +54,7 @@ class WriteVisionDataActivity : BaseActivity() {
                                 this@WriteVisionDataActivity,
                                 getString(R.string.txt_visionRecordSaved),
                             )
+                            setResult(RESULT_OK)
                             finish()
                         }
                     }

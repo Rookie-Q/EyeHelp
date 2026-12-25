@@ -275,57 +275,6 @@ class BusinessFlowTest {
     }
 
     @Test
-    fun `myopia prediction is calculated on the server`() {
-        val token = registerUser()
-        val otherToken = registerUser()
-
-        val none = get("/api/v1/myopia-predictions/latest", otherToken)
-        assertEquals(200, none.statusCode())
-        assertEquals("false", read(none.body(), "$.data.predicted"))
-
-        val submitted = post(
-            "/api/v1/myopia-predictions",
-            """{"initialAge":10,"initialDegree":300,"intervention":"COMPREHENSIVE","habitLevel":"GOOD"}""",
-            token,
-        )
-        assertEquals(201, submitted.statusCode())
-        // 300 度以上基准年增长 75，综合防控系数 0.6，习惯良 1.0，四舍五入到 5 => 45
-        assertEquals("45", read(submitted.body(), "$.data.annualProgression"))
-        assertEquals("345", read(submitted.body(), "$.data.predictedDegreeNextYear"))
-        assertEquals("660", read(submitted.body(), "$.data.predictedDegreeAt18"))
-        assertEquals("高", read(submitted.body(), "$.data.riskLevel"))
-        assertEquals("13", read(submitted.body(), "$.data.ages.length()"))
-        // 6-9 岁尚未近视，保持初始度数；18 岁为 300 + 45 × 8
-        assertEquals("300", read(submitted.body(), "$.data.predictedSeries[0]"))
-        assertEquals("660", read(submitted.body(), "$.data.predictedSeries[12]"))
-        // 基准曲线按无干预年增长 75 计算
-        assertEquals("900", read(submitted.body(), "$.data.baselineSeries[12]"))
-
-        val latest = get("/api/v1/myopia-predictions/latest", token)
-        assertEquals(200, latest.statusCode())
-        assertEquals("true", read(latest.body(), "$.data.predicted"))
-        assertEquals("45", read(latest.body(), "$.data.prediction.annualProgression"))
-
-        // 他人看不到该记录
-        val otherLatest = get("/api/v1/myopia-predictions/latest", otherToken)
-        assertEquals("false", read(otherLatest.body(), "$.data.predicted"))
-
-        // 年龄与度数越界返回 400
-        val invalidAge = post(
-            "/api/v1/myopia-predictions",
-            """{"initialAge":5,"initialDegree":300,"intervention":"COMPREHENSIVE","habitLevel":"GOOD"}""",
-            token,
-        )
-        assertEquals(400, invalidAge.statusCode())
-        val invalidDegree = post(
-            "/api/v1/myopia-predictions",
-            """{"initialAge":10,"initialDegree":1200,"intervention":"COMPREHENSIVE","habitLevel":"GOOD"}""",
-            token,
-        )
-        assertEquals(400, invalidDegree.statusCode())
-    }
-
-    @Test
     fun `profile can be read and updated`() {
         val token = registerUser()
 

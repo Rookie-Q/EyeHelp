@@ -37,26 +37,10 @@
         <activity android:name=".activities.main.personal.EditUserInfoActivity" />
         <activity android:name=".activities.main.personal.FeedbackActivity" />
         <activity android:name=".activities.main.personal.SystemSettingActivity" />
-        <activity android:name=".activities.main.homepage.selfHelpFunction.HealthSelfAssessmentActivity" /> <!-- 上面已检查 -->
-        <activity android:name=".activities.main.homepage.selfHelpFunction.dataMonitoring.MyopiaPredictionResultActivity" />
-        <activity android:name=".activities.main.visionRecords.EyeHealthDevelopmentRecordsActivity" />
-        <activity android:name=".activities.main.visionRecords.RefractiveInterventionRecordsActivity" />
-        <activity android:name=".activities.main.visionRecords.VisionHealthRecordsActivity" />
-        <activity android:name=".activities.main.appointment.AppointmentDetailsActivity" />
+        <activity android:name=".activities.main.homepage.selfHelpFunction.HealthSelfAssessmentActivity" />
         <activity android:name=".activities.main.homepage.selfHelpFunction.dataCollection.WriteVisionDataActivity" />
-        <activity android:name=".activities.main.homepage.selfHelpFunction.dataCollection.DataCollectionActivity" />
         <activity android:name=".activities.main.homepage.basicFunction.clockIn.AddClockInTaskActivity" />
         <activity android:name=".activities.main.homepage.basicFunction.clockIn.ClockInTaskDetailsActivity" />
-        <activity android:name=".activities.main.homepage.basicFunction.clockIn.ClockInActivity" />
-        <activity android:name=".activities.main.homepage.basicFunction.medicinePrescription.MedicinePrescriptionDetailsActivity" />
-        <activity android:name=".activities.main.homepage.basicFunction.medicinePrescription.MedicinePrescriptionActivity" />
-        <activity android:name=".activities.main.homepage.basicFunction.visionCenter.VisionCenterActivity" />
-        <activity android:name=".activities.main.appointment.AppointmentActivity" />
-        <activity android:name=".activities.main.homepage.selfHelpFunction.dataMonitoring.MyopiaPredictionActivity" />
-        <activity android:name=".activities.main.homepage.selfHelpFunction.dataMonitoring.DataMonitoringActivity" />
-        <activity android:name=".activities.main.homepage.basicFunction.visionStandard.VisionStandard2Activity" />
-        <activity android:name=".activities.main.homepage.basicFunction.visionStandard.VisionStandard1Activity" />
-        <activity android:name=".activities.main.homepage.basicFunction.visionStandard.VisionStandardActivity" />
     </application>
 
 </manifest>

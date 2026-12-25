@@ -21,7 +21,6 @@ tags:
   - name: Feedback
   - name: ClockIn
   - name: HealthAssessment
-  - name: MyopiaPrediction
   - name: Admin
 security:
   - bearerAuth: []
@@ -552,46 +551,6 @@ paths:
       responses:
         '200':
           description: data 为 `{assessed, score, level, createdAt}`；未测评时 assessed=false
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiResponse'
-  /api/v1/myopia-predictions:
-    post:
-      tags: [MyopiaPrediction]
-      summary: 提交近视预测
-      description: |
-        服务端根据初始年龄、初始度数、干预手段与用眼习惯推算年度进展并保存。
-        - 基准年增长：低于 100 度 25、100-299 度 50、300 度及以上 75
-        - 用眼习惯系数：优 0.8、良 1.0、中 1.2、差 1.4
-        - 干预手段系数：视功能训练 0.85、角膜塑形镜训练 0.7、眼轴防控训练 0.75、综合防控训练 0.6
-        - 年度进展四舍五入到 5 度；预测曲线覆盖 6-18 岁
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/MyopiaPredictionRequest'
-      responses:
-        '201':
-          description: 已保存，data 为 MyopiaPredictionView
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiResponse'
-        '400':
-          description: 年龄或度数越界
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApiResponse'
-  /api/v1/myopia-predictions/latest:
-    get:
-      tags: [MyopiaPrediction]
-      summary: 查询最近一次近视预测
-      responses:
-        '200':
-          description: data 为 `{predicted, prediction}`；未预测时 predicted=false
           content:
             application/json:
               schema:
@@ -1447,66 +1406,3 @@ components:
           maxItems: 50
           items:
             $ref: '#/components/schemas/HealthAnswer'
-    MyopiaPredictionRequest:
-      type: object
-      required: [initialAge, initialDegree, intervention, habitLevel]
-      properties:
-        initialAge:
-          type: integer
-          minimum: 6
-          maximum: 16
-          description: 初始近视年龄（周岁）
-        initialDegree:
-          type: integer
-          minimum: 0
-          maximum: 1000
-          description: 初始近视度数（区间取中值）
-        intervention:
-          type: string
-          enum: [VISION_TRAINING, ORTHOKERATOLOGY, AXIAL_CONTROL, COMPREHENSIVE]
-        habitLevel:
-          type: string
-          enum: [EXCELLENT, GOOD, FAIR, POOR]
-    MyopiaPredictionView:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-        initialAge:
-          type: integer
-        initialDegree:
-          type: integer
-        intervention:
-          type: string
-        habitLevel:
-          type: string
-        annualProgression:
-          type: integer
-          description: 干预后年度进展（度）
-        predictedDegreeNextYear:
-          type: integer
-        predictedDegreeAt18:
-          type: integer
-        riskLevel:
-          type: string
-          enum: [低, 中, 高]
-          description: 依据 18 岁预测度数划分，低于 300 为低、300-599 为中、600 及以上为高
-        ages:
-          type: array
-          items:
-            type: integer
-          description: 预测曲线年龄轴，固定为 6-18
-        baselineSeries:
-          type: array
-          items:
-            type: integer
-          description: 未干预基准度数曲线
-        predictedSeries:
-          type: array
-          items:
-            type: integer
-          description: 干预后预测度数曲线
-        createdAt:
-          type: string
-          format: date-time

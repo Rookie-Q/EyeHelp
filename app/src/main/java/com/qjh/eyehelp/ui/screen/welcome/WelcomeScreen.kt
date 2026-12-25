@@ -46,7 +46,7 @@ private data class WelcomePage(
 private val pages = listOf(
     WelcomePage(
         backgroundRes = R.color.colorPrimaryGreen,
-        imageRes = R.mipmap.ic_eyehelp_logo,
+        imageRes = R.drawable.bg_eyehelp_logo,
         titleRes = R.string.app_name_translatable,
     ),
     WelcomePage(
@@ -139,9 +139,7 @@ private fun WelcomePageItem(page: WelcomePage) {
                 painter = painterResource(page.imageRes),
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(if (hasDescription) 200.dp else 120.dp),
+                modifier = Modifier.size(200.dp),
             )
         }
         Text(

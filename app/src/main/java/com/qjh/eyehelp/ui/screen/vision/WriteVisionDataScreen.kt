@@ -9,11 +9,14 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,15 +34,16 @@ import com.qjh.eyehelp.R
 import com.qjh.eyehelp.ui.components.EyeHelpBackTopBar
 import com.qjh.eyehelp.ui.components.EyeHelpPrimaryButton
 import com.qjh.eyehelp.ui.components.EyeHelpTextField
+import com.qjh.eyehelp.ui.theme.EyeHelpShapes
 import com.qjh.eyehelp.ui.theme.EyeHelpSpacing
 import com.qjh.eyehelp.ui.theme.Neutral100
 import com.qjh.eyehelp.ui.theme.Neutral50
+import com.qjh.eyehelp.ui.theme.Neutral500
 import com.qjh.eyehelp.ui.theme.Neutral900
+import com.qjh.eyehelp.ui.theme.Red500
+import com.qjh.eyehelp.ui.theme.White
 
-/**
- * 填写视力数据的表单：四组左右眼原始输入文本，留空表示未填写。
- * 文本到数值的转换与校验分别由 Activity、WriteVisionDataViewModel 处理。
- */
+/** 填写视力数据的原始输入，留空表示该项目未检查。 */
 data class VisionDataForm(
     val visualAcuityLeft: String = "",
     val visualAcuityRight: String = "",
@@ -51,10 +55,7 @@ data class VisionDataForm(
     val intraocularPressureRight: String = "",
 )
 
-/**
- * 填写视力数据：四组（裸眼视力 / 矫正视力 / 眼轴长度 / 眼压）左右眼输入 + 提交。
- * 只负责收集输入与渲染，提交与必填校验交给 WriteVisionDataViewModel。
- */
+/** 单组表单容器、明确必填项、数值示例和单位，提交按钮固定在底部。 */
 @Composable
 fun WriteVisionDataScreen(
     submitting: Boolean,
@@ -73,7 +74,8 @@ fun WriteVisionDataScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Neutral50),
+            .background(Neutral50)
+            .imePadding(),
     ) {
         EyeHelpBackTopBar(
             title = stringResource(R.string.txt_writeVisionData),
@@ -85,83 +87,140 @@ fun WriteVisionDataScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = EyeHelpSpacing.screenHorizontal),
         ) {
-            Spacer(modifier = Modifier.height(EyeHelpSpacing.xl))
-            MetricGroup(
-                titleRes = R.string.txt_visualAcuity,
-                left = visualAcuityLeft,
-                onLeftChange = { visualAcuityLeft = it },
-                right = visualAcuityRight,
-                onRightChange = { visualAcuityRight = it },
+            Text(
+                text = stringResource(R.string.vision_form_intro),
+                style = MaterialTheme.typography.bodyMedium,
+                color = Neutral500,
+                modifier = Modifier.padding(vertical = EyeHelpSpacing.lg),
             )
-            GroupDivider()
-            MetricGroup(
-                titleRes = R.string.txt_correctedVision,
-                left = correctedVisionLeft,
-                onLeftChange = { correctedVisionLeft = it },
-                right = correctedVisionRight,
-                onRightChange = { correctedVisionRight = it },
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = EyeHelpShapes.large,
+                color = White,
+            ) {
+                Column {
+                    MetricGroup(
+                        titleRes = R.string.txt_visualAcuity,
+                        hintRes = R.string.vision_form_acuity_hint,
+                        required = true,
+                        left = visualAcuityLeft,
+                        onLeftChange = { visualAcuityLeft = it },
+                        right = visualAcuityRight,
+                        onRightChange = { visualAcuityRight = it },
+                        placeholder = "0.8",
+                    )
+                    GroupDivider()
+                    MetricGroup(
+                        titleRes = R.string.txt_correctedVision,
+                        hintRes = R.string.vision_form_optional_hint,
+                        left = correctedVisionLeft,
+                        onLeftChange = { correctedVisionLeft = it },
+                        right = correctedVisionRight,
+                        onRightChange = { correctedVisionRight = it },
+                        placeholder = "1.0",
+                    )
+                    GroupDivider()
+                    MetricGroup(
+                        titleRes = R.string.txt_axialLength,
+                        hintRes = R.string.vision_form_axial_hint,
+                        left = axialLengthLeft,
+                        onLeftChange = { axialLengthLeft = it },
+                        right = axialLengthRight,
+                        onRightChange = { axialLengthRight = it },
+                        placeholder = "23.4",
+                        unit = "mm",
+                    )
+                    GroupDivider()
+                    MetricGroup(
+                        titleRes = R.string.txt_intraocularPressure,
+                        hintRes = R.string.vision_form_pressure_hint,
+                        left = intraocularPressureLeft,
+                        onLeftChange = { intraocularPressureLeft = it },
+                        right = intraocularPressureRight,
+                        onRightChange = { intraocularPressureRight = it },
+                        placeholder = "15.0",
+                        unit = "mmHg",
+                    )
+                }
+            }
+            Text(
+                text = stringResource(R.string.vision_form_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = Neutral500,
+                modifier = Modifier.padding(vertical = EyeHelpSpacing.lg),
             )
-            GroupDivider()
-            MetricGroup(
-                titleRes = R.string.txt_axialLength,
-                left = axialLengthLeft,
-                onLeftChange = { axialLengthLeft = it },
-                right = axialLengthRight,
-                onRightChange = { axialLengthRight = it },
-            )
-            GroupDivider()
-            MetricGroup(
-                titleRes = R.string.txt_intraocularPressure,
-                left = intraocularPressureLeft,
-                onLeftChange = { intraocularPressureLeft = it },
-                right = intraocularPressureRight,
-                onRightChange = { intraocularPressureRight = it },
-            )
-            Spacer(modifier = Modifier.height(EyeHelpSpacing.xl))
         }
-        EyeHelpPrimaryButton(
-            text = stringResource(R.string.txt_submit),
-            onClick = {
-                onSubmit(
-                    VisionDataForm(
-                        visualAcuityLeft = visualAcuityLeft,
-                        visualAcuityRight = visualAcuityRight,
-                        correctedVisionLeft = correctedVisionLeft,
-                        correctedVisionRight = correctedVisionRight,
-                        axialLengthLeft = axialLengthLeft,
-                        axialLengthRight = axialLengthRight,
-                        intraocularPressureLeft = intraocularPressureLeft,
-                        intraocularPressureRight = intraocularPressureRight,
+        Surface(
+            color = White,
+            shadowElevation = 8.dp,
+        ) {
+            EyeHelpPrimaryButton(
+                text = stringResource(R.string.txt_submit),
+                onClick = {
+                    onSubmit(
+                        VisionDataForm(
+                            visualAcuityLeft = visualAcuityLeft,
+                            visualAcuityRight = visualAcuityRight,
+                            correctedVisionLeft = correctedVisionLeft,
+                            correctedVisionRight = correctedVisionRight,
+                            axialLengthLeft = axialLengthLeft,
+                            axialLengthRight = axialLengthRight,
+                            intraocularPressureLeft = intraocularPressureLeft,
+                            intraocularPressureRight = intraocularPressureRight,
+                        ),
+                    )
+                },
+                loading = submitting,
+                modifier = Modifier
+                    .navigationBarsPadding()
+                    .padding(
+                        horizontal = EyeHelpSpacing.screenHorizontal,
+                        vertical = EyeHelpSpacing.md,
                     ),
-                )
-            },
-            loading = submitting,
-            modifier = Modifier.padding(
-                horizontal = EyeHelpSpacing.screenHorizontal,
-                vertical = EyeHelpSpacing.lg,
-            ),
-        )
+            )
+        }
     }
 }
 
-/** 一组指标：居中标题 + 左右眼两个输入框 */
 @Composable
 private fun MetricGroup(
     @StringRes titleRes: Int,
+    @StringRes hintRes: Int,
     left: String,
     onLeftChange: (String) -> Unit,
     right: String,
     onRightChange: (String) -> Unit,
+    placeholder: String,
+    required: Boolean = false,
+    unit: String? = null,
 ) {
-    Column(modifier = Modifier.fillMaxWidth()) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(EyeHelpSpacing.lg),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = stringResource(titleRes),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = Neutral900,
+            )
+            if (required) {
+                Text(
+                    text = " *",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Red500,
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(EyeHelpSpacing.xs))
         Text(
-            text = stringResource(titleRes),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            color = Neutral900,
-            modifier = Modifier.align(Alignment.CenterHorizontally),
+            text = stringResource(hintRes),
+            style = MaterialTheme.typography.bodySmall,
+            color = Neutral500,
         )
-        Spacer(modifier = Modifier.height(EyeHelpSpacing.sm))
+        Spacer(modifier = Modifier.height(EyeHelpSpacing.md))
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(EyeHelpSpacing.md),
@@ -169,25 +228,30 @@ private fun MetricGroup(
             EyeField(
                 value = left,
                 onValueChange = onLeftChange,
-                label = stringResource(R.string.txt_leftEye),
+                label = stringResource(R.string.vision_left_eye_label),
+                placeholder = placeholder,
+                unit = unit,
                 modifier = Modifier.weight(1f),
             )
             EyeField(
                 value = right,
                 onValueChange = onRightChange,
-                label = stringResource(R.string.txt_rightEye),
+                label = stringResource(R.string.vision_right_eye_label),
+                placeholder = placeholder,
+                unit = unit,
                 modifier = Modifier.weight(1f),
             )
         }
     }
 }
 
-/** 数值输入框：仅小数键盘，未填写时显示“empty”占位 */
 @Composable
 private fun EyeField(
     value: String,
     onValueChange: (String) -> Unit,
     label: String,
+    placeholder: String,
+    unit: String?,
     modifier: Modifier = Modifier,
 ) {
     EyeHelpTextField(
@@ -195,16 +259,25 @@ private fun EyeField(
         onValueChange = onValueChange,
         label = label,
         modifier = modifier,
-        placeholder = stringResource(R.string.txt_empty),
+        placeholder = placeholder,
         keyboardType = KeyboardType.Decimal,
         imeAction = ImeAction.Next,
+        trailingContent = unit?.let { unitText ->
+            {
+                Text(
+                    text = unitText,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Neutral500,
+                )
+            }
+        },
     )
 }
 
 @Composable
 private fun GroupDivider() {
     HorizontalDivider(
-        modifier = Modifier.padding(vertical = EyeHelpSpacing.lg),
+        modifier = Modifier.padding(horizontal = EyeHelpSpacing.lg),
         thickness = 1.dp,
         color = Neutral100,
     )

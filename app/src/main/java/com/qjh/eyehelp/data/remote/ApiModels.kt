@@ -250,37 +250,6 @@ data class HealthAssessmentStatusDto(
 )
 
 @Serializable
-data class MyopiaPredictionBody(
-    val initialAge: Int,
-    val initialDegree: Int,
-    val intervention: String,
-    val habitLevel: String,
-)
-
-@Serializable
-data class MyopiaPredictionDto(
-    val id: Long = 0,
-    val initialAge: Int = 0,
-    val initialDegree: Int = 0,
-    val intervention: String = "",
-    val habitLevel: String = "",
-    val annualProgression: Int = 0,
-    val predictedDegreeNextYear: Int = 0,
-    val predictedDegreeAt18: Int = 0,
-    val riskLevel: String = "",
-    val ages: List<Int> = emptyList(),
-    val baselineSeries: List<Int> = emptyList(),
-    val predictedSeries: List<Int> = emptyList(),
-    val createdAt: String = "",
-)
-
-@Serializable
-data class MyopiaPredictionStatusDto(
-    val predicted: Boolean = false,
-    val prediction: MyopiaPredictionDto? = null,
-)
-
-@Serializable
 data class SmsSendBody(
     val phone: String,
     val purpose: String,

@@ -31,9 +31,9 @@
 
     <!-- Compose 登录页 -->
     <string name="login_welcome_title">欢迎回来</string>
-    <string name="login_welcome_subtitle">登录后继续守护你的视力健康</string>
+    <string name="login_welcome_subtitle">登录后继续守护您的视力健康</string>
     <string name="login_form_title">手机号登录</string>
-    <string name="login_form_subtitle">我们将发送 6 位验证码确认你的身份，未注册的号码将自动创建账号</string>
+    <string name="login_form_subtitle">我们将发送 6 位验证码确认您的身份，未注册的号码将自动创建账号</string>
     <string name="login_phone_placeholder">请输入 11 位手机号</string>
     <string name="login_countdown_seconds">%1$d 秒后重发</string>
     <string name="login_country_code">中国大陆 +86</string>
@@ -46,7 +46,7 @@
     <string name="login_agreement_connector">和</string>
     <string name="login_agreement_privacy">《隐私政策》</string>
     <string name="agreement_sheet_title">请先同意协议</string>
-    <string name="agreement_sheet_message">为保护你的个人信息安全，请阅读并同意《用户协议》和《隐私政策》后继续使用。</string>
+    <string name="agreement_sheet_message">为保护您的个人信息安全，请阅读并同意《用户协议》和《隐私政策》后继续使用。</string>
     <string name="agreement_sheet_agree">同意并继续</string>
     <string name="agreement_sheet_disagree">暂不同意</string>
     <string name="profile_setup_title">完善个人信息</string>
@@ -55,30 +55,34 @@
     <string name="picker_age_title">选择年龄</string>
     <string name="picker_confirm">确定</string>
 
-    <!-- 视光档案页说明文案 -->
-    <string name="visionRecords_intro_title">三类档案</string>
-    <string name="visionRecords_intro_desc">档案数据来自医院检查结果，按检查时间归档；未做过的检查项目会保持为空。</string>
-    <string name="visionRecords_health_desc">视力、矫正视力、眼轴与眼压记录</string>
-    <string name="visionRecords_refractive_desc">屈光度、干预方案与复查记录</string>
-    <string name="visionRecords_development_desc">各年龄段的眼健康发育参考</string>
     <string name="visionRecords_template_note">上图为档案模板示意，实际数据以医院检查结果为准。</string>
 
-    <!-- 协议全文：登录前需要用户明确同意 -->
+    <!-- 协议全文：摘要帮助阅读，完整条款按主题分节 -->
+    <string name="agreement_effective_date">更新日期：2026年12月23日</string>
+    <string name="agreement_summary_title">阅读摘要</string>
+    <string name="agreement_user_intro">欢迎使用 EyeHelp。本协议说明您使用账号、视力档案、护眼计划和科普内容时的权利与责任。勾选同意或继续使用服务前，请仔细阅读本协议与《隐私政策》。</string>
+    <string name="agreement_user_summary">请妥善保管账号；未成年人应取得监护人同意；视力和趋势内容仅供健康管理参考，不构成诊断或治疗；您可通过意见反馈联系我们或申请注销账号。本摘要仅便于阅读，具体以完整条款为准。</string>
+    <string name="agreement_privacy_intro">本政策说明 EyeHelp 如何收集、使用、保存和保护您的个人信息，以及您可以行使的权利。视力、眼轴、眼压等属于健康相关信息，请仅在本人或监护人同意的情况下录入。</string>
+    <string name="agreement_privacy_summary">我们为账号登录、视力档案和护眼计划处理必要信息，不出售个人信息，也不将视力数据用于广告投放。您可以查询、更正信息，并通过意见反馈申请导出或删除数据。本摘要仅便于阅读，具体以完整条款为准。</string>
     <string-array name="agreement_user_items">
-        <item>本应用面向青少年视力健康管理，提供视力数据记录、护眼打卡与科普内容等服务。</item>
-        <item>请使用本人或监护人同意的手机号注册，并对账号下发生的操作负责。</item>
-        <item>你录入的视力数据仅供健康管理参考，不能替代医院的诊断与治疗。</item>
-        <item>请勿利用本应用发布违法、虚假或侵犯他人权益的内容。</item>
-        <item>我们可能因功能升级调整服务内容，重大变更会在应用内提前提示。</item>
-        <item>你可随时通过意见反馈联系我们，或申请注销账号。</item>
+        <item>服务与协议\n本协议适用于 EyeHelp 移动应用及其提供的账号、视力记录、趋势参考、护眼打卡、健康自评和科普内容服务。您勾选同意或实际使用服务，即表示已阅读并接受本协议。</item>
+        <item>账号与监护\n您应使用本人或经监护人同意的手机号注册，提供真实、准确的资料，并妥善保管验证码与登录状态。未成年人应在监护人阅读并同意本协议后使用，账号下发生的操作由您或依法承担监护职责的人负责。</item>
+        <item>健康服务边界\n您录入的数据和据此展示的变化仅用于个人健康管理参考。应用不提供医学诊断、处方或治疗建议，也不保证视力改善结果。如有视力下降、眼部不适或其他异常，请及时咨询专业眼科医师。</item>
+        <item>您的内容与使用规范\n请确保录入和提交的内容合法、真实，不侵犯他人权益。请勿利用本应用发布违法信息、干扰服务运行、未经授权访问他人数据，或从事其他损害本应用及其他用户的行为。</item>
+        <item>服务变更与中断\n我们可能因功能升级、维护或安全原因调整、暂停部分服务，并会在合理范围内提前提示重大变更。因网络故障、设备原因或不可抗力造成的中断，我们会尽力恢复服务。</item>
+        <item>账号退出与注销\n您可以在系统设置中退出登录，并可通过意见反馈申请注销账号。为防止误操作，我们可能需要核验身份；注销后的个人信息按照《隐私政策》处理。</item>
+        <item>联系我们\n如您对本协议、账号或服务有疑问，可通过“个人中心－意见反馈”联系我们。涉及账号或数据操作时，请使用能够接收回复的登录账号提交请求。</item>
     </string-array>
     <string-array name="agreement_privacy_items">
-        <item>我们仅收集手机号用于账号识别与登录验证。</item>
-        <item>姓名、年龄、性别用于生成贴合年龄段的护眼建议，你可以随时修改。</item>
-        <item>视力数据仅保存在服务端你的个人档案中，不会用于广告投放。</item>
-        <item>验证码仅用于本次身份校验，校验完成后立即失效。</item>
-        <item>我们采用加密传输与访问控制保护数据，不会向第三方出售你的信息。</item>
-        <item>你可通过意见反馈申请导出或删除个人数据。</item>
+        <item>我们收集的信息\n为提供核心功能，我们会处理您的手机号；您主动填写的姓名、年龄、性别和头像；裸眼视力、矫正视力、眼轴、眼压及检查时间；护眼任务与打卡记录、健康自评结果，以及您提交的意见反馈。</item>
+        <item>信息使用目的\n手机号用于账号识别和验证码登录；资料与视力记录用于展示个人档案和已记录数据的变化；任务、打卡和自评信息用于提供护眼计划；反馈内容用于处理您的问题和改进服务。</item>
+        <item>设备权限\n只有在您主动选择头像时，应用才读取您选中的图片。您可以在系统设置中管理相关权限，拒绝某项权限不会影响无关功能。我们不会主动获取您的通讯录、精确位置或麦克风内容。</item>
+        <item>共享与委托处理\n为完成验证码登录，短信发送通道需要处理您的手机号和验证码。除此之外，除非取得您的授权或法律法规另有要求，我们不会向第三方提供可识别您身份的信息，也不会出售您的个人信息。</item>
+        <item>存储与安全\n信息保存在为您分配的账号档案中，我们通过身份认证、登录状态校验和访问控制等措施防止未经授权的访问。互联网传输和存储无法保证绝对安全，请勿提交与功能无关的敏感信息。</item>
+        <item>保存期限\n我们在账号存续期间保存实现服务所必需的数据。您申请注销或删除后，我们会在完成身份核验后处理；法律法规另有要求，或为处理争议确需保留的除外。</item>
+        <item>您的权利\n您可以在应用内查看和更正个人资料、查看视力及护眼记录，也可以通过意见反馈申请导出、删除相关信息或注销账号。我们会在核验身份后处理您的请求。</item>
+        <item>未成年人保护\n未成年人应在监护人同意和指导下使用本应用。监护人如对未成年人的个人信息处理有疑问，或需要查询、更正、删除相关信息，可通过意见反馈联系我们。</item>
+        <item>政策更新与联系\n政策发生实质变化时，我们会在应用内以合理方式提示，并在必要时重新取得您的同意。如您对本政策或个人信息处理有任何疑问，可通过“个人中心－意见反馈”联系我们。</item>
     </string-array>
 
     <!-- CaptchaLoginActivity.kt -->
@@ -110,8 +114,6 @@
     <plurals name="txt_clockInTask_targetMinutes">
         <item quantity="other">目标时长：%1$d 分钟</item>
     </plurals>
-    <string name="txt_acuityTrend">裸眼视力</string>
-    <string name="txt_axialTrend">眼轴长度</string>
     <string name="txt_dataMonitoringEmpty">暂无视力数据可供分析</string>
     <string name="txt_chartLeftEye">● 左眼</string>
     <string name="txt_chartRightEye">● 右眼</string>
@@ -123,9 +125,49 @@
 
     <!-- activity_base_home.xml -->
     <string name="txt_homepage">首页</string>
-    <string name="txt_visionRecords">视光档案</string>
+    <string name="txt_visionRecords">视力档案</string>
     <string name="txt_appointment">预约问诊</string>
     <string name="txt_personal">个人中心</string>
+    <string name="txt_eyeCarePlan">护眼计划</string>
+
+    <!-- 四模块首页与真实视力趋势 -->
+    <string name="home_vision_title">最近视力</string>
+    <string name="home_view_records">查看档案</string>
+    <string name="home_latest_date">最近记录：%1$s</string>
+    <string name="home_vision_empty">还没有视力记录，先记录一次检查结果吧。</string>
+    <string name="home_vision_loading">正在读取视力记录…</string>
+    <string name="home_record_vision">记录视力</string>
+    <string name="home_eye_task_title">今日护眼</string>
+    <string name="home_eye_task_progress">已完成 %1$d/%2$d 项</string>
+    <string name="home_eye_task_empty">添加适合的护眼任务，开始今天的打卡。</string>
+    <string name="home_open_eye_care">去打卡</string>
+    <string name="home_assessment">用眼习惯自评</string>
+    <string name="vision_record_add">新增视力记录</string>
+    <string name="vision_latest_title">最近一次检查</string>
+    <string name="vision_trend_title">已记录视力趋势</string>
+    <string name="vision_trend_reference_title">趋势参考</string>
+    <string name="vision_trend_insufficient">至少记录 3 次有效数据后，才会显示已记录数据的变化参考。</string>
+    <string name="vision_trend_summary">基于 %1$d 次记录，时间跨度 %2$d 天。与首次记录相比，左眼%3$s，右眼%4$s。</string>
+    <string name="vision_trend_disclaimer">这里仅描述已记录数据的变化，不预测未来度数，也不能替代眼科检查。</string>
+    <string name="vision_history_title">历史记录</string>
+    <string name="vision_change_stable">基本不变</string>
+    <string name="vision_change_up">上升 %1$s</string>
+    <string name="vision_change_down">下降 %1$s</string>
+    <string name="clockin_assessment_title">用眼习惯自评</string>
+    <string name="clockin_assessment_done">最近自评结果：%1$s，安排任务时可作参考。</string>
+    <string name="clockin_assessment_empty">完成自评后，可将结果作为安排护眼任务的参考。</string>
+    <string name="clockin_assessment_action">开始自评</string>
+    <string name="clockin_assessment_retry">重新自评</string>
+    <string name="clockin_empty_tasks">还没有护眼任务，先添加一个吧。</string>
+    <string name="home_articles_empty">暂无护眼资讯。</string>
+    <string name="vision_left_eye_label">左眼</string>
+    <string name="vision_right_eye_label">右眼</string>
+    <string name="vision_form_intro">请按照检查单填写。裸眼视力为必填项，其他项目未检查时可留空。</string>
+    <string name="vision_form_acuity_hint">请输入小数视力，例如 0.8。</string>
+    <string name="vision_form_optional_hint">未检查或不清楚时可留空。</string>
+    <string name="vision_form_axial_hint">请填写检查结果，单位为毫米。</string>
+    <string name="vision_form_pressure_hint">请填写检查结果，单位为 mmHg。</string>
+    <string name="vision_form_note">数据仅保存到您的个人视力档案，用于展示已记录数据的变化。</string>
 
     <!-- MessageCenterActivity.kt -->
     <string name="title_messageCenter">消息中心</string>
@@ -133,23 +175,8 @@
     <!-- MessageCenterScreen.kt -->
     <string name="txt_noMessage">暂无消息</string>
 
-    <!-- fragment_homepage -->
-    <string name="txt_visionCenter_newline">视光中心</string>
-    <string name="txt_medicinePrescription_newline">中药配伍</string>
-    <string name="txt_visionStandard_newline">视力标准</string>
-    <string name="txt_eyeHelpClockIn_newline">护眼打卡</string>
+    <!-- 首页文章 -->
     <string name="txt_more">更多</string>
-    <string name="txt_dataCollection">数据采集</string>
-    <string name="abstract_dataCollection">采集视力数据</string>
-    <string name="txt_healthSelfAssessment_newline">健康自评</string>
-    <string name="abstract_healthSelfAssessment">用眼习惯评价</string>
-    <string name="txt_dataMonitoring">数据监控</string>
-    <string name="abstract_dataMonitoring">分析预测数据</string>
-    <string name="txt_onlineBooking">在线预约</string>
-    <string name="abstract_onlineBooking">专家预约治疗</string>
-
-    <!-- HomepageFragment.kt -->
-    <string name="txt_selfHelpFunction">自助功能</string>
     <string name="txt_eyeHelpArticle">护眼资讯</string>
 
     <!-- item_article.xml -->
@@ -268,7 +295,7 @@
     <!-- HealthSelfAssessmentActivity.kt -->
     <string name="txt_healthSelfAssessment">健康自评</string>
     <string name="txt_eyeHabitAssessment">用眼习惯测评（计分）</string>
-    <string name="msg_evaluationCompleted">你已完成测评！\n总分为 </string>
+    <string name="msg_evaluationCompleted">您已完成测评！\n总分为 </string>
     <string name="txt_points">分</string>
     <string name="txt_retest">重新测评</string>
     <string name="txt_close">关闭</string>
@@ -277,35 +304,7 @@
     <string name="txt_yes">是</string>
     <string name="txt_no">否</string>
 
-    <!-- activity_data_monitoring.xml -->
-    <string name="txt_myopiaPrediction">近视预测</string>
-
-    <!-- DataMonitoringActivity.kt -->
-    <string name="title_dataMonitoring">数据监控</string>
-
-    <!-- activity_myopia_prediction.xml -->
-    <string name="txt_forecast">预测</string>
-
-    <!-- MyopiaPredictionActivity.kt -->
-    <string name="txt_relevantInfo">相关信息（请先完成健康评测）</string>
-    <string name="txt_initialMyopiaAge">初始近视年龄</string>
-    <string name="txt_initialMyopiaDegree">初始近视度数</string>
-    <string name="txt_myopicInterventionMeasure">近视干预手段</string>
-    <string name="txt_eyeBehaviorHabits">用眼行为习惯</string>
-
-    <!-- activity_myopia_prediction_result.xml -->
-    <string name="cd_prediction_result_header">图片：提示图片</string>
-    <string name="txt_explanation_age">当前年龄:</string>
     <string name="txt_ageSuffix">周岁</string>
-    <string name="txt_explanation_degree">当前度数:</string>
-    <string name="txt_explanation_1">如果没有及时进行有效近视防控</string>
-    <string name="txt_explanation_2">明年的近视度数可能增长为</string>
-    <string name="txt_degree">度</string>
-    <string name="txt_explanation_3">18岁时的近视度数可能为</string>
-    <string name="txt_explanation_note">\t\t\t备注：近视预测结果为大数据模拟结果，如有疑问，请咨询相关眼科医师。</string>
-
-    <!-- MyopiaPredictionResultActivity.kt -->
-    <string name="txt_explanation">预测数据解读</string>
 
     <!-- activity_clock_in.xml -->
     <string name="txt_addClockInTask">添加打卡任务</string>
@@ -382,13 +381,13 @@
     <!-- activity_vision_center.xml -->
     <string name="txt_basicVisionInfo">基本视力信息</string>
     <string name="txt_modify">修改</string>
-    <string name="txt_visualAcuity">裸眼视力(D)</string>
-    <string name="txt_visualAcuity_colon">裸眼视力(D)：</string>
+    <string name="txt_visualAcuity">裸眼视力</string>
+    <string name="txt_visualAcuity_colon">裸眼视力：</string>
     <string name="txt_leftEye">左眼：</string>
     <string name="txt_empty">无</string>
     <string name="txt_rightEye">右眼：</string>
-    <string name="txt_correctedVision">矫正视力(D)</string>
-    <string name="txt_correctedVision_colon">矫正视力(D)：</string>
+    <string name="txt_correctedVision">矫正视力</string>
+    <string name="txt_correctedVision_colon">矫正视力：</string>
     <string name="txt_axialLength">眼轴长度(mm)</string>
     <string name="txt_axialLength_colon">眼轴长度(mm)：</string>
     <string name="txt_intraocularPressure">眼压(mmHg)</string>
@@ -473,32 +472,4 @@
     <string name="txt_prescription_fitPeople">适用人群：%1$s</string>
     <string name="txt_prescription_note">注意：%1$s</string>
 
-    <!-- 近视预测 -->
-    <string name="txt_axisXLabel_age">(周岁)</string>
-    <string name="txt_axisYLabel_degree">(度)</string>
-    <string-array name="prediction_degree_labels">
-        <item>50度以下</item>
-        <item>50–95度</item>
-        <item>100–145度</item>
-        <item>150–195度</item>
-        <item>200–245度</item>
-        <item>250–295度</item>
-        <item>300–345度</item>
-        <item>350–395度</item>
-        <item>400–445度</item>
-        <item>450–495度</item>
-        <item>500度以上</item>
-    </string-array>
-    <string-array name="prediction_intervention_labels">
-        <item>视功能训练</item>
-        <item>角膜塑性镜训练</item>
-        <item>眼轴防控训练</item>
-        <item>综合防控训练</item>
-    </string-array>
-    <string-array name="prediction_habit_labels">
-        <item>优(75分以上)</item>
-        <item>良(50&lt;=得分&lt;=75)</item>
-        <item>中(25&lt;=得分&lt;50)</item>
-        <item>差(0&lt;=得分&lt;25)</item>
-    </string-array>
 </resources>

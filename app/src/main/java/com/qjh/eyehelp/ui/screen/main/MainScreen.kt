@@ -44,10 +44,10 @@ enum class MainTab(
         R.drawable.ic_menu_vision_records,
         R.drawable.ic_menu_vision_records_selected,
     ),
-    APPOINTMENT(
-        R.string.txt_appointment,
-        R.drawable.ic_menu_appointment,
-        R.drawable.ic_menu_appointment_selected,
+    EYE_CARE(
+        R.string.txt_eyeCarePlan,
+        R.drawable.bg_eyehelp_clock_in,
+        R.drawable.bg_eyehelp_clock_in,
     ),
     PERSONAL(R.string.txt_personal, R.drawable.ic_menu_personal, R.drawable.ic_menu_personal_selected),
 }

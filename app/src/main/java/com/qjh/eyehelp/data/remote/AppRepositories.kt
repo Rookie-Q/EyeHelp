@@ -20,6 +20,4 @@ object AppRepositories {
     val healthAssessment: HealthAssessmentRepository by lazy { HealthAssessmentRepository() }
 
     val feedback: FeedbackRepository by lazy { FeedbackRepository() }
-
-    val myopiaPrediction: MyopiaPredictionRepository by lazy { MyopiaPredictionRepository() }
 }

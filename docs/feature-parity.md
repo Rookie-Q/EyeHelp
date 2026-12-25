@@ -9,18 +9,12 @@
 | 密码登录 | `PasswordLoginActivity`（已删除） | 用户端仅保留验证码登录 | 无 | 否 | 已完成 |
 | 注册 | `RegisterActivity` | `auth/register` | `POST /auth/register` | 否 | 已迁移 |
 | 找回密码 | `GetbackPasswordActivity`（已删除） | 验证码登录 / 手机号换绑 | `POST /auth/sms/send`、`POST /auth/sms/verify` | 否 | 已完成 |
-| 首页 | `HomepageFragment` | `home` | `GET /content/*` | 是 | 已迁移 |
-| 轮播与文章 | `HomepageFragment`、`ArticleActivity`、`ArticleDetailsActivity` | `home`、`content/articles` | `GET /content/articles`、`GET /content/articles/{id}` | 是 | 已迁移 |
-| 视光中心 | `VisionCenterActivity` | `vision/center` | `GET /vision-records`、`POST /vision-records` | 是 | 已迁移 |
-| 中药配伍 | `MedicinePrescriptionActivity`、`MedicinePrescriptionDetailsActivity` | `content/prescriptions` | `GET /content/prescriptions` | 是 | 已迁移 |
-| 护眼打卡 | `ClockInActivity`、`AddClockInTaskActivity`、`ClockInTaskDetailsActivity` | `clock-in` | `GET/POST /clock-in/tasks`、`DELETE /clock-in/tasks/{id}`、`POST /clock-in/tasks/{id}/records`、`GET /clock-in/records` | 是 | 已迁移 |
-| 视力标准 | `VisionStandardActivity`、`VisionStandard1Activity`、`VisionStandard2Activity` | `vision/standards` | `GET /content/vision-standards`、`GET /content/vision-standard-tables` | 是 | 已迁移 |
-| 数据采集 | `DataCollectionActivity`、`WriteVisionDataActivity` | `vision/records/new` | `POST /vision-records` | 是（排队） | 已迁移 |
-| 健康自评 | `HealthSelfAssessmentActivity` | `assessment` | `POST /health-assessment`、`GET /health-assessment/latest` | 是 | 已迁移 |
-| 数据监控 | `DataMonitoringActivity` | `vision/monitor` | `GET /vision-records` | 是 | 已迁移 |
-| 近视预测 | `MyopiaPredictionActivity`、`MyopiaPredictionResultActivity` | `vision/prediction` | `POST /myopia-predictions`、`GET /myopia-predictions/latest` | 否 | 已迁移 |
-| 在线预约 | `AppointmentActivity`、`AppointmentDetailsActivity`、`TabFragment` | `appointments` | `GET/POST /appointments`、`POST /appointments/{id}/cancel` | 否 | 已迁移 |
-| 视光档案 | `VisionRecordsFragment`、`VisionHealthRecordsActivity`、`EyeHealthDevelopmentRecordsActivity`、`RefractiveInterventionRecordsActivity` | `records` | `GET /vision-records` | 是 | 已迁移 |
+| 首页 | `HomepageFragment`（已删除） | `home`：最近视力、快速记录、今日任务、少量文章 | `GET /vision-records`、`GET /clock-in/tasks`、`GET /clock-in/records`、`GET /content/articles` | 否 | 已迁移 |
+| 视力档案 | `VisionCenterActivity`、`DataMonitoringActivity`、三个静态档案页（入口已移除） | `records`：新增、历史、详情、真实趋势参考 | `GET /vision-records`、`POST /vision-records` | 否 | 已迁移 |
+| 护眼计划 | `ClockInActivity` | `eye-care`：任务打卡 + 可选健康自评 | `GET/POST /clock-in/tasks`、`POST /clock-in/tasks/{id}/records`、`GET /clock-in/records`、`GET /health-assessment/latest` | 否 | 已迁移 |
+| 健康自评 | `HealthSelfAssessmentActivity` | `assessment` | `POST /health-assessment`、`GET /health-assessment/latest` | 否 | 已迁移 |
+| 近视预测 | 固定公式预测页面与接口已删除 | 由视力档案内基于本人记录的变化参考替代，不外推未来度数 | 无独立预测 API | 否 | 已移除 |
+| 在线预约 | 写死的医院、医生和家属示例数据 | App 入口已移除；真实号源接入前不开放 | 管理端预约 API 保留 | 否 | 已移除 |
 | 消息中心 | `MessageCenterActivity` | `messages` | `GET /messages`、`PATCH /messages/{id}/read` | 是（缓存） | 已迁移 |
 | 个人中心 | `PersonalFragment` | `profile` | `GET /me` | 否 | 已迁移 |
 | 编辑资料 | `EditUserInfoActivity` | `profile/edit` | `PATCH /me` | 否 | 已迁移 |
@@ -55,4 +49,4 @@
 
 待补充回归：
 
-- 预约创建/取消、视光档案与数据监控图表、护眼打卡、健康自评、近视预测、反馈回复展示。
+- 四模块导航、视力记录新增/历史/趋势参考、护眼打卡、健康自评、反馈回复展示。

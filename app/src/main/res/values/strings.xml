@@ -57,30 +57,34 @@
     <string name="picker_age_title">Select age</string>
     <string name="picker_confirm">OK</string>
 
-    <!-- 视光档案页说明文案 -->
-    <string name="visionRecords_intro_title">Three record types</string>
-    <string name="visionRecords_intro_desc">Data comes from hospital examinations and is filed by check-up time. Items you have never been examined for stay empty.</string>
-    <string name="visionRecords_health_desc">Visual acuity, corrected vision, axial length and IOP</string>
-    <string name="visionRecords_refractive_desc">Diopter, intervention plan and follow-up visits</string>
-    <string name="visionRecords_development_desc">Growth reference for each age group</string>
     <string name="visionRecords_template_note">The image above is a record template; actual data follows your hospital examination results.</string>
 
-    <!-- 协议全文：登录前需要用户明确同意 -->
+    <!-- 协议全文：摘要帮助阅读，完整条款按主题分节 -->
+    <string name="agreement_effective_date">Last updated: December 23, 2026</string>
+    <string name="agreement_summary_title">Summary</string>
+    <string name="agreement_user_intro">Welcome to EyeHelp. These terms explain your rights and responsibilities when using your account, vision records, eye-care plans and educational content. Please read these terms and the Privacy Policy before accepting or continuing to use the service.</string>
+    <string name="agreement_user_summary">Keep your account secure; minors need guardian consent; vision data and trends are for personal health management only and are not diagnosis or treatment; contact us through Feedback for support or account deletion. This summary is for navigation only and the full terms prevail.</string>
+    <string name="agreement_privacy_intro">This policy explains how EyeHelp collects, uses, stores and protects your personal information, and the choices available to you. Vision, axial length and intraocular pressure are health-related information. Please enter them only with your own or your guardian\'s consent.</string>
+    <string name="agreement_privacy_summary">We process necessary information for sign-in, vision records and eye-care plans. We do not sell personal information or use vision data for advertising. You may view and correct information, or request export or deletion through Feedback. This summary is for navigation only and the full policy prevails.</string>
     <string-array name="agreement_user_items">
-        <item>EyeHelp helps teenagers manage eye health with vision records, eye-care check-ins and science content.</item>
-        <item>Please register with a phone number you own, or one approved by your guardian, and stay responsible for actions taken under the account.</item>
-        <item>Vision data you record is for health management reference only and cannot replace a hospital diagnosis or treatment.</item>
-        <item>Do not publish illegal, false or rights-infringing content through this app.</item>
-        <item>We may adjust features as the service evolves and will notify you in the app of any material change.</item>
-        <item>You can contact us via Feedback at any time, or request account deletion.</item>
+        <item>Services and acceptance\nThese terms apply to the EyeHelp mobile app and its account, vision record, trend reference, eye-care check-in, self-assessment and educational features. By accepting these terms or using the service, you confirm that you have read and accepted them.</item>
+        <item>Accounts and guardianship\nUse your own phone number or one approved by your guardian, provide accurate information, and protect your verification codes and signed-in session. Minors must use the service with guardian consent. You or your legally responsible guardian are responsible for activity under the account.</item>
+        <item>Health-service limits\nYour records and the changes calculated from them are for personal health management only. The app does not provide medical diagnosis, prescriptions or treatment, and does not guarantee vision improvement. Consult a qualified eye-care professional for vision loss, discomfort or other symptoms.</item>
+        <item>Your content and acceptable use\nSubmit lawful, accurate content that does not infringe others\' rights. Do not use the app to publish unlawful material, disrupt the service, access another person\'s data without authorization, or harm the app or its users.</item>
+        <item>Service changes and interruptions\nWe may change or suspend features for upgrades, maintenance or security, and will provide reasonable notice of material changes. We will make reasonable efforts to restore service after network, device or force-majeure interruptions.</item>
+        <item>Sign-out and account deletion\nYou can sign out in System Settings and request account deletion through Feedback. We may verify your identity to prevent mistakes. Personal information after deletion is handled according to the Privacy Policy.</item>
+        <item>Contact us\nFor questions about these terms, your account or the service, contact us through Personal Center - Feedback. Use the signed-in account associated with your request so that we can verify and respond to it.</item>
     </string-array>
     <string-array name="agreement_privacy_items">
-        <item>We collect your phone number only for account identification and sign-in verification.</item>
-        <item>Name, age and sex are used to tailor eye-care advice to your age group, and you can edit them at any time.</item>
-        <item>Vision data stays in your personal profile on the server and is never used for advertising.</item>
-        <item>Verification codes are valid only for the current sign-in and expire right after verification.</item>
-        <item>Data is protected with encrypted transport and access control; we never sell your information to third parties.</item>
-        <item>You can request export or deletion of your data through Feedback.</item>
+        <item>Information we collect\nTo provide core features, we process your phone number; the name, age, sex and avatar you provide; visual acuity, corrected vision, axial length, intraocular pressure and examination dates; eye-care tasks, check-ins and self-assessments; and feedback you submit.</item>
+        <item>How we use information\nYour phone number supports account identification and verification-code sign-in. Profile and vision data support your records and recorded-change views. Tasks, check-ins and assessments support eye-care plans. Feedback helps us respond to requests and improve the service.</item>
+        <item>Device permissions\nThe app reads an image only when you choose it as your avatar. You can manage permissions in system settings, and refusing one permission does not affect unrelated features. We do not proactively access your contacts, precise location or microphone content.</item>
+        <item>Sharing and service providers\nThe messaging channel used for verification-code sign-in must process your phone number and code. Otherwise, we do not disclose identifiable information to third parties without your authorization or a legal requirement. We never sell your personal information.</item>
+        <item>Storage and security\nInformation is stored in your account profile and protected by authentication, signed-in-session checks and access controls. No internet transmission or storage is completely secure, so please do not submit sensitive information unrelated to the service.</item>
+        <item>Retention\nWe retain necessary data while your account is active. After a verified deletion or account-closure request, we process the relevant data unless applicable law or dispute resolution requires limited retention.</item>
+        <item>Your rights\nYou can view and correct profile information and view vision and eye-care records in the app. You may also request export, deletion or account closure through Feedback. We will verify your identity before processing such requests.</item>
+        <item>Protection of minors\nMinors should use EyeHelp with guardian consent and guidance. Guardians may contact us through Feedback to ask about, correct or delete a minor\'s personal information.</item>
+        <item>Updates and contact\nWe will provide reasonable in-app notice of material policy changes and seek consent again when required. For questions about this policy or your personal information, contact us through Personal Center - Feedback.</item>
     </string-array>
 
     <!-- CaptchaLoginActivity.kt -->
@@ -113,8 +117,6 @@
         <item quantity="one">Target duration: %1$d minute</item>
         <item quantity="other">Target duration: %1$d minutes</item>
     </plurals>
-    <string name="txt_acuityTrend">Visual acuity</string>
-    <string name="txt_axialTrend">Axial length</string>
     <string name="txt_dataMonitoringEmpty">No vision data to analyze yet</string>
     <string name="txt_chartLeftEye">● Left eye</string>
     <string name="txt_chartRightEye">● Right eye</string>
@@ -126,9 +128,49 @@
 
     <!-- activity_base_home.xml -->
     <string name="txt_homepage">Homepage</string>
-    <string name="txt_visionRecords">VisionRecords</string>
+    <string name="txt_visionRecords">Vision records</string>
     <string name="txt_appointment">Appointment</string>
     <string name="txt_personal">Personal</string>
+    <string name="txt_eyeCarePlan">Eye care</string>
+
+    <!-- 四模块首页与真实视力趋势 -->
+    <string name="home_vision_title">Latest vision</string>
+    <string name="home_view_records">View records</string>
+    <string name="home_latest_date">Latest record: %1$s</string>
+    <string name="home_vision_empty">No vision records yet. Add your latest examination result.</string>
+    <string name="home_vision_loading">Loading vision records…</string>
+    <string name="home_record_vision">Record vision</string>
+    <string name="home_eye_task_title">Today\'s eye care</string>
+    <string name="home_eye_task_progress">Completed: %1$d/%2$d</string>
+    <string name="home_eye_task_empty">Add an eye-care task and start checking in today.</string>
+    <string name="home_open_eye_care">Open eye care</string>
+    <string name="home_assessment">Eye-habit assessment</string>
+    <string name="vision_record_add">Add vision record</string>
+    <string name="vision_latest_title">Latest examination</string>
+    <string name="vision_trend_title">Recorded vision trend</string>
+    <string name="vision_trend_reference_title">Trend reference</string>
+    <string name="vision_trend_insufficient">Add at least 3 valid records to see changes in your recorded data.</string>
+    <string name="vision_trend_summary">Sample count: %1$d. Time span in days: %2$d. Compared with the first record, the left eye %3$s and the right eye %4$s.</string>
+    <string name="vision_trend_disclaimer">This only describes recorded changes. It does not predict future prescriptions and cannot replace an eye examination.</string>
+    <string name="vision_history_title">History</string>
+    <string name="vision_change_stable">is essentially unchanged</string>
+    <string name="vision_change_up">increased by %1$s</string>
+    <string name="vision_change_down">decreased by %1$s</string>
+    <string name="clockin_assessment_title">Eye-habit assessment</string>
+    <string name="clockin_assessment_done">Latest result: %1$s. Use it as a reference when choosing tasks.</string>
+    <string name="clockin_assessment_empty">Complete the assessment for a reference when choosing eye-care tasks.</string>
+    <string name="clockin_assessment_action">Start assessment</string>
+    <string name="clockin_assessment_retry">Retake assessment</string>
+    <string name="clockin_empty_tasks">No eye-care tasks yet. Add one to get started.</string>
+    <string name="home_articles_empty">No eye-care articles available yet.</string>
+    <string name="vision_left_eye_label">Left eye</string>
+    <string name="vision_right_eye_label">Right eye</string>
+    <string name="vision_form_intro">Enter the values from your examination report. Visual acuity is required; all other items are optional.</string>
+    <string name="vision_form_acuity_hint">Enter decimal visual acuity, for example 0.8.</string>
+    <string name="vision_form_optional_hint">Leave blank if this item was not examined.</string>
+    <string name="vision_form_axial_hint">Enter the examination value in millimetres.</string>
+    <string name="vision_form_pressure_hint">Enter the examination value in mmHg.</string>
+    <string name="vision_form_note">The data is saved to your personal vision record and used only to display recorded trends.</string>
 
     <!-- MessageCenterActivity.kt -->
     <string name="title_messageCenter">Message Center</string>
@@ -136,27 +178,9 @@
     <!-- MessageCenterScreen.kt -->
     <string name="txt_noMessage">No message</string>
 
-    <!-- fragment_homepage -->
-    <string name="txt_visionCenter_newline">Vision\nCenter</string>
-    <string name="txt_medicinePrescription_newline">Medicine\nPrescription</string>
-    <string name="txt_visionStandard_newline">Vision\nStandard</string>
-    <string name="txt_eyeHelpClockIn_newline">EyeHelp\nClockIn</string>
+    <!-- 首页文章 -->
     <string name="txt_more">More</string>
-    <string name="txt_dataCollection">DataCollection</string>
-    <string name="abstract_dataCollection">vision data collect</string>
-    <string name="txt_healthSelfAssessment_newline">Health\nSelf-assessment</string>
-    <string name="abstract_healthSelfAssessment">eye behavior</string>
-    <string name="txt_dataMonitoring">DataMonitoring</string>
-    <string name="abstract_dataMonitoring">analyze and forecast</string>
-    <string name="txt_onlineBooking">OnlineBooking</string>
-    <string name="abstract_onlineBooking">appointment for treatment</string>
-
-    <!-- HomepageFragment.kt -->
-    <string name="txt_selfHelpFunction">Self-help Function</string>
     <string name="txt_eyeHelpArticle">EyeHelp Articles</string>
-    <string name="txt_articleTitle_1" translatable="false">防蓝光眼镜真的能护眼吗？</string>
-    <string name="txt_articleTitle_2" translatable="false">假期学生护眼六步法</string>
-    <string name="txt_articleTitle_3" translatable="false">近视眼中医治疗六法</string>
 
     <!-- item_article.xml -->
     <string name="cd_articleImg">Image: Article</string>
@@ -288,36 +312,7 @@
     <string name="txt_yes">Yes</string>
     <string name="txt_no">No</string>
 
-    <!-- activity_data_monitoring.xml -->
-    <string name="txt_myopiaPrediction">Myopia Prediction</string>
-
-    <!-- DataMonitoringActivity.kt -->
-    <string name="title_dataMonitoring">Data Monitoring</string>
-
-    <!-- activity_myopia_prediction.xml -->
-    <string name="txt_forecast">Forecast</string>
-
-    <!-- MyopiaPredictionActivity.kt -->
-    <string name="txt_relevantInfo">Relevant info (HealthAssessment required)</string>
-    <string name="txt_initialMyopiaAge">InitialMyopiaAge</string>
-    <string name="txt_initialMyopiaDegree">InitialMyopiaDegree</string>
-    <string name="txt_myopicInterventionMeasure">MyopicInterventionMeasure</string>
-    <string name="txt_eyeBehaviorHabits">EyeBehaviorHabits</string>
-
-    <!-- activity_myopia_prediction_result.xml-->
-    <string name="cd_prediction_result_header">Image: TipsImg</string>
-    <string name="txt_explanation_age">Age:</string>
     <string name="txt_ageSuffix"> years old</string>
-    <string name="txt_explanation_degree">Myopia:</string>
-    <string name="txt_explanation_1">\t\tIf there is no effective myopia prevention\nand control in time.</string>
-    <string name="txt_explanation_2">The degree of myopia may increase to</string>
-    <string name="txt_degree">D</string>
-    <string name="txt_explanation_3">The degree of myopia at the age of 18 may be</string>
-    <string name="txt_explanation_note">\t\t\t\tNote: the prediction results of myopia are big data simulation results.
-        If you have any questions, please consult relevant ophthalmologists.</string>
-
-    <!-- MyopiaPredictionResultActivity.kt -->
-    <string name="txt_explanation">Explanation</string>
 
     <!-- activity_clock_in.xml -->
     <string name="txt_addClockInTask">Add ClockIn Task</string>
@@ -394,13 +389,13 @@
     <!-- activity_vision_center.xml -->
     <string name="txt_basicVisionInfo">Basic vision info</string>
     <string name="txt_modify">modify</string>
-    <string name="txt_visualAcuity">VisualAcuity(D)</string>
-    <string name="txt_visualAcuity_colon">VisualAcuity(D):</string>
+    <string name="txt_visualAcuity">VisualAcuity</string>
+    <string name="txt_visualAcuity_colon">VisualAcuity:</string>
     <string name="txt_leftEye">Left:&#160;</string>
     <string name="txt_empty">empty</string>
     <string name="txt_rightEye">Right:&#160;</string>
-    <string name="txt_correctedVision">CorrectedVision(D)</string>
-    <string name="txt_correctedVision_colon">CorrectedVision(D):</string>
+    <string name="txt_correctedVision">CorrectedVision</string>
+    <string name="txt_correctedVision_colon">CorrectedVision:</string>
     <string name="txt_axialLength">AxialLength(mm)</string>
     <string name="txt_axialLength_colon">AxialLength(mm):</string>
     <string name="txt_intraocularPressure">IntraocularPressure(mmHg)</string>
@@ -488,32 +483,4 @@
     <string name="txt_prescription_fitPeople">Suitable for: %1$s</string>
     <string name="txt_prescription_note">Note: %1$s</string>
 
-    <!-- 近视预测 -->
-    <string name="txt_axisXLabel_age">(years)</string>
-    <string name="txt_axisYLabel_degree">(degree)</string>
-    <string-array name="prediction_degree_labels">
-        <item>Below 50</item>
-        <item>50–95</item>
-        <item>100–145</item>
-        <item>150–195</item>
-        <item>200–245</item>
-        <item>250–295</item>
-        <item>300–345</item>
-        <item>350–395</item>
-        <item>400–445</item>
-        <item>450–495</item>
-        <item>500 and above</item>
-    </string-array>
-    <string-array name="prediction_intervention_labels">
-        <item>Vision function training</item>
-        <item>Orthokeratology training</item>
-        <item>Axial control training</item>
-        <item>Comprehensive training</item>
-    </string-array>
-    <string-array name="prediction_habit_labels">
-        <item>Excellent (75+)</item>
-        <item>Good (50–75)</item>
-        <item>Fair (25–50)</item>
-        <item>Poor (0–25)</item>
-    </string-array>
 </resources>
